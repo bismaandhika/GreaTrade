@@ -20,7 +20,7 @@
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 
-  <!-- Babel Standalone untuk compile JSX otomatis di browser -->
+  <!-- Babel Standalone -->
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
@@ -31,7 +31,7 @@
       background-color: #0B0720;
       color: #F2E9FF;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      overscroll-behavior-y: none;
+      overscroll-behavior-y: contain;
     }
     .font-serif-italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
@@ -70,11 +70,6 @@
       border: 1px solid rgba(157, 113, 232, 0.55);
       box-shadow: 0 0 18px rgba(157, 113, 232, 0.45), inset 0 0 8px rgba(106, 47, 200, 0.4);
     }
-    .text-gradient-violet {
-      background: linear-gradient(135deg, #F2E9FF 15%, #D1B8FF 55%, #9D71E8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
     .btn-3d-primary {
       background: linear-gradient(145deg, #9D71E8 0%, #6A2FC8 100%);
       color: #F2E9FF;
@@ -86,7 +81,6 @@
       box-shadow: 0 4px 12px -4px rgba(106, 47, 200, 0.8), 0 1px 0 #3E1882;
     }
 
-    /* Y2K Splash Animations */
     @keyframes floatChrome {
       0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
       50% { transform: translateY(-10px) rotate(2deg) scale(1.03); }
@@ -99,19 +93,117 @@
       0% { width: 0%; }
       100% { width: 100%; }
     }
+    @keyframes spinFast {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
     .animate-chrome { animation: floatChrome 4.5s ease-in-out infinite; }
     .animate-splash-text { animation: splashReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .animate-splash-bar { animation: progressSweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .animate-spin-once { animation: spinFast 0.65s linear infinite; }
 
-    /* Hide scrollbar cleanly */
     ::-webkit-scrollbar { width: 0px; height: 0px; }
   </style>
+
+  <!-- GLOBAL SELF-HEALING & AUTO-BUG RECOVERY ENGINE -->
+  <script>
+    (function () {
+      // 1. Validasi & perbaiki otomatis jika data localStorage rusak (corrupted JSON)
+      function sanitizeStorage() {
+        const jsonKeys = ['gt_accounts_v2', 'gt_trades_v2', 'gt_checklist_v2'];
+        let repaired = false;
+        jsonKeys.forEach(function (key) {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            try {
+              const parsed = JSON.parse(raw);
+              if ((key === 'gt_accounts_v2' || key === 'gt_trades_v2') && !Array.isArray(parsed)) {
+                localStorage.removeItem(key);
+                repaired = true;
+              }
+            } catch (err) {
+              localStorage.removeItem(key);
+              repaired = true;
+            }
+          }
+        });
+        return repaired;
+      }
+
+      window.__GT_SELF_HEAL__ = function (hardResetCache) {
+        sanitizeStorage();
+        if (hardResetCache && 'caches' in window) {
+          caches.keys().then(function (names) {
+            names.forEach(function (name) { caches.delete(name); });
+          });
+        }
+        // Tambahkan timestamp cache-buster agar WebView memuat ulang segar tanpa stuck
+        const url = new URL(window.location.href);
+        url.searchParams.set('r', Date.now().toString());
+        window.location.replace(url.toString());
+      };
+
+      // Jalankan pembersihan awal sebelum React dimuat
+      sanitizeStorage();
+
+      // 2. Tangkap runtime error tak terduga & pulihkan otomatis maksimal 2x per menit
+      window.addEventListener('error', function (event) {
+        // Abaikan error minor dari eksternal font/CDN jika offline
+        if (event && event.target && (event.target.tagName === 'LINK' || event.target.tagName === 'SCRIPT')) {
+          return;
+        }
+        const now = Date.now();
+        const lastHeal = parseInt(sessionStorage.getItem('gt_last_heal') || '0', 10);
+        if (now - lastHeal > 15000) {
+          sessionStorage.setItem('gt_last_heal', now.toString());
+          window.__GT_SELF_HEAL__(false);
+        }
+      });
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>
 
   <script type="text/babel">
     const { useState, useEffect, useMemo, useRef } = React;
+
+    // --- REACT ERROR BOUNDARY (AUTO-FIX CRASH UI) ---
+    class AutoHealErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { hasError: false, errorMsg: '' };
+      }
+      static getDerivedStateFromError(error) {
+        return { hasError: true, errorMsg: error?.message || 'Terjadi gangguan tampilan' };
+      }
+      componentDidCatch(error) {
+        console.warn('GreaTrade Auto-Heal menangkap error:', error);
+        setTimeout(() => {
+          if (window.__GT_SELF_HEAL__) {
+            window.__GT_SELF_HEAL__(true);
+          } else {
+            window.location.reload();
+          }
+        }, 1400);
+      }
+      render() {
+        if (this.state.hasError) {
+          return (
+            <div className="min-h-screen bg-[#0B0720] text-[#F2E9FF] flex flex-col items-center justify-center p-6 text-center">
+              <div className="w-16 h-16 rounded-3xl bg-[#25134D] border border-[#9D71E8] flex items-center justify-center mb-4 animate-spin">
+                <span className="text-2xl">↻</span>
+              </div>
+              <h2 className="text-lg font-extrabold text-[#D1B8FF]">Memperbaiki Bug Otomatis...</h2>
+              <p className="text-xs text-[#9D71E8] mt-1 max-w-xs">
+                Sistem mendeteksi gangguan kecil dan sedang menyegarkan aplikasi tanpa menghapus data jurnal Anda.
+              </p>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
 
     // --- PAIR SPECIFICATIONS & ACCURATE FOREX/GOLD/INDEX MATH ---
     const PAIR_SPECS = {
@@ -133,12 +225,13 @@
 
     function formatMoney(amountInAccountCurrency, currency = 'USD', showSign = false) {
       const cfg = CURRENCY_CONFIG[currency] || CURRENCY_CONFIG.USD;
-      const absVal = Math.abs(amountInAccountCurrency || 0);
+      const safeNum = Number.isFinite(amountInAccountCurrency) ? amountInAccountCurrency : 0;
+      const absVal = Math.abs(safeNum);
       const formatted = absVal.toLocaleString(currency === 'IDR' ? 'id-ID' : 'en-US', {
         minimumFractionDigits: cfg.decimals,
         maximumFractionDigits: cfg.decimals,
       });
-      const sign = amountInAccountCurrency < 0 ? '-' : (showSign && amountInAccountCurrency > 0 ? '+' : '');
+      const sign = safeNum < 0 ? '-' : (showSign && safeNum > 0 ? '+' : '');
       return `${sign}${cfg.symbol}${formatted}`;
     }
 
@@ -183,7 +276,6 @@
       };
     }
 
-    // --- EMOTION & PSYCHOLOGY TAGS ---
     const ENTRY_EMOTIONS = [
       { id: 'calm', label: 'Tenang & Terukur', score: 95, safe: true },
       { id: 'confident', label: 'Fokus Sesuai Plan', score: 90, safe: true },
@@ -199,29 +291,10 @@
       { id: 'greedy', label: 'Serakah Geser TP', score: 30, safe: false },
     ];
 
-    // --- INITIAL DEFAULT DATA ---
     const INITIAL_ACCOUNTS = [
-      {
-        id: 'acc-1',
-        name: 'Exness Pro Gold',
-        currency: 'USD',
-        initialBalance: 2500,
-        dailyTarget: 150,
-      },
-      {
-        id: 'acc-2',
-        name: 'Bybit Crypto Perp',
-        currency: 'USDC',
-        initialBalance: 1200,
-        dailyTarget: 80,
-      },
-      {
-        id: 'acc-3',
-        name: 'Akun Lokal Scalping',
-        currency: 'IDR',
-        initialBalance: 15000000,
-        dailyTarget: 1000000,
-      },
+      { id: 'acc-1', name: 'Exness Pro Gold', currency: 'USD', initialBalance: 2500, dailyTarget: 150 },
+      { id: 'acc-2', name: 'Bybit Crypto Perp', currency: 'USDC', initialBalance: 1200, dailyTarget: 80 },
+      { id: 'acc-3', name: 'Akun Lokal Scalping', currency: 'IDR', initialBalance: 15000000, dailyTarget: 1000000 },
     ];
 
     const todayISO = () => new Date().toISOString().split('T')[0];
@@ -248,7 +321,6 @@
       },
     ];
 
-    // --- SVG ICONS ---
     const Icon = ({ name, className = 'w-5 h-5' }) => {
       const icons = {
         home: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z" />,
@@ -261,6 +333,8 @@
         camera: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zm9 7a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" />,
         sparkles: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />,
         close: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M6 18L18 6M6 6l12 12" />,
+        refresh: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />,
+        wrench: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />,
       };
       return (
         <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -272,7 +346,7 @@
     // --- Y2K LIQUID CHROME SPLASH SCREEN ---
     function Y2KSplashScreen({ onFinish }) {
       useEffect(() => {
-        const timer = setTimeout(() => onFinish(), 2600);
+        const timer = setTimeout(() => onFinish(), 2200);
         return () => clearTimeout(timer);
       }, [onFinish]);
 
@@ -281,7 +355,6 @@
           onClick={onFinish}
           className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-[#06040E] select-none cursor-pointer"
         >
-          {/* Silk Wave Background SVG */}
           <svg className="absolute inset-0 w-full h-full opacity-80" viewBox="0 0 430 932" preserveAspectRatio="none">
             <defs>
               <radialGradient id="y2kGlow" cx="50%" cy="38%" r="65%">
@@ -300,14 +373,12 @@
             <path d="M-40,420 C140,340 290,520 470,430 L470,780 C280,690 110,830 -40,740 Z" fill="url(#silkFold)" opacity="0.55" />
           </svg>
 
-          {/* Top Y2K Micro Metadata */}
           <div className="relative z-10 flex items-center justify-between px-6 pt-8 text-[11px] font-mono-num tracking-widest text-[#9D71E8]/80 uppercase">
             <span>#DISCIPLINE</span>
             <span>@GREATRADE.APP</span>
             <span>#PSYCHGUARD</span>
           </div>
 
-          {/* Center Stacked Y2K Typography (Inspired by Photo 3) */}
           <div className="relative z-10 flex flex-col items-center justify-center px-4 text-center animate-splash-text">
             <span className="font-serif-italic text-2xl sm:text-3xl text-[#D1B8FF] tracking-wide mb-1">
               welcome to
@@ -331,7 +402,6 @@
             </div>
           </div>
 
-          {/* Bottom 3D Liquid Chrome Ribbon & Loader */}
           <div className="relative z-10 w-full">
             <div className="px-8 mb-3 flex flex-col items-center">
               <div className="w-44 h-1.5 rounded-full bg-[#25134D] overflow-hidden border border-[#9D71E8]/30">
@@ -342,7 +412,6 @@
               </p>
             </div>
 
-            {/* 3D Liquid Chrome Wave */}
             <svg className="w-full h-36 animate-chrome block" viewBox="0 0 430 160" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="chrome3d" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -376,10 +445,69 @@
 
     // --- MAIN APPLICATION ---
     function App() {
-      const [showSplash, setShowSplash] = useState(true);
-      const [activeTab, setActiveTab] = useState('home'); // home | psych | eval | accounts
+      // Lewati splash jika baru saja melakukan refresh manual (?r=...)
+      const isReloaded = useMemo(() => {
+        try {
+          return new URLSearchParams(window.location.search).has('r');
+        } catch {
+          return false;
+        }
+      }, []);
+
+      const [showSplash, setShowSplash] = useState(!isReloaded);
+      const [activeTab, setActiveTab] = useState('home');
       const [showQuickAdd, setShowQuickAdd] = useState(false);
       const [showProfileModal, setShowProfileModal] = useState(false);
+
+      // Refresh & Auto-Heal State
+      const [isRefreshing, setIsRefreshing] = useState(false);
+      const [pullDistance, setPullDistance] = useState(0);
+      const [toastMsg, setToastMsg] = useState('');
+      const touchStartY = useRef(0);
+
+      const triggerToast = (msg) => {
+        setToastMsg(msg);
+        setTimeout(() => setToastMsg(''), 2800);
+      };
+
+      const handleManualRefresh = (hardCache = false) => {
+        setIsRefreshing(true);
+        triggerToast(hardCache ? 'Membersihkan bug & menyegarkan aplikasi...' : 'Menyegarkan GreaTrade...');
+        setTimeout(() => {
+          if (window.__GT_SELF_HEAL__) {
+            window.__GT_SELF_HEAL__(hardCache);
+          } else {
+            window.location.reload();
+          }
+        }, 550);
+      };
+
+      // Pull-to-Refresh Touch Listeners (Tarik layar dari atas ke bawah)
+      const onTouchStart = (e) => {
+        if (window.scrollY <= 2 && !showQuickAdd && !showProfileModal) {
+          touchStartY.current = e.touches[0].clientY;
+        } else {
+          touchStartY.current = 0;
+        }
+      };
+
+      const onTouchMove = (e) => {
+        if (!touchStartY.current) return;
+        const delta = e.touches[0].clientY - touchStartY.current;
+        if (delta > 0 && window.scrollY <= 2) {
+          setPullDistance(Math.min(95, delta * 0.45));
+        }
+      };
+
+      const onTouchEnd = () => {
+        if (pullDistance >= 68) {
+          setPullDistance(0);
+          handleManualRefresh(false);
+        } else {
+          setPullDistance(0);
+        }
+        touchStartY.current = 0;
+      };
 
       // Persistent User Profile
       const [userName, setUserName] = useState(() => localStorage.getItem('gt_user_name') || 'Bismaaa');
@@ -389,7 +517,8 @@
       const [accounts, setAccounts] = useState(() => {
         try {
           const saved = localStorage.getItem('gt_accounts_v2');
-          return saved ? JSON.parse(saved) : INITIAL_ACCOUNTS;
+          const parsed = saved ? JSON.parse(saved) : null;
+          return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_ACCOUNTS;
         } catch {
           return INITIAL_ACCOUNTS;
         }
@@ -403,7 +532,8 @@
       const [trades, setTrades] = useState(() => {
         try {
           const saved = localStorage.getItem('gt_trades_v2');
-          return saved ? JSON.parse(saved) : INITIAL_TRADES;
+          const parsed = saved ? JSON.parse(saved) : null;
+          return Array.isArray(parsed) ? parsed : INITIAL_TRADES;
         } catch {
           return INITIAL_TRADES;
         }
@@ -455,7 +585,6 @@
         const wins = accountTrades.filter(t => t.pnlAccount > 0).length;
         const winRate = accountTrades.length > 0 ? Math.round((wins / accountTrades.length) * 100) : 0;
 
-        // Discipline score based on emotion tags
         const avgPsychScore = accountTrades.length > 0
           ? Math.round(accountTrades.reduce((sum, t) => {
               const e1 = ENTRY_EMOTIONS.find(e => e.id === t.entryEmotion)?.score || 70;
@@ -530,10 +659,12 @@
         setFormSl('');
         setFormNote('');
         setShowQuickAdd(false);
+        triggerToast('Transaksi berhasil disimpan');
       };
 
       const handleDeleteTrade = (id) => {
         setTrades(trades.filter(t => t.id !== id));
+        triggerToast('Catatan transaksi dihapus');
       };
 
       // --- NEW ACCOUNT STATE (MAX 15) ---
@@ -558,6 +689,7 @@
         setNewAccName('');
         setNewAccBalance('');
         setNewAccTarget('');
+        triggerToast(`Akun ${created.name} aktif`);
       };
 
       const handleDeleteAccount = (accId) => {
@@ -568,6 +700,7 @@
         if (activeAccountId === accId) {
           setActiveAccountId(remaining[0].id);
         }
+        triggerToast('Akun dihapus');
       };
 
       // --- PROFILE PHOTO HANDLER ---
@@ -589,6 +722,7 @@
             const sy = (img.height - minSide) / 2;
             ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
             setProfilePhoto(canvas.toDataURL('image/jpeg', 0.85));
+            triggerToast('Foto profil diperbarui');
           };
           img.src = ev.target.result;
         };
@@ -596,63 +730,106 @@
       };
 
       return (
-        <div className="min-h-screen bg-[#0B0720] text-[#F2E9FF] flex justify-center">
+        <div
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+          className="min-h-screen bg-[#0B0720] text-[#F2E9FF] flex justify-center"
+        >
           {showSplash && <Y2KSplashScreen onFinish={() => setShowSplash(false)} />}
+
+          {/* PULL-TO-REFRESH VISUAL INDICATOR */}
+          {(pullDistance > 12 || isRefreshing) && (
+            <div
+              className="fixed top-3 left-1/2 -translate-x-1/2 z-50 pill-glow px-4 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold shadow-xl transition-all"
+              style={{ transform: `translate(-50%, ${isRefreshing ? 6 : Math.min(24, pullDistance * 0.35)}px)` }}
+            >
+              <span className={isRefreshing || pullDistance >= 68 ? 'animate-spin-once inline-block' : 'inline-block'}>
+                <Icon name="refresh" className="w-3.5 h-3.5 text-[#D1B8FF]" />
+              </span>
+              <span>
+                {isRefreshing
+                  ? 'Menyegarkan...'
+                  : pullDistance >= 68
+                  ? 'Lepas untuk Refresh'
+                  : 'Tarik ke bawah untuk Refresh'}
+              </span>
+            </div>
+          )}
+
+          {/* STATUS TOAST NOTIFICATION */}
+          {toastMsg && (
+            <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-[#D1B8FF] text-[#0B0720] px-4 py-2 rounded-full text-xs font-extrabold shadow-[0_10px_25px_rgba(0,0,0,0.8)] whitespace-nowrap">
+              {toastMsg}
+            </div>
+          )}
 
           {/* Mobile App Shell */}
           <div className="w-full max-w-md min-h-screen relative pb-28 px-4 pt-5 overflow-x-hidden">
-            {/* Ambient 3D Purple Radial Lighting */}
             <div
               className="pointer-events-none fixed top-[-110px] left-1/2 -translate-x-1/2 w-[420px] h-[340px] rounded-full opacity-45 blur-3xl"
               style={{ background: 'radial-gradient(circle, #6A2FC8 0%, #25134D 55%, transparent 100%)' }}
             />
 
-            {/* TOP HEADER: PROFILE + GREETING + ACCOUNT PILL */}
-            <header className="relative z-10 flex items-center justify-between mb-5">
-              <div className="flex items-center gap-3">
+            {/* TOP HEADER: PROFILE + GREETING + REFRESH BUTTON + ACCOUNT PILL */}
+            <header className="relative z-10 flex items-center justify-between mb-5 gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <button
                   onClick={() => setShowProfileModal(true)}
-                  className="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#D1B8FF] shadow-[0_0_20px_rgba(157,113,232,0.5)] bg-gradient-to-br from-[#6A2FC8] to-[#25134D] flex items-center justify-center shrink-0 active:scale-95 transition"
-                  title="Atur Foto Profil"
+                  className="relative w-11 h-11 rounded-2xl overflow-hidden border-2 border-[#D1B8FF] shadow-[0_0_20px_rgba(157,113,232,0.5)] bg-gradient-to-br from-[#6A2FC8] to-[#25134D] flex items-center justify-center shrink-0 active:scale-95 transition"
+                  title="Atur Foto Profil & Perbaikan Aplikasi"
                 >
                   {profilePhoto ? (
                     <img src={profilePhoto} alt="Profil" className="w-full h-full object-cover" />
                   ) : (
-                    <span className="font-y2k font-black text-base text-[#F2E9FF]">
+                    <span className="font-y2k font-black text-sm text-[#F2E9FF]">
                       {(userName || 'B').slice(0, 2).toUpperCase()}
                     </span>
                   )}
-                  <span className="absolute bottom-0 right-0 w-4 h-4 bg-[#D1B8FF] text-[#0B0720] flex items-center justify-center rounded-tl-md">
+                  <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#D1B8FF] text-[#0B0720] flex items-center justify-center rounded-tl-md">
                     <Icon name="camera" className="w-2.5 h-2.5" />
                   </span>
                 </button>
 
-                <div>
-                  <p className="text-[11px] font-medium text-[#D1B8FF]/80 tracking-wide">
+                <div className="truncate">
+                  <p className="text-[10px] font-medium text-[#D1B8FF]/80 tracking-wide">
                     Journal & Psych Guard
                   </p>
-                  <h1 className="text-xl font-extrabold tracking-tight leading-tight text-[#F2E9FF]">
-                    Haii <span className="font-serif-italic font-normal text-[27px] text-[#D1B8FF]">{userName}</span>
+                  <h1 className="text-lg font-extrabold tracking-tight leading-tight text-[#F2E9FF] truncate">
+                    Haii <span className="font-serif-italic font-normal text-[25px] text-[#D1B8FF]">{userName}</span>
                   </h1>
                 </div>
               </div>
 
-              <button
-                onClick={() => setActiveTab('accounts')}
-                className="pill-glow px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-bold active:scale-95 transition"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#D1B8FF] animate-pulse" />
-                <span className="max-w-[95px] truncate">{activeAccount?.name}</span>
-                <span className="font-mono-num text-[10px] px-1.5 py-0.5 rounded bg-[#6A2FC8] text-[#F2E9FF]">
-                  {activeAccount?.currency}
-                </span>
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {/* TOMBOL REFRESH INSTAN */}
+                <button
+                  onClick={() => handleManualRefresh(false)}
+                  className="pill-glow w-9 h-9 rounded-full flex items-center justify-center active:scale-90 transition"
+                  title="Refresh Aplikasi"
+                >
+                  <span className={isRefreshing ? 'animate-spin-once' : ''}>
+                    <Icon name="refresh" className="w-4 h-4 text-[#D1B8FF]" />
+                  </span>
+                </button>
+
+                {/* PILIH AKUN */}
+                <button
+                  onClick={() => setActiveTab('accounts')}
+                  className="pill-glow px-3 py-2 rounded-full flex items-center gap-1.5 text-xs font-bold active:scale-95 transition"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D1B8FF] animate-pulse" />
+                  <span className="max-w-[78px] truncate">{activeAccount?.name}</span>
+                  <span className="font-mono-num text-[10px] px-1.5 py-0.5 rounded bg-[#6A2FC8] text-[#F2E9FF]">
+                    {activeAccount?.currency}
+                  </span>
+                </button>
+              </div>
             </header>
 
             {/* ================= TAB 1: HOME (JURNAL & DAILY TARGET) ================= */}
             {activeTab === 'home' && (
               <main className="relative z-10 space-y-4">
-                {/* 3D HERO EQUITY CARD (#D1B8FF WITH #0B0720 TEXT) */}
                 <section className="card-3d-lavender rounded-3xl p-5 relative overflow-hidden">
                   <div className="flex items-start justify-between">
                     <div>
@@ -672,7 +849,6 @@
                     </div>
                   </div>
 
-                  {/* Quick Metrics Strip */}
                   <div className="mt-4 pt-3.5 border-t border-[#0B0720]/15 grid grid-cols-3 gap-2 text-center">
                     <div className="bg-[#0B0720]/10 rounded-2xl py-2 px-1">
                       <span className="block text-[10px] font-bold text-[#0B0720]/75 uppercase">Win Rate</span>
@@ -743,7 +919,6 @@
                       </span>
                     </div>
 
-                    {/* Progress Bar */}
                     <div className="w-full h-3.5 rounded-full bg-[#0B0720]/15 p-0.5 overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-500"
@@ -836,7 +1011,6 @@
                               </div>
                             </div>
 
-                            {/* Entry / Exit / RR Bar */}
                             <div className="mt-3 pt-2.5 border-t border-[#0B0720]/15 flex items-center justify-between text-[11px] font-mono-num font-bold text-[#0B0720]/85">
                               <span>In: {trade.entry}</span>
                               <span>Out: {trade.exit}</span>
@@ -850,7 +1024,6 @@
                               </button>
                             </div>
 
-                            {/* Psychology Tag */}
                             <div className="mt-2 flex flex-wrap items-center gap-1.5">
                               <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
                                 entryEmoObj?.safe
@@ -886,7 +1059,6 @@
                   </h2>
                 </div>
 
-                {/* Mental Stability Card */}
                 <section className="card-3d-lavender rounded-3xl p-5">
                   <div className="flex items-center justify-between">
                     <div>
@@ -906,7 +1078,6 @@
                   </p>
                 </section>
 
-                {/* Breakdown Performa Berdasarkan Emosi */}
                 <section className="card-3d-soft rounded-3xl p-5 space-y-3">
                   <h3 className="text-sm font-extrabold text-[#0B0720]">
                     Korelasi <span className="font-serif-italic font-normal text-xl">Emosi vs Profit</span>
@@ -1015,7 +1186,6 @@
                   </span>
                 </div>
 
-                {/* Daftar Akun */}
                 <div className="space-y-2.5">
                   {accounts.map((acc) => {
                     const isSelected = acc.id === activeAccount?.id;
@@ -1076,7 +1246,6 @@
                   })}
                 </div>
 
-                {/* Form Tambah Akun Baru (Jika < 15) */}
                 {accounts.length < 15 ? (
                   <form onSubmit={handleCreateAccount} className="card-3d-soft rounded-3xl p-5 space-y-3">
                     <h3 className="text-sm font-extrabold text-[#0B0720]">
@@ -1158,7 +1327,7 @@
               </main>
             )}
 
-            {/* ================= BOTTOM NAVIGATION (NO LOT CALCULATOR) ================= */}
+            {/* ================= BOTTOM NAVIGATION ================= */}
             <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[400px] z-30 rounded-3xl bg-[#140B30]/95 backdrop-blur-xl border border-[#9D71E8]/40 px-3 py-2 shadow-[0_18px_40px_rgba(0,0,0,0.9)] flex items-center justify-around">
               {[
                 { id: 'home', label: 'Jurnal', icon: 'home' },
@@ -1184,7 +1353,7 @@
               })}
             </nav>
 
-            {/* ================= MODAL: + CATAT CEPAT (AUTO-CALCULATE) ================= */}
+            {/* ================= MODAL: + CATAT CEPAT ================= */}
             {showQuickAdd && (
               <div className="fixed inset-0 z-40 bg-[#0B0720]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3">
                 <div className="w-full max-w-md card-3d-lavender rounded-3xl p-5 max-h-[92vh] overflow-y-auto">
@@ -1205,7 +1374,6 @@
                     </button>
                   </div>
 
-                  {/* LIVE AUTO-CALCULATION PREVIEW CARD */}
                   <div className="rounded-2xl bg-[#0B0720] text-[#F2E9FF] p-3.5 mb-4 border border-[#9D71E8]/40">
                     <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#D1B8FF] mb-1.5">
                       <span>Real-Time Preview ({activeAccount?.currency})</span>
@@ -1240,7 +1408,6 @@
                   </div>
 
                   <form onSubmit={handleSaveTrade} className="space-y-3">
-                    {/* Pair & Direction */}
                     <div className="grid grid-cols-2 gap-2.5">
                       <div>
                         <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Pair / Instrumen</label>
@@ -1274,7 +1441,6 @@
                       </div>
                     </div>
 
-                    {/* Lot & Stop Loss */}
                     <div className="grid grid-cols-2 gap-2.5">
                       <div>
                         <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Ukuran Lot</label>
@@ -1300,7 +1466,6 @@
                       </div>
                     </div>
 
-                    {/* Harga Entry & Exit */}
                     <div className="grid grid-cols-2 gap-2.5">
                       <div>
                         <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Harga Entry</label>
@@ -1328,7 +1493,6 @@
                       </div>
                     </div>
 
-                    {/* Emosi Saat Entry */}
                     <div>
                       <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Kondisi Emosi Saat Entry</label>
                       <div className="flex flex-wrap gap-1.5">
@@ -1349,7 +1513,6 @@
                       </div>
                     </div>
 
-                    {/* Emosi Saat Exit */}
                     <div>
                       <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Kondisi Emosi Saat Exit</label>
                       <div className="flex flex-wrap gap-1.5">
@@ -1370,7 +1533,6 @@
                       </div>
                     </div>
 
-                    {/* Catatan Singkat */}
                     <div>
                       <input
                         type="text"
@@ -1389,13 +1551,13 @@
               </div>
             )}
 
-            {/* ================= MODAL: FOTO PROFIL & NAMA ================= */}
+            {/* ================= MODAL: FOTO PROFIL, NAMA & AUTO-FIX SYSTEM ================= */}
             {showProfileModal && (
               <div className="fixed inset-0 z-40 bg-[#0B0720]/85 backdrop-blur-md flex items-center justify-center p-4">
                 <div className="w-full max-w-sm card-3d-lavender rounded-3xl p-5 space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="text-lg font-extrabold text-[#0B0720]">
-                      Profil <span className="font-serif-italic font-normal text-2xl">Trader</span>
+                      Profil & <span className="font-serif-italic font-normal text-2xl">Sistem</span>
                     </h3>
                     <button
                       onClick={() => setShowProfileModal(false)}
@@ -1406,11 +1568,11 @@
                   </div>
 
                   <div className="flex flex-col items-center">
-                    <div className="w-24 h-24 rounded-3xl overflow-hidden border-2 border-[#0B0720] bg-[#25134D] flex items-center justify-center shadow-lg">
+                    <div className="w-20 h-20 rounded-3xl overflow-hidden border-2 border-[#0B0720] bg-[#25134D] flex items-center justify-center shadow-lg">
                       {profilePhoto ? (
                         <img src={profilePhoto} alt="Foto Profil" className="w-full h-full object-cover" />
                       ) : (
-                        <span className="font-y2k font-black text-2xl text-[#D1B8FF]">
+                        <span className="font-y2k font-black text-xl text-[#D1B8FF]">
                           {(userName || 'B').slice(0, 2).toUpperCase()}
                         </span>
                       )}
@@ -1424,13 +1586,13 @@
                       className="hidden"
                     />
 
-                    <div className="mt-3 flex items-center gap-2">
+                    <div className="mt-2.5 flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-3.5 py-2 rounded-xl bg-[#0B0720] text-[#F2E9FF] text-xs font-bold flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-xl bg-[#0B0720] text-[#F2E9FF] text-xs font-bold flex items-center gap-1.5"
                       >
-                        <Icon name="camera" className="w-4 h-4" />
+                        <Icon name="camera" className="w-3.5 h-3.5" />
                         Pilih dari Galeri
                       </button>
 
@@ -1438,7 +1600,7 @@
                         <button
                           type="button"
                           onClick={() => setProfilePhoto('')}
-                          className="px-3 py-2 rounded-xl bg-[#B91C1C] text-white text-xs font-bold"
+                          className="px-3 py-1.5 rounded-xl bg-[#B91C1C] text-white text-xs font-bold"
                         >
                           Hapus Foto
                         </button>
@@ -1456,6 +1618,37 @@
                     />
                   </div>
 
+                  {/* PANEL PEMELIHARAAN & AUTO-FIX BUG */}
+                  <div className="rounded-2xl bg-[#0B0720]/10 p-3 space-y-2 border border-[#0B0720]/15">
+                    <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0B0720]/75">
+                      Pemeliharaan & Pemulihan Aplikasi
+                    </span>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowProfileModal(false);
+                          handleManualRefresh(false);
+                        }}
+                        className="px-3 py-2 rounded-xl bg-[#0B0720] text-[#D1B8FF] text-[11px] font-extrabold flex items-center justify-center gap-1.5"
+                      >
+                        <Icon name="refresh" className="w-3.5 h-3.5" />
+                        Refresh App
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowProfileModal(false);
+                          handleManualRefresh(true);
+                        }}
+                        className="px-3 py-2 rounded-xl bg-[#25134D] text-[#F2E9FF] text-[11px] font-extrabold flex items-center justify-center gap-1.5"
+                      >
+                        <Icon name="wrench" className="w-3.5 h-3.5" />
+                        Perbaiki Bug
+                      </button>
+                    </div>
+                  </div>
+
                   <div className="flex items-center justify-between pt-1">
                     <button
                       type="button"
@@ -1466,7 +1659,7 @@
                       className="px-3.5 py-2.5 rounded-2xl bg-[#0B0720]/15 text-[#0B0720] text-xs font-extrabold flex items-center gap-1.5"
                     >
                       <Icon name="sparkles" className="w-4 h-4" />
-                      Putar Intro Y2K
+                      Intro Y2K
                     </button>
 
                     <button
@@ -1486,7 +1679,11 @@
     }
 
     const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
+    root.render(
+      <AutoHealErrorBoundary>
+        <App />
+      </AutoHealErrorBoundary>
+    );
   </script>
 </body>
 </html>
