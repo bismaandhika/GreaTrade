@@ -29,11 +29,15 @@ jobs:
           cd GreaTrade-GitHub-APK-Builder
           npm install
           npx cap add android
-          if [ -f "assets/icon-only.png" ]; then
-            npx capacitor-assets generate --android --iconBackgroundColor '#0B0720'
-          elif [ -f "assets/icon-only.jpg" ]; then
-            npx capacitor-assets generate --android --iconBackgroundColor '#0B0720'
-          fi
+          python3 -c "
+          import glob
+          from PIL import Image
+          files = [f for f in glob.glob('assets/*') if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
+          img = Image.open(files[0]).convert('RGBA')
+          img.save('assets/icon-only.png', 'PNG')
+          img.save('assets/icon-foreground.png', 'PNG')
+          "
+          npx capacitor-assets generate --android --iconBackgroundColor '#0B0720' --iconBackgroundColorDark '#0B0720'
           npx cap sync android
           cd android
           chmod +x gradlew
