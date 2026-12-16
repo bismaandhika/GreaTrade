@@ -24,20 +24,15 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Install image converter
+        run: sudo apt-get update && sudo apt-get install -y python3-pil
+
       - name: Install dependencies & Build APK
         run: |
           cd GreaTrade-GitHub-APK-Builder
           npm install
           npx cap add android
-          pip install pillow || pip3 install pillow
-          python3 -c "
-          import glob
-          from PIL import Image
-          files = [f for f in glob.glob('assets/*') if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
-          img = Image.open(files[0]).convert('RGBA')
-          img.save('assets/icon-only.png', 'PNG')
-          img.save('assets/icon-foreground.png', 'PNG')
-          "
+          python3 -c "import glob; from PIL import Image; f=[x for x in glob.glob('assets/*') if x.lower().endswith(('.png','.jpg','.jpeg'))][0]; img=Image.open(f).convert('RGBA'); img.save('assets/icon-only.png','PNG'); img.save('assets/icon-foreground.png','PNG')"
           npx capacitor-assets generate --android --iconBackgroundColor '#0B0720' --iconBackgroundColorDark '#0B0720'
           npx cap sync android
           cd android
