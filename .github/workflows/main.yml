@@ -1,0 +1,46 @@
+name: Build GreaTrade Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies & Build APK
+        run: |
+          cd GreaTrade-GitHub-APK-Builder
+          npm install
+          npx cap add android
+          if [ -f "assets/icon-only.png" ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#0B0720'
+          elif [ -f "assets/icon-only.jpg" ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#0B0720'
+          fi
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload GreaTrade APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GreaTrade-APK
+          path: GreaTrade-GitHub-APK-Builder/android/app/build/outputs/apk/debug/app-debug.apk
