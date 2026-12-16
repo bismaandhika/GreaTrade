@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0720" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>GreaTrade — Mobile Trading Journal & Psychology Guard</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono, Syne & Unbounded (Y2K) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&family=Syne:wght@700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React & ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel Standalone untuk compile JSX otomatis di browser -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0B0720;
+      color: #F2E9FF;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .font-serif-italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .font-y2k { font-family: 'Unbounded', 'Syne', sans-serif; }
+
+    /* 3D Violet-Obsidian Card & Button Surfaces */
+    .card-3d-lavender {
+      background: linear-gradient(155deg, #F2E9FF 0%, #D1B8FF 52%, #B592F8 100%);
+      color: #0B0720;
+      box-shadow:
+        0 18px 38px -12px rgba(106, 47, 200, 0.55),
+        0 4px 0 #7C4CE0,
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(242, 233, 255, 0.9);
+    }
+    .card-3d-soft {
+      background: linear-gradient(160deg, #F2E9FF 0%, #DFCCFF 100%);
+      color: #0B0720;
+      box-shadow:
+        0 12px 26px -10px rgba(11, 7, 32, 0.7),
+        0 3px 0 #9D71E8,
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(242, 233, 255, 0.85);
+    }
+    .card-3d-obsidian {
+      background: linear-gradient(160deg, #25134D 0%, #140B30 60%, #0B0720 100%);
+      color: #F2E9FF;
+      box-shadow:
+        0 16px 32px -12px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(209, 184, 255, 0.25);
+      border: 1px solid rgba(157, 113, 232, 0.35);
+    }
+    .pill-glow {
+      background: rgba(11, 7, 32, 0.82);
+      color: #F2E9FF;
+      border: 1px solid rgba(157, 113, 232, 0.55);
+      box-shadow: 0 0 18px rgba(157, 113, 232, 0.45), inset 0 0 8px rgba(106, 47, 200, 0.4);
+    }
+    .text-gradient-violet {
+      background: linear-gradient(135deg, #F2E9FF 15%, #D1B8FF 55%, #9D71E8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-3d-primary {
+      background: linear-gradient(145deg, #9D71E8 0%, #6A2FC8 100%);
+      color: #F2E9FF;
+      box-shadow: 0 10px 24px -6px rgba(106, 47, 200, 0.8), 0 3px 0 #3E1882, inset 0 1px 1px rgba(242, 233, 255, 0.45);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-3d-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 4px 12px -4px rgba(106, 47, 200, 0.8), 0 1px 0 #3E1882;
+    }
+
+    /* Y2K Splash Animations */
+    @keyframes floatChrome {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(2deg) scale(1.03); }
+    }
+    @keyframes splashReveal {
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0px) scale(1); filter: blur(0px); }
+    }
+    @keyframes progressSweep {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .animate-chrome { animation: floatChrome 4.5s ease-in-out infinite; }
+    .animate-splash-text { animation: splashReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-splash-bar { animation: progressSweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+    /* Hide scrollbar cleanly */
+    ::-webkit-scrollbar { width: 0px; height: 0px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    // --- PAIR SPECIFICATIONS & ACCURATE FOREX/GOLD/INDEX MATH ---
+    const PAIR_SPECS = {
+      XAUUSD: { label: 'XAUUSD (Gold)', contractSize: 100, pipSize: 0.1, decimals: 2 },
+      EURUSD: { label: 'EURUSD', contractSize: 100000, pipSize: 0.0001, decimals: 5 },
+      GBPUSD: { label: 'GBPUSD', contractSize: 100000, pipSize: 0.0001, decimals: 5 },
+      USDJPY: { label: 'USDJPY', contractSize: 100000, pipSize: 0.01, decimals: 3, isJpy: true },
+      NAS100: { label: 'NAS100 (Nasdaq)', contractSize: 1, pipSize: 1.0, decimals: 1 },
+      US30:   { label: 'US30 (Dow Jones)', contractSize: 1, pipSize: 1.0, decimals: 1 },
+      BTCUSD: { label: 'BTCUSD (Bitcoin)', contractSize: 1, pipSize: 1.0, decimals: 2 },
+      ETHUSD: { label: 'ETHUSD (Ethereum)', contractSize: 1, pipSize: 0.1, decimals: 2 },
+    };
+
+    const CURRENCY_CONFIG = {
+      USD:  { symbol: '$', rateFromUsd: 1, decimals: 2, code: 'USD' },
+      USDC: { symbol: 'USDC ', rateFromUsd: 1, decimals: 2, code: 'USDC' },
+      IDR:  { symbol: 'Rp', rateFromUsd: 16200, decimals: 0, code: 'IDR' },
+    };
+
+    function formatMoney(amountInAccountCurrency, currency = 'USD', showSign = false) {
+      const cfg = CURRENCY_CONFIG[currency] || CURRENCY_CONFIG.USD;
+      const absVal = Math.abs(amountInAccountCurrency || 0);
+      const formatted = absVal.toLocaleString(currency === 'IDR' ? 'id-ID' : 'en-US', {
+        minimumFractionDigits: cfg.decimals,
+        maximumFractionDigits: cfg.decimals,
+      });
+      const sign = amountInAccountCurrency < 0 ? '-' : (showSign && amountInAccountCurrency > 0 ? '+' : '');
+      return `${sign}${cfg.symbol}${formatted}`;
+    }
+
+    function calculateTradeMetrics({ pair, direction, lot, entry, exit, sl, balance, currency }) {
+      const spec = PAIR_SPECS[pair] || PAIR_SPECS.XAUUSD;
+      const lotNum = parseFloat(lot) || 0;
+      const entryNum = parseFloat(entry) || 0;
+      const exitNum = parseFloat(exit) || 0;
+      const slNum = parseFloat(sl) || 0;
+      const balNum = parseFloat(balance) || 1;
+      const cfg = CURRENCY_CONFIG[currency] || CURRENCY_CONFIG.USD;
+
+      if (lotNum <= 0 || entryNum <= 0 || exitNum <= 0) {
+        return { pnlUsd: 0, pnlAccount: 0, pnlPercent: 0, pips: 0, rr: null };
+      }
+
+      const rawDiff = direction === 'BUY' ? (exitNum - entryNum) : (entryNum - exitNum);
+      const pips = rawDiff / spec.pipSize;
+
+      let pnlUsd = rawDiff * spec.contractSize * lotNum;
+      if (spec.isJpy && exitNum > 0) {
+        pnlUsd = pnlUsd / exitNum;
+      }
+
+      const pnlAccount = pnlUsd * cfg.rateFromUsd;
+      const pnlPercent = (pnlAccount / balNum) * 100;
+
+      let rr = null;
+      if (slNum > 0) {
+        const riskDist = Math.abs(entryNum - slNum);
+        if (riskDist > 0) {
+          rr = Number((rawDiff / riskDist).toFixed(2));
+        }
+      }
+
+      return {
+        pnlUsd: Number(pnlUsd.toFixed(2)),
+        pnlAccount: Number(pnlAccount.toFixed(cfg.decimals)),
+        pnlPercent: Number(pnlPercent.toFixed(2)),
+        pips: Number(pips.toFixed(1)),
+        rr,
+      };
+    }
+
+    // --- EMOTION & PSYCHOLOGY TAGS ---
+    const ENTRY_EMOTIONS = [
+      { id: 'calm', label: 'Tenang & Terukur', score: 95, safe: true },
+      { id: 'confident', label: 'Fokus Sesuai Plan', score: 90, safe: true },
+      { id: 'fomo', label: 'FOMO Kejar Harga', score: 35, safe: false },
+      { id: 'revenge', label: 'Revenge / Emosi', score: 20, safe: false },
+      { id: 'hesitant', label: 'Ragu-ragu', score: 55, safe: false },
+    ];
+
+    const EXIT_EMOTIONS = [
+      { id: 'tp_plan', label: 'Disiplin TP/SL', score: 95, safe: true },
+      { id: 'trailing', label: 'Trailing Aman', score: 90, safe: true },
+      { id: 'early_cut', label: 'Cut Cepat (Panik)', score: 45, safe: false },
+      { id: 'greedy', label: 'Serakah Geser TP', score: 30, safe: false },
+    ];
+
+    // --- INITIAL DEFAULT DATA ---
+    const INITIAL_ACCOUNTS = [
+      {
+        id: 'acc-1',
+        name: 'Exness Pro Gold',
+        currency: 'USD',
+        initialBalance: 2500,
+        dailyTarget: 150,
+      },
+      {
+        id: 'acc-2',
+        name: 'Bybit Crypto Perp',
+        currency: 'USDC',
+        initialBalance: 1200,
+        dailyTarget: 80,
+      },
+      {
+        id: 'acc-3',
+        name: 'Akun Lokal Scalping',
+        currency: 'IDR',
+        initialBalance: 15000000,
+        dailyTarget: 1000000,
+      },
+    ];
+
+    const todayISO = () => new Date().toISOString().split('T')[0];
+
+    const INITIAL_TRADES = [
+      {
+        id: 'tr-101',
+        accountId: 'acc-1',
+        date: todayISO(),
+        time: '09:42',
+        pair: 'XAUUSD',
+        direction: 'BUY',
+        lot: 0.15,
+        entry: 2642.50,
+        exit: 2650.00,
+        sl: 2638.50,
+        pnlAccount: 112.50,
+        pnlPercent: 4.50,
+        pips: 75.0,
+        rr: 1.88,
+        entryEmotion: 'calm',
+        exitEmotion: 'tp_plan',
+        note: 'Sweep liquidity sesi London, entry bersih di demand M15.',
+      },
+    ];
+
+    // --- SVG ICONS ---
+    const Icon = ({ name, className = 'w-5 h-5' }) => {
+      const icons = {
+        home: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z" />,
+        plus: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 5v14M5 12h14" />,
+        brain: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.5 3a3.5 3.5 0 00-3.2 4.9A3.5 3.5 0 005 14.5a3.5 3.5 0 003 3.45V21h8v-3.05a3.5 3.5 0 003-3.45 3.5 3.5 0 00-1.3-6.6A3.5 3.5 0 0014.5 3h-5z" />,
+        check: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />,
+        wallet: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm13 5h3" />,
+        trash: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />,
+        alert: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />,
+        camera: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zm9 7a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" />,
+        sparkles: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />,
+        close: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M6 18L18 6M6 6l12 12" />,
+      };
+      return (
+        <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          {icons[name]}
+        </svg>
+      );
+    };
+
+    // --- Y2K LIQUID CHROME SPLASH SCREEN ---
+    function Y2KSplashScreen({ onFinish }) {
+      useEffect(() => {
+        const timer = setTimeout(() => onFinish(), 2600);
+        return () => clearTimeout(timer);
+      }, [onFinish]);
+
+      return (
+        <div
+          onClick={onFinish}
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-[#06040E] select-none cursor-pointer"
+        >
+          {/* Silk Wave Background SVG */}
+          <svg className="absolute inset-0 w-full h-full opacity-80" viewBox="0 0 430 932" preserveAspectRatio="none">
+            <defs>
+              <radialGradient id="y2kGlow" cx="50%" cy="38%" r="65%">
+                <stop offset="0%" stopColor="#6A2FC8" stopOpacity="0.45" />
+                <stop offset="55%" stopColor="#25134D" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#06040E" stopOpacity="1" />
+              </radialGradient>
+              <linearGradient id="silkFold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#1B1038" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#090614" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#25134D" stopOpacity="0.85" />
+              </linearGradient>
+            </defs>
+            <rect width="430" height="932" fill="url(#y2kGlow)" />
+            <path d="M-40,180 C120,120 260,310 470,220 L470,540 C270,450 120,620 -40,510 Z" fill="url(#silkFold)" opacity="0.7" />
+            <path d="M-40,420 C140,340 290,520 470,430 L470,780 C280,690 110,830 -40,740 Z" fill="url(#silkFold)" opacity="0.55" />
+          </svg>
+
+          {/* Top Y2K Micro Metadata */}
+          <div className="relative z-10 flex items-center justify-between px-6 pt-8 text-[11px] font-mono-num tracking-widest text-[#9D71E8]/80 uppercase">
+            <span>#DISCIPLINE</span>
+            <span>@GREATRADE.APP</span>
+            <span>#PSYCHGUARD</span>
+          </div>
+
+          {/* Center Stacked Y2K Typography (Inspired by Photo 3) */}
+          <div className="relative z-10 flex flex-col items-center justify-center px-4 text-center animate-splash-text">
+            <span className="font-serif-italic text-2xl sm:text-3xl text-[#D1B8FF] tracking-wide mb-1">
+              welcome to
+            </span>
+            <div className="relative leading-[0.86] tracking-tighter">
+              <div
+                className="font-y2k font-black text-[54px] sm:text-[64px] uppercase text-[#9D71E8] select-none"
+                style={{ letterSpacing: '-0.06em' }}
+              >
+                Grea
+              </div>
+              <div
+                className="font-y2k font-black text-[56px] sm:text-[66px] uppercase text-[#FFFFFF] -mt-3 sm:-mt-4 drop-shadow-[0_10px_28px_rgba(157,113,232,0.65)]"
+                style={{ letterSpacing: '-0.06em' }}
+              >
+                Trade
+              </div>
+            </div>
+            <div className="mt-5 pill-glow px-4 py-1.5 rounded-full text-xs font-medium text-[#F2E9FF]">
+              Editorial Trading Journal & Psych Guard
+            </div>
+          </div>
+
+          {/* Bottom 3D Liquid Chrome Ribbon & Loader */}
+          <div className="relative z-10 w-full">
+            <div className="px-8 mb-3 flex flex-col items-center">
+              <div className="w-44 h-1.5 rounded-full bg-[#25134D] overflow-hidden border border-[#9D71E8]/30">
+                <div className="h-full bg-gradient-to-r from-[#6A2FC8] via-[#D1B8FF] to-[#FFFFFF] animate-splash-bar rounded-full" />
+              </div>
+              <p className="mt-2 text-[10px] font-mono-num uppercase tracking-[0.2em] text-[#D1B8FF]/70">
+                Tap anywhere to enter
+              </p>
+            </div>
+
+            {/* 3D Liquid Chrome Wave */}
+            <svg className="w-full h-36 animate-chrome block" viewBox="0 0 430 160" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="chrome3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#F2E9FF" />
+                  <stop offset="22%" stopColor="#9D71E8" />
+                  <stop offset="48%" stopColor="#1B0E3B" />
+                  <stop offset="72%" stopColor="#D1B8FF" />
+                  <stop offset="90%" stopColor="#6A2FC8" />
+                  <stop offset="100%" stopColor="#F2E9FF" />
+                </linearGradient>
+                <linearGradient id="chromeHighlight" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#25134D" stopOpacity="0.9" />
+                  <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#6A2FC8" stopOpacity="0.85" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M-20,120 C75,35 160,155 255,75 C330,15 390,95 450,30 L450,170 L-20,170 Z"
+                fill="url(#chrome3d)"
+              />
+              <path
+                d="M-20,140 C95,70 185,165 290,95 C355,50 405,115 450,65 L450,170 L-20,170 Z"
+                fill="url(#chromeHighlight)"
+                opacity="0.65"
+              />
+            </svg>
+          </div>
+        </div>
+      );
+    }
+
+    // --- MAIN APPLICATION ---
+    function App() {
+      const [showSplash, setShowSplash] = useState(true);
+      const [activeTab, setActiveTab] = useState('home'); // home | psych | eval | accounts
+      const [showQuickAdd, setShowQuickAdd] = useState(false);
+      const [showProfileModal, setShowProfileModal] = useState(false);
+
+      // Persistent User Profile
+      const [userName, setUserName] = useState(() => localStorage.getItem('gt_user_name') || 'Bismaaa');
+      const [profilePhoto, setProfilePhoto] = useState(() => localStorage.getItem('gt_profile_photo') || '');
+
+      // Persistent Accounts (up to 15)
+      const [accounts, setAccounts] = useState(() => {
+        try {
+          const saved = localStorage.getItem('gt_accounts_v2');
+          return saved ? JSON.parse(saved) : INITIAL_ACCOUNTS;
+        } catch {
+          return INITIAL_ACCOUNTS;
+        }
+      });
+
+      const [activeAccountId, setActiveAccountId] = useState(() => {
+        return localStorage.getItem('gt_active_acc_v2') || 'acc-1';
+      });
+
+      // Persistent Trades
+      const [trades, setTrades] = useState(() => {
+        try {
+          const saved = localStorage.getItem('gt_trades_v2');
+          return saved ? JSON.parse(saved) : INITIAL_TRADES;
+        } catch {
+          return INITIAL_TRADES;
+        }
+      });
+
+      // Persistent Daily Reflection Checklist
+      const [checklist, setChecklist] = useState(() => {
+        try {
+          const saved = localStorage.getItem('gt_checklist_v2');
+          return saved ? JSON.parse(saved) : {
+            noFomo: true,
+            slAttached: true,
+            maxRiskRespected: true,
+            stopOnTarget: false,
+            reflectionNote: 'Fokus eksekusi A+ setup saja, jangan kejar candle yang sudah jalan.'
+          };
+        } catch {
+          return { noFomo: true, slAttached: true, maxRiskRespected: true, stopOnTarget: false, reflectionNote: '' };
+        }
+      });
+
+      useEffect(() => { localStorage.setItem('gt_user_name', userName); }, [userName]);
+      useEffect(() => {
+        try { localStorage.setItem('gt_profile_photo', profilePhoto); } catch (e) {}
+      }, [profilePhoto]);
+      useEffect(() => { localStorage.setItem('gt_accounts_v2', JSON.stringify(accounts)); }, [accounts]);
+      useEffect(() => { localStorage.setItem('gt_active_acc_v2', activeAccountId); }, [activeAccountId]);
+      useEffect(() => { localStorage.setItem('gt_trades_v2', JSON.stringify(trades)); }, [trades]);
+      useEffect(() => { localStorage.setItem('gt_checklist_v2', JSON.stringify(checklist)); }, [checklist]);
+
+      const activeAccount = useMemo(() => {
+        return accounts.find(a => a.id === activeAccountId) || accounts[0];
+      }, [accounts, activeAccountId]);
+
+      const accountTrades = useMemo(() => {
+        return trades.filter(t => t.accountId === activeAccount?.id);
+      }, [trades, activeAccount]);
+
+      const accountStats = useMemo(() => {
+        const totalPnl = accountTrades.reduce((acc, t) => acc + (Number(t.pnlAccount) || 0), 0);
+        const currentBalance = (Number(activeAccount?.initialBalance) || 0) + totalPnl;
+        const today = todayISO();
+        const todayTrades = accountTrades.filter(t => t.date === today);
+        const todayPnl = todayTrades.reduce((acc, t) => acc + (Number(t.pnlAccount) || 0), 0);
+        const dailyTarget = Number(activeAccount?.dailyTarget) || 1;
+        const targetProgress = Math.max(0, (todayPnl / dailyTarget) * 100);
+        const isOverTradeWarning = todayPnl >= dailyTarget && dailyTarget > 0;
+
+        const wins = accountTrades.filter(t => t.pnlAccount > 0).length;
+        const winRate = accountTrades.length > 0 ? Math.round((wins / accountTrades.length) * 100) : 0;
+
+        // Discipline score based on emotion tags
+        const avgPsychScore = accountTrades.length > 0
+          ? Math.round(accountTrades.reduce((sum, t) => {
+              const e1 = ENTRY_EMOTIONS.find(e => e.id === t.entryEmotion)?.score || 70;
+              const e2 = EXIT_EMOTIONS.find(e => e.id === t.exitEmotion)?.score || 70;
+              return sum + (e1 + e2) / 2;
+            }, 0) / accountTrades.length)
+          : 92;
+
+        return {
+          totalPnl,
+          currentBalance,
+          todayPnl,
+          todayTradesCount: todayTrades.length,
+          dailyTarget,
+          targetProgress,
+          isOverTradeWarning,
+          winRate,
+          avgPsychScore,
+        };
+      }, [accountTrades, activeAccount]);
+
+      // --- QUICK ADD TRADE FORM STATE ---
+      const [formPair, setFormPair] = useState('XAUUSD');
+      const [formDir, setFormDir] = useState('BUY');
+      const [formLot, setFormLot] = useState('0.10');
+      const [formEntry, setFormEntry] = useState('');
+      const [formExit, setFormExit] = useState('');
+      const [formSl, setFormSl] = useState('');
+      const [formEntryEmo, setFormEntryEmo] = useState('calm');
+      const [formExitEmo, setFormExitEmo] = useState('tp_plan');
+      const [formNote, setFormNote] = useState('');
+
+      const livePreview = useMemo(() => {
+        return calculateTradeMetrics({
+          pair: formPair,
+          direction: formDir,
+          lot: formLot,
+          entry: formEntry,
+          exit: formExit,
+          sl: formSl,
+          balance: accountStats.currentBalance,
+          currency: activeAccount?.currency || 'USD',
+        });
+      }, [formPair, formDir, formLot, formEntry, formExit, formSl, accountStats.currentBalance, activeAccount]);
+
+      const handleSaveTrade = (e) => {
+        e.preventDefault();
+        if (!formEntry || !formExit || !formLot) return;
+        const now = new Date();
+        const newTrade = {
+          id: `tr-${Date.now()}`,
+          accountId: activeAccount.id,
+          date: todayISO(),
+          time: now.toTimeString().slice(0, 5),
+          pair: formPair,
+          direction: formDir,
+          lot: parseFloat(formLot),
+          entry: parseFloat(formEntry),
+          exit: parseFloat(formExit),
+          sl: formSl ? parseFloat(formSl) : null,
+          pnlAccount: livePreview.pnlAccount,
+          pnlPercent: livePreview.pnlPercent,
+          pips: livePreview.pips,
+          rr: livePreview.rr,
+          entryEmotion: formEntryEmo,
+          exitEmotion: formExitEmo,
+          note: formNote.trim(),
+        };
+        setTrades([newTrade, ...trades]);
+        setFormEntry('');
+        setFormExit('');
+        setFormSl('');
+        setFormNote('');
+        setShowQuickAdd(false);
+      };
+
+      const handleDeleteTrade = (id) => {
+        setTrades(trades.filter(t => t.id !== id));
+      };
+
+      // --- NEW ACCOUNT STATE (MAX 15) ---
+      const [newAccName, setNewAccName] = useState('');
+      const [newAccCurrency, setNewAccCurrency] = useState('USD');
+      const [newAccBalance, setNewAccBalance] = useState('');
+      const [newAccTarget, setNewAccTarget] = useState('');
+
+      const handleCreateAccount = (e) => {
+        e.preventDefault();
+        if (accounts.length >= 15 || !newAccName.trim() || !newAccBalance) return;
+        const created = {
+          id: `acc-${Date.now()}`,
+          name: newAccName.trim(),
+          currency: newAccCurrency,
+          initialBalance: parseFloat(newAccBalance) || 0,
+          dailyTarget: parseFloat(newAccTarget) || (newAccCurrency === 'IDR' ? 500000 : 50),
+        };
+        const updated = [...accounts, created];
+        setAccounts(updated);
+        setActiveAccountId(created.id);
+        setNewAccName('');
+        setNewAccBalance('');
+        setNewAccTarget('');
+      };
+
+      const handleDeleteAccount = (accId) => {
+        if (accounts.length <= 1) return;
+        const remaining = accounts.filter(a => a.id !== accId);
+        setAccounts(remaining);
+        setTrades(trades.filter(t => t.accountId !== accId));
+        if (activeAccountId === accId) {
+          setActiveAccountId(remaining[0].id);
+        }
+      };
+
+      // --- PROFILE PHOTO HANDLER ---
+      const fileInputRef = useRef(null);
+      const handlePhotoUpload = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const size = 256;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            setProfilePhoto(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      return (
+        <div className="min-h-screen bg-[#0B0720] text-[#F2E9FF] flex justify-center">
+          {showSplash && <Y2KSplashScreen onFinish={() => setShowSplash(false)} />}
+
+          {/* Mobile App Shell */}
+          <div className="w-full max-w-md min-h-screen relative pb-28 px-4 pt-5 overflow-x-hidden">
+            {/* Ambient 3D Purple Radial Lighting */}
+            <div
+              className="pointer-events-none fixed top-[-110px] left-1/2 -translate-x-1/2 w-[420px] h-[340px] rounded-full opacity-45 blur-3xl"
+              style={{ background: 'radial-gradient(circle, #6A2FC8 0%, #25134D 55%, transparent 100%)' }}
+            />
+
+            {/* TOP HEADER: PROFILE + GREETING + ACCOUNT PILL */}
+            <header className="relative z-10 flex items-center justify-between mb-5">
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setShowProfileModal(true)}
+                  className="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#D1B8FF] shadow-[0_0_20px_rgba(157,113,232,0.5)] bg-gradient-to-br from-[#6A2FC8] to-[#25134D] flex items-center justify-center shrink-0 active:scale-95 transition"
+                  title="Atur Foto Profil"
+                >
+                  {profilePhoto ? (
+                    <img src={profilePhoto} alt="Profil" className="w-full h-full object-cover" />
+                  ) : (
+                    <span className="font-y2k font-black text-base text-[#F2E9FF]">
+                      {(userName || 'B').slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
+                  <span className="absolute bottom-0 right-0 w-4 h-4 bg-[#D1B8FF] text-[#0B0720] flex items-center justify-center rounded-tl-md">
+                    <Icon name="camera" className="w-2.5 h-2.5" />
+                  </span>
+                </button>
+
+                <div>
+                  <p className="text-[11px] font-medium text-[#D1B8FF]/80 tracking-wide">
+                    Journal & Psych Guard
+                  </p>
+                  <h1 className="text-xl font-extrabold tracking-tight leading-tight text-[#F2E9FF]">
+                    Haii <span className="font-serif-italic font-normal text-[27px] text-[#D1B8FF]">{userName}</span>
+                  </h1>
+                </div>
+              </div>
+
+              <button
+                onClick={() => setActiveTab('accounts')}
+                className="pill-glow px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-bold active:scale-95 transition"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#D1B8FF] animate-pulse" />
+                <span className="max-w-[95px] truncate">{activeAccount?.name}</span>
+                <span className="font-mono-num text-[10px] px-1.5 py-0.5 rounded bg-[#6A2FC8] text-[#F2E9FF]">
+                  {activeAccount?.currency}
+                </span>
+              </button>
+            </header>
+
+            {/* ================= TAB 1: HOME (JURNAL & DAILY TARGET) ================= */}
+            {activeTab === 'home' && (
+              <main className="relative z-10 space-y-4">
+                {/* 3D HERO EQUITY CARD (#D1B8FF WITH #0B0720 TEXT) */}
+                <section className="card-3d-lavender rounded-3xl p-5 relative overflow-hidden">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#0B0720] text-[#F2E9FF] text-[10px] font-bold uppercase tracking-wider">
+                        Saldo Akun Aktif ({activeAccount?.currency})
+                      </span>
+                      <div className="mt-2 font-mono-num text-3xl font-extrabold tracking-tight text-[#0B0720]">
+                        {formatMoney(accountStats.currentBalance, activeAccount?.currency)}
+                      </div>
+                    </div>
+
+                    <div className="text-right">
+                      <span className="text-[11px] font-bold text-[#0B0720]/70 block">Total Net PNL</span>
+                      <span className={`font-mono-num text-sm font-extrabold ${accountStats.totalPnl >= 0 ? 'text-[#0B0720]' : 'text-[#991B1B]'}`}>
+                        {formatMoney(accountStats.totalPnl, activeAccount?.currency, true)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Quick Metrics Strip */}
+                  <div className="mt-4 pt-3.5 border-t border-[#0B0720]/15 grid grid-cols-3 gap-2 text-center">
+                    <div className="bg-[#0B0720]/10 rounded-2xl py-2 px-1">
+                      <span className="block text-[10px] font-bold text-[#0B0720]/75 uppercase">Win Rate</span>
+                      <span className="font-mono-num text-base font-extrabold text-[#0B0720]">{accountStats.winRate}%</span>
+                    </div>
+                    <div className="bg-[#0B0720]/10 rounded-2xl py-2 px-1">
+                      <span className="block text-[10px] font-bold text-[#0B0720]/75 uppercase">Skor Disiplin</span>
+                      <span className="font-mono-num text-base font-extrabold text-[#0B0720]">{accountStats.avgPsychScore}/100</span>
+                    </div>
+                    <div className="bg-[#0B0720]/10 rounded-2xl py-2 px-1">
+                      <span className="block text-[10px] font-bold text-[#0B0720]/75 uppercase">Trade Hari Ini</span>
+                      <span className="font-mono-num text-base font-extrabold text-[#0B0720]">{accountStats.todayTradesCount}x</span>
+                    </div>
+                  </div>
+                </section>
+
+                {/* DAILY TARGET PROGRESS & AUTOMATED "WARNING OVER TRADE" CARD */}
+                {accountStats.isOverTradeWarning ? (
+                  <section
+                    className="rounded-3xl p-5 border-2 border-[#FCA5A5] text-[#FFFFFF] shadow-[0_16px_38px_rgba(220,38,38,0.65)] animate-pulse"
+                    style={{ background: 'linear-gradient(145deg, #EF4444 0%, #B91C1C 55%, #7F1D1D 100%)' }}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="p-2 rounded-xl bg-[#0B0720]/40 text-[#FFFFFF]">
+                          <Icon name="alert" className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <span className="text-[10px] font-mono-num uppercase tracking-widest text-[#FEE2E2] block">
+                            PSYCH GUARD LOCKED
+                          </span>
+                          <h2 className="text-lg font-black tracking-tight text-[#FFFFFF]">
+                            WARNING OVER TRADE
+                          </h2>
+                        </div>
+                      </div>
+                      <span className="font-mono-num text-sm font-extrabold px-2.5 py-1 rounded-full bg-[#0B0720] text-[#FCA5A5]">
+                        {Math.round(accountStats.targetProgress)}%
+                      </span>
+                    </div>
+
+                    <p className="text-xs font-semibold leading-relaxed text-[#FEF2F2] bg-[#0B0720]/30 p-3 rounded-2xl">
+                      Target profit harian Anda sudah tercapai (<span className="font-mono-num font-bold">{formatMoney(accountStats.todayPnl, activeAccount?.currency, true)}</span> / <span className="font-mono-num font-bold">{formatMoney(accountStats.dailyTarget, activeAccount?.currency)}</span>). Segera tutup chart dan berhenti trading hari ini demi menjaga psikologis serta mengamankan profit!
+                    </p>
+                  </section>
+                ) : (
+                  <section className="card-3d-soft rounded-3xl p-5">
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B0720]/70 block">
+                          Progress Target Harian
+                        </span>
+                        <h2 className="text-base font-extrabold text-[#0B0720]">
+                          Pencapaian <span className="font-serif-italic font-normal text-xl">Profit Hari Ini</span>
+                        </h2>
+                      </div>
+                      <span className="font-mono-num text-sm font-extrabold px-3 py-1 rounded-full bg-[#0B0720] text-[#F2E9FF]">
+                        {Math.min(100, Math.round(accountStats.targetProgress))}%
+                      </span>
+                    </div>
+
+                    <div className="flex items-baseline justify-between mt-1 mb-2.5">
+                      <span className={`font-mono-num text-lg font-extrabold ${accountStats.todayPnl >= 0 ? 'text-[#0B0720]' : 'text-[#B91C1C]'}`}>
+                        {formatMoney(accountStats.todayPnl, activeAccount?.currency, true)}
+                      </span>
+                      <span className="font-mono-num text-xs font-bold text-[#0B0720]/75">
+                        Target: {formatMoney(accountStats.dailyTarget, activeAccount?.currency)}
+                      </span>
+                    </div>
+
+                    {/* Progress Bar */}
+                    <div className="w-full h-3.5 rounded-full bg-[#0B0720]/15 p-0.5 overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{
+                          width: `${Math.min(100, Math.max(4, accountStats.targetProgress))}%`,
+                          background: 'linear-gradient(90deg, #25134D 0%, #6A2FC8 100%)',
+                        }}
+                      />
+                    </div>
+                  </section>
+                )}
+
+                {/* CTA: + CATAT CEPAT */}
+                <button
+                  onClick={() => setShowQuickAdd(true)}
+                  className="w-full btn-3d-primary py-4 px-5 rounded-3xl flex items-center justify-between font-bold"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-2xl bg-[#F2E9FF] text-[#0B0720] flex items-center justify-center shadow">
+                      <Icon name="plus" className="w-5 h-5" />
+                    </span>
+                    <div className="text-left">
+                      <span className="block text-sm font-extrabold text-[#F2E9FF]">
+                        + Catat Cepat Transaksi
+                      </span>
+                      <span className="block text-[11px] text-[#D1B8FF]">
+                        Hitung otomatis PNL, %, Pips & Risk:Reward
+                      </span>
+                    </div>
+                  </div>
+                  <span className="font-serif-italic text-xl text-[#F2E9FF] pr-1">Entry →</span>
+                </button>
+
+                {/* RECENT TRADES LIST */}
+                <section className="pt-1">
+                  <div className="flex items-center justify-between mb-3 px-1">
+                    <h3 className="text-sm font-extrabold tracking-tight text-[#F2E9FF]">
+                      Riwayat <span className="font-serif-italic font-normal text-xl text-[#D1B8FF]">Jurnal Transaksi</span>
+                    </h3>
+                    <span className="font-mono-num text-xs text-[#9D71E8]">
+                      {accountTrades.length} Transaksi
+                    </span>
+                  </div>
+
+                  {accountTrades.length === 0 ? (
+                    <div className="card-3d-obsidian rounded-3xl p-6 text-center">
+                      <p className="text-sm font-semibold text-[#D1B8FF]">Belum ada catatan transaksi di akun ini.</p>
+                      <p className="text-xs text-[#9D71E8] mt-1">Tekan tombol "+ Catat Cepat Transaksi" di atas.</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {accountTrades.map((trade) => {
+                        const isWin = trade.pnlAccount >= 0;
+                        const entryEmoObj = ENTRY_EMOTIONS.find(e => e.id === trade.entryEmotion);
+                        return (
+                          <div key={trade.id} className="card-3d-lavender rounded-3xl p-4 relative">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2.5">
+                                <span className={`px-2.5 py-1 rounded-xl font-mono-num text-xs font-extrabold ${
+                                  trade.direction === 'BUY'
+                                    ? 'bg-[#0B0720] text-[#D1B8FF]'
+                                    : 'bg-[#25134D] text-[#F2E9FF]'
+                                }`}>
+                                  {trade.direction}
+                                </span>
+                                <div>
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="font-extrabold text-base text-[#0B0720]">{trade.pair}</span>
+                                    <span className="font-mono-num text-xs font-bold text-[#0B0720]/70">
+                                      • {trade.lot} Lot
+                                    </span>
+                                  </div>
+                                  <span className="font-mono-num text-[11px] font-semibold text-[#0B0720]/70">
+                                    {trade.date} • {trade.time}
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div className="text-right">
+                                <span className={`font-mono-num text-base font-extrabold block ${
+                                  isWin ? 'text-[#0B0720]' : 'text-[#B91C1C]'
+                                }`}>
+                                  {formatMoney(trade.pnlAccount, activeAccount?.currency, true)}
+                                </span>
+                                <span className={`font-mono-num text-xs font-bold ${
+                                  isWin ? 'text-[#0B0720]/80' : 'text-[#B91C1C]'
+                                }`}>
+                                  {trade.pnlPercent >= 0 ? '+' : ''}{trade.pnlPercent}% ({trade.pips >= 0 ? '+' : ''}{trade.pips} pips)
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Entry / Exit / RR Bar */}
+                            <div className="mt-3 pt-2.5 border-t border-[#0B0720]/15 flex items-center justify-between text-[11px] font-mono-num font-bold text-[#0B0720]/85">
+                              <span>In: {trade.entry}</span>
+                              <span>Out: {trade.exit}</span>
+                              <span>RR: {trade.rr !== null ? `1:${trade.rr}` : 'N/A'}</span>
+                              <button
+                                onClick={() => handleDeleteTrade(trade.id)}
+                                className="p-1 rounded-lg bg-[#0B0720]/10 hover:bg-[#B91C1C] hover:text-white text-[#0B0720] transition"
+                                title="Hapus Transaksi"
+                              >
+                                <Icon name="trash" className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+
+                            {/* Psychology Tag */}
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                                entryEmoObj?.safe
+                                  ? 'bg-[#0B0720] text-[#D1B8FF]'
+                                  : 'bg-[#B91C1C] text-[#FFFFFF]'
+                              }`}>
+                                Emosi: {entryEmoObj?.label || 'Netral'}
+                              </span>
+                              {trade.note && (
+                                <span className="text-[11px] font-medium text-[#0B0720]/80 italic truncate max-w-[210px]">
+                                  "{trade.note}"
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              </main>
+            )}
+
+            {/* ================= TAB 2: ANALISIS PSIKOLOGIS ================= */}
+            {activeTab === 'psych' && (
+              <main className="relative z-10 space-y-4">
+                <div className="px-1">
+                  <span className="pill-glow px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    Pilar 2 • Analisis Perilaku
+                  </span>
+                  <h2 className="mt-2 text-2xl font-extrabold text-[#F2E9FF]">
+                    Analisis <span className="font-serif-italic font-normal text-3xl text-[#D1B8FF]">Psikologi Trading</span>
+                  </h2>
+                </div>
+
+                {/* Mental Stability Card */}
+                <section className="card-3d-lavender rounded-3xl p-5">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-xs font-bold text-[#0B0720]/75 uppercase">Indeks Ketenangan Mental</span>
+                      <div className="font-mono-num text-4xl font-extrabold text-[#0B0720] mt-1">
+                        {accountStats.avgPsychScore}%
+                      </div>
+                    </div>
+                    <div className="w-14 h-14 rounded-2xl bg-[#0B0720] text-[#D1B8FF] flex items-center justify-center shadow-lg">
+                      <Icon name="brain" className="w-7 h-7" />
+                    </div>
+                  </div>
+                  <p className="mt-3 text-xs font-semibold text-[#0B0720]/85 leading-relaxed">
+                    {accountStats.avgPsychScore >= 80
+                      ? 'Eksekusi Anda didominasi keputusan rasional sesuai trading plan. Pertahankan ritme lot dan hindari menambah posisi saat target harian tercapai.'
+                      : 'Terdeteksi beberapa entry impulsif (FOMO / Revenge). Kurangi frekuensi transaksi dan wajib pasang Stop Loss sebelum entry.'}
+                  </p>
+                </section>
+
+                {/* Breakdown Performa Berdasarkan Emosi */}
+                <section className="card-3d-soft rounded-3xl p-5 space-y-3">
+                  <h3 className="text-sm font-extrabold text-[#0B0720]">
+                    Korelasi <span className="font-serif-italic font-normal text-xl">Emosi vs Profit</span>
+                  </h3>
+
+                  {ENTRY_EMOTIONS.map((emo) => {
+                    const matched = accountTrades.filter(t => t.entryEmotion === emo.id);
+                    const sumPnl = matched.reduce((s, t) => s + t.pnlAccount, 0);
+                    return (
+                      <div key={emo.id} className="p-3 rounded-2xl bg-[#0B0720]/10 flex items-center justify-between">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className={`w-2.5 h-2.5 rounded-full ${emo.safe ? 'bg-[#0B0720]' : 'bg-[#B91C1C]'}`} />
+                            <span className="text-xs font-extrabold text-[#0B0720]">{emo.label}</span>
+                          </div>
+                          <span className="font-mono-num text-[11px] font-semibold text-[#0B0720]/70 pl-4">
+                            {matched.length} transaksi tercatat
+                          </span>
+                        </div>
+                        <span className={`font-mono-num text-xs font-extrabold ${sumPnl >= 0 ? 'text-[#0B0720]' : 'text-[#B91C1C]'}`}>
+                          {formatMoney(sumPnl, activeAccount?.currency, true)}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </section>
+              </main>
+            )}
+
+            {/* ================= TAB 3: EVALUASI PSIKOLOGIS ================= */}
+            {activeTab === 'eval' && (
+              <main className="relative z-10 space-y-4">
+                <div className="px-1">
+                  <span className="pill-glow px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    Pilar 3 • Self-Audit Harian
+                  </span>
+                  <h2 className="mt-2 text-2xl font-extrabold text-[#F2E9FF]">
+                    Evaluasi <span className="font-serif-italic font-normal text-3xl text-[#D1B8FF]">Disiplin & Mindset</span>
+                  </h2>
+                </div>
+
+                <section className="card-3d-lavender rounded-3xl p-5 space-y-3">
+                  <h3 className="text-sm font-extrabold text-[#0B0720]">
+                    Checklist Aturan Emas Trader
+                  </h3>
+
+                  {[
+                    { key: 'noFomo', text: 'Tidak mengejar candle (Zero FOMO Entry)' },
+                    { key: 'slAttached', text: 'Selalu memasang Stop Loss & menghitung R:R' },
+                    { key: 'maxRiskRespected', text: 'Ukuran Lot sesuai batas risiko psikologis' },
+                    { key: 'stopOnTarget', text: 'Berhenti trading otomatis saat Target Harian 100%' },
+                  ].map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => setChecklist({ ...checklist, [item.key]: !checklist[item.key] })}
+                      className={`w-full p-3.5 rounded-2xl flex items-center justify-between text-left transition ${
+                        checklist[item.key]
+                          ? 'bg-[#0B0720] text-[#F2E9FF]'
+                          : 'bg-[#0B0720]/10 text-[#0B0720]'
+                      }`}
+                    >
+                      <span className="text-xs font-bold pr-2">{item.text}</span>
+                      <span className={`font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg ${
+                        checklist[item.key] ? 'bg-[#D1B8FF] text-[#0B0720]' : 'bg-[#0B0720]/15 text-[#0B0720]'
+                      }`}>
+                        {checklist[item.key] ? 'PATUH' : 'BELUM'}
+                      </span>
+                    </button>
+                  ))}
+                </section>
+
+                <section className="card-3d-soft rounded-3xl p-5">
+                  <label className="block text-xs font-extrabold text-[#0B0720] uppercase tracking-wider mb-2">
+                    Catatan Refleksi Mental Hari Ini
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={checklist.reflectionNote}
+                    onChange={(e) => setChecklist({ ...checklist, reflectionNote: e.target.value })}
+                    placeholder="Tulis pemicu emosi terbesar hari ini dan perbaikan untuk sesi berikutnya..."
+                    className="w-full rounded-2xl p-3.5 bg-[#0B0720] text-[#F2E9FF] text-xs font-medium placeholder-[#9D71E8]/60 focus:outline-none focus:ring-2 focus:ring-[#6A2FC8]"
+                  />
+                  <div className="mt-2 flex items-center justify-between text-[11px] font-bold text-[#0B0720]/75">
+                    <span>Tersimpan otomatis di perangkat lokal</span>
+                    <span className="font-mono-num">AUTO-SAVED</span>
+                  </div>
+                </section>
+              </main>
+            )}
+
+            {/* ================= TAB 4: MULTI-AKUN CUSTOM (HINGGA 15 AKUN) ================= */}
+            {activeTab === 'accounts' && (
+              <main className="relative z-10 space-y-4">
+                <div className="flex items-center justify-between px-1">
+                  <div>
+                    <span className="pill-glow px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                      Manajemen Portofolio
+                    </span>
+                    <h2 className="mt-2 text-2xl font-extrabold text-[#F2E9FF]">
+                      Akun Trading <span className="font-serif-italic font-normal text-3xl text-[#D1B8FF]">Custom</span>
+                    </h2>
+                  </div>
+                  <span className="font-mono-num text-xs font-extrabold px-3 py-1.5 rounded-2xl bg-[#25134D] border border-[#9D71E8]/40 text-[#D1B8FF]">
+                    {accounts.length} / 15 Akun
+                  </span>
+                </div>
+
+                {/* Daftar Akun */}
+                <div className="space-y-2.5">
+                  {accounts.map((acc) => {
+                    const isSelected = acc.id === activeAccount?.id;
+                    const accTrades = trades.filter(t => t.accountId === acc.id);
+                    const accPnl = accTrades.reduce((s, t) => s + t.pnlAccount, 0);
+                    const bal = acc.initialBalance + accPnl;
+                    return (
+                      <div
+                        key={acc.id}
+                        onClick={() => setActiveAccountId(acc.id)}
+                        className={`rounded-3xl p-4 cursor-pointer transition flex items-center justify-between ${
+                          isSelected ? 'card-3d-lavender ring-2 ring-[#F2E9FF]' : 'card-3d-obsidian'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className={`font-extrabold text-sm ${isSelected ? 'text-[#0B0720]' : 'text-[#F2E9FF]'}`}>
+                              {acc.name}
+                            </span>
+                            <span className={`font-mono-num text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
+                              isSelected ? 'bg-[#0B0720] text-[#D1B8FF]' : 'bg-[#6A2FC8] text-[#F2E9FF]'
+                            }`}>
+                              {acc.currency}
+                            </span>
+                            {isSelected && (
+                              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#25134D] text-[#F2E9FF]">
+                                Aktif
+                              </span>
+                            )}
+                          </div>
+                          <div className={`font-mono-num text-base font-extrabold mt-1 ${isSelected ? 'text-[#0B0720]' : 'text-[#D1B8FF]'}`}>
+                            {formatMoney(bal, acc.currency)}
+                          </div>
+                          <div className={`font-mono-num text-[11px] font-semibold ${isSelected ? 'text-[#0B0720]/75' : 'text-[#9D71E8]'}`}>
+                            Target Harian: {formatMoney(acc.dailyTarget, acc.currency)}
+                          </div>
+                        </div>
+
+                        {accounts.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDeleteAccount(acc.id);
+                            }}
+                            className={`p-2.5 rounded-2xl transition ${
+                              isSelected
+                                ? 'bg-[#0B0720]/15 text-[#0B0720] hover:bg-[#B91C1C] hover:text-white'
+                                : 'bg-[#25134D] text-[#D1B8FF] hover:bg-[#B91C1C] hover:text-white'
+                            }`}
+                            title="Hapus Akun"
+                          >
+                            <Icon name="trash" className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Form Tambah Akun Baru (Jika < 15) */}
+                {accounts.length < 15 ? (
+                  <form onSubmit={handleCreateAccount} className="card-3d-soft rounded-3xl p-5 space-y-3">
+                    <h3 className="text-sm font-extrabold text-[#0B0720]">
+                      + Tambah Akun Trading Baru ({15 - accounts.length} slot tersisa)
+                    </h3>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Nama Akun / Broker</label>
+                      <input
+                        type="text"
+                        required
+                        value={newAccName}
+                        onChange={(e) => setNewAccName(e.target.value)}
+                        placeholder="Contoh: FTMO 10K / Exness Zero"
+                        className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs font-semibold placeholder-[#9D71E8]/60"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Mata Uang Akun</label>
+                      <div className="grid grid-cols-3 gap-2">
+                        {['USD', 'USDC', 'IDR'].map((curr) => (
+                          <button
+                            key={curr}
+                            type="button"
+                            onClick={() => setNewAccCurrency(curr)}
+                            className={`py-2.5 rounded-2xl font-mono-num text-xs font-extrabold transition ${
+                              newAccCurrency === curr
+                                ? 'bg-[#0B0720] text-[#D1B8FF] shadow-md'
+                                : 'bg-[#0B0720]/10 text-[#0B0720]'
+                            }`}
+                          >
+                            {curr}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">
+                          Saldo Awal ({newAccCurrency})
+                        </label>
+                        <input
+                          type="number"
+                          step="any"
+                          required
+                          value={newAccBalance}
+                          onChange={(e) => setNewAccBalance(e.target.value)}
+                          placeholder={newAccCurrency === 'IDR' ? '10000000' : '1000'}
+                          className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] font-mono-num text-xs font-bold"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">
+                          Target Harian ({newAccCurrency})
+                        </label>
+                        <input
+                          type="number"
+                          step="any"
+                          required
+                          value={newAccTarget}
+                          onChange={(e) => setNewAccTarget(e.target.value)}
+                          placeholder={newAccCurrency === 'IDR' ? '500000' : '50'}
+                          className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] font-mono-num text-xs font-bold"
+                        />
+                      </div>
+                    </div>
+
+                    <button type="submit" className="w-full btn-3d-primary py-3 rounded-2xl text-xs font-extrabold">
+                      Simpan Akun Trading
+                    </button>
+                  </form>
+                ) : (
+                  <div className="card-3d-obsidian rounded-3xl p-4 text-center text-xs font-bold text-[#D1B8FF]">
+                    Batas maksimal 15 akun trading telah tercapai. Hapus salah satu akun untuk membuat yang baru.
+                  </div>
+                )}
+              </main>
+            )}
+
+            {/* ================= BOTTOM NAVIGATION (NO LOT CALCULATOR) ================= */}
+            <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[400px] z-30 rounded-3xl bg-[#140B30]/95 backdrop-blur-xl border border-[#9D71E8]/40 px-3 py-2 shadow-[0_18px_40px_rgba(0,0,0,0.9)] flex items-center justify-around">
+              {[
+                { id: 'home', label: 'Jurnal', icon: 'home' },
+                { id: 'psych', label: 'Psikologi', icon: 'brain' },
+                { id: 'eval', label: 'Evaluasi', icon: 'check' },
+                { id: 'accounts', label: 'Akun', icon: 'wallet' },
+              ].map((nav) => {
+                const active = activeTab === nav.id;
+                return (
+                  <button
+                    key={nav.id}
+                    onClick={() => setActiveTab(nav.id)}
+                    className={`flex flex-col items-center justify-center py-1.5 px-3.5 rounded-2xl transition ${
+                      active
+                        ? 'bg-[#D1B8FF] text-[#0B0720] font-extrabold shadow-[0_4px_14px_rgba(209,184,255,0.45)]'
+                        : 'text-[#D1B8FF]/70 hover:text-[#F2E9FF]'
+                    }`}
+                  >
+                    <Icon name={nav.icon} className="w-5 h-5" />
+                    <span className="text-[10px] mt-0.5 tracking-wide">{nav.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* ================= MODAL: + CATAT CEPAT (AUTO-CALCULATE) ================= */}
+            {showQuickAdd && (
+              <div className="fixed inset-0 z-40 bg-[#0B0720]/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3">
+                <div className="w-full max-w-md card-3d-lavender rounded-3xl p-5 max-h-[92vh] overflow-y-auto">
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B0720]/70 block">
+                        Input Simpel • Hitung Otomatis
+                      </span>
+                      <h3 className="text-xl font-extrabold text-[#0B0720]">
+                        + Catat Cepat <span className="font-serif-italic font-normal text-2xl">Transaksi</span>
+                      </h3>
+                    </div>
+                    <button
+                      onClick={() => setShowQuickAdd(false)}
+                      className="w-9 h-9 rounded-2xl bg-[#0B0720] text-[#F2E9FF] flex items-center justify-center"
+                    >
+                      <Icon name="close" className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* LIVE AUTO-CALCULATION PREVIEW CARD */}
+                  <div className="rounded-2xl bg-[#0B0720] text-[#F2E9FF] p-3.5 mb-4 border border-[#9D71E8]/40">
+                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#D1B8FF] mb-1.5">
+                      <span>Real-Time Preview ({activeAccount?.currency})</span>
+                      <span>{PAIR_SPECS[formPair]?.label}</span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-2 text-center">
+                      <div>
+                        <span className="block text-[10px] text-[#9D71E8]">PNL</span>
+                        <span className={`font-mono-num text-xs font-extrabold ${livePreview.pnlAccount >= 0 ? 'text-[#D1B8FF]' : 'text-[#FCA5A5]'}`}>
+                          {formatMoney(livePreview.pnlAccount, activeAccount?.currency, true)}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] text-[#9D71E8]">PNL %</span>
+                        <span className={`font-mono-num text-xs font-extrabold ${livePreview.pnlPercent >= 0 ? 'text-[#D1B8FF]' : 'text-[#FCA5A5]'}`}>
+                          {livePreview.pnlPercent >= 0 ? '+' : ''}{livePreview.pnlPercent}%
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] text-[#9D71E8]">Pips</span>
+                        <span className="font-mono-num text-xs font-extrabold text-[#F2E9FF]">
+                          {livePreview.pips >= 0 ? '+' : ''}{livePreview.pips}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] text-[#9D71E8]">R:R</span>
+                        <span className="font-mono-num text-xs font-extrabold text-[#F2E9FF]">
+                          {livePreview.rr !== null ? `1:${livePreview.rr}` : '-'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <form onSubmit={handleSaveTrade} className="space-y-3">
+                    {/* Pair & Direction */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Pair / Instrumen</label>
+                        <select
+                          value={formPair}
+                          onChange={(e) => setFormPair(e.target.value)}
+                          className="w-full rounded-2xl px-3 py-2.5 bg-[#0B0720] text-[#F2E9FF] font-mono-num text-xs font-bold"
+                        >
+                          {Object.keys(PAIR_SPECS).map((p) => (
+                            <option key={p} value={p}>{PAIR_SPECS[p].label}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Arah Posisi</label>
+                        <div className="grid grid-cols-2 gap-1.5 bg-[#0B0720]/15 p-1 rounded-2xl">
+                          {['BUY', 'SELL'].map((dir) => (
+                            <button
+                              key={dir}
+                              type="button"
+                              onClick={() => setFormDir(dir)}
+                              className={`py-1.5 rounded-xl font-mono-num text-xs font-extrabold transition ${
+                                formDir === dir ? 'bg-[#0B0720] text-[#D1B8FF]' : 'text-[#0B0720]'
+                              }`}
+                            >
+                              {dir}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Lot & Stop Loss */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Ukuran Lot</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          required
+                          value={formLot}
+                          onChange={(e) => setFormLot(e.target.value)}
+                          className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] font-mono-num text-xs font-bold"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Stop Loss (Opsional)</label>
+                        <input
+                          type="number"
+                          step="any"
+                          value={formSl}
+                          onChange={(e) => setFormSl(e.target.value)}
+                          placeholder="Hitung R:R"
+                          className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] font-mono-num text-xs font-bold placeholder-[#9D71E8]/50"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Harga Entry & Exit */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Harga Entry</label>
+                        <input
+                          type="number"
+                          step="any"
+                          required
+                          value={formEntry}
+                          onChange={(e) => setFormEntry(e.target.value)}
+                          placeholder={formPair === 'XAUUSD' ? '2645.00' : '1.0850'}
+                          className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] font-mono-num text-xs font-bold placeholder-[#9D71E8]/50"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Harga Exit (Close)</label>
+                        <input
+                          type="number"
+                          step="any"
+                          required
+                          value={formExit}
+                          onChange={(e) => setFormExit(e.target.value)}
+                          placeholder={formPair === 'XAUUSD' ? '2652.50' : '1.0890'}
+                          className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] font-mono-num text-xs font-bold placeholder-[#9D71E8]/50"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Emosi Saat Entry */}
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Kondisi Emosi Saat Entry</label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {ENTRY_EMOTIONS.map((emo) => (
+                          <button
+                            key={emo.id}
+                            type="button"
+                            onClick={() => setFormEntryEmo(emo.id)}
+                            className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${
+                              formEntryEmo === emo.id
+                                ? 'bg-[#0B0720] text-[#D1B8FF]'
+                                : 'bg-[#0B0720]/10 text-[#0B0720]'
+                            }`}
+                          >
+                            {emo.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Emosi Saat Exit */}
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Kondisi Emosi Saat Exit</label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {EXIT_EMOTIONS.map((emo) => (
+                          <button
+                            key={emo.id}
+                            type="button"
+                            onClick={() => setFormExitEmo(emo.id)}
+                            className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${
+                              formExitEmo === emo.id
+                                ? 'bg-[#0B0720] text-[#D1B8FF]'
+                                : 'bg-[#0B0720]/10 text-[#0B0720]'
+                            }`}
+                          >
+                            {emo.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Catatan Singkat */}
+                    <div>
+                      <input
+                        type="text"
+                        value={formNote}
+                        onChange={(e) => setFormNote(e.target.value)}
+                        placeholder="Catatan setup singkat (opsional)..."
+                        className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs font-medium placeholder-[#9D71E8]/60"
+                      />
+                    </div>
+
+                    <button type="submit" className="w-full btn-3d-primary py-3.5 rounded-2xl text-xs font-extrabold tracking-wide">
+                      Simpan ke Jurnal Transaksi
+                    </button>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {/* ================= MODAL: FOTO PROFIL & NAMA ================= */}
+            {showProfileModal && (
+              <div className="fixed inset-0 z-40 bg-[#0B0720]/85 backdrop-blur-md flex items-center justify-center p-4">
+                <div className="w-full max-w-sm card-3d-lavender rounded-3xl p-5 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-extrabold text-[#0B0720]">
+                      Profil <span className="font-serif-italic font-normal text-2xl">Trader</span>
+                    </h3>
+                    <button
+                      onClick={() => setShowProfileModal(false)}
+                      className="w-8 h-8 rounded-xl bg-[#0B0720] text-[#F2E9FF] flex items-center justify-center"
+                    >
+                      <Icon name="close" className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col items-center">
+                    <div className="w-24 h-24 rounded-3xl overflow-hidden border-2 border-[#0B0720] bg-[#25134D] flex items-center justify-center shadow-lg">
+                      {profilePhoto ? (
+                        <img src={profilePhoto} alt="Foto Profil" className="w-full h-full object-cover" />
+                      ) : (
+                        <span className="font-y2k font-black text-2xl text-[#D1B8FF]">
+                          {(userName || 'B').slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                    </div>
+
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePhotoUpload}
+                      className="hidden"
+                    />
+
+                    <div className="mt-3 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="px-3.5 py-2 rounded-xl bg-[#0B0720] text-[#F2E9FF] text-xs font-bold flex items-center gap-1.5"
+                      >
+                        <Icon name="camera" className="w-4 h-4" />
+                        Pilih dari Galeri
+                      </button>
+
+                      {profilePhoto && (
+                        <button
+                          type="button"
+                          onClick={() => setProfilePhoto('')}
+                          className="px-3 py-2 rounded-xl bg-[#B91C1C] text-white text-xs font-bold"
+                        >
+                          Hapus Foto
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Nama Sapaan</label>
+                    <input
+                      type="text"
+                      value={userName}
+                      onChange={(e) => setUserName(e.target.value)}
+                      className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs font-bold"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowProfileModal(false);
+                        setShowSplash(true);
+                      }}
+                      className="px-3.5 py-2.5 rounded-2xl bg-[#0B0720]/15 text-[#0B0720] text-xs font-extrabold flex items-center gap-1.5"
+                    >
+                      <Icon name="sparkles" className="w-4 h-4" />
+                      Putar Intro Y2K
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowProfileModal(false)}
+                      className="btn-3d-primary px-5 py-2.5 rounded-2xl text-xs font-extrabold"
+                    >
+                      Selesai
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

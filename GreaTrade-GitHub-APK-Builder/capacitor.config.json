@@ -1,0 +1,9 @@
+{
+  "appId": "com.greatrade.journal",
+  "appName": "GreaTrade",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#0B0720"
+  }
+}
