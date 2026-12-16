@@ -29,6 +29,7 @@ jobs:
           cd GreaTrade-GitHub-APK-Builder
           npm install
           npx cap add android
+          pip install pillow || pip3 install pillow
           python3 -c "
           import glob
           from PIL import Image
