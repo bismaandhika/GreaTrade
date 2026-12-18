@@ -1,0 +1,77 @@
+name: Refresh GreaTrade Economic Calendar
+
+on:
+  push:
+    branches: [ market-data ]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: economic-calendar-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout market data branch
+        uses: actions/checkout@v4
+        with:
+          ref: market-data
+          fetch-depth: 1
+
+      - name: Fetch Forex Factory weekly calendar
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const url = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
+          (async () => {
+            const response = await fetch(url, {
+              headers: {
+                'User-Agent': 'GreaTrade-EconomicCalendar/1.0 (personal trading journal)',
+                'Accept': 'application/json'
+              },
+              signal: AbortSignal.timeout(20000)
+            });
+            if (!response.ok) throw new Error('Forex Factory returned HTTP ' + response.status);
+            const events = await response.json();
+            if (!Array.isArray(events) || events.length === 0) {
+              throw new Error('Calendar response is empty or invalid; existing data will be preserved.');
+            }
+            const normalized = events.map(event => ({
+              title: event.title || event.event || '',
+              country: event.country || event.currency || '',
+              date: event.date || event.datetime || '',
+              impact: event.impact || 'Unknown',
+              forecast: event.forecast || '',
+              previous: event.previous || '',
+              url: event.url || 'https://www.forexfactory.com/calendar'
+            })).filter(event => event.title && event.date);
+            if (!normalized.length) throw new Error('No valid events found; existing data will be preserved.');
+            const payload = {
+              updatedAt: new Date().toISOString(),
+              source: 'Forex Factory weekly calendar export',
+              status: 'ok',
+              events: normalized
+            };
+            fs.mkdirSync('data', { recursive: true });
+            fs.writeFileSync('data/economic-calendar.json', JSON.stringify(payload, null, 2) + '\n');
+            console.log('Validated and saved ' + normalized.length + ' events.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+      - name: Commit refreshed calendar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/economic-calendar.json
+          if git diff --cached --quiet; then
+            echo "Calendar unchanged; no commit needed."
+          else
+            git commit -m "Refresh economic calendar data"
+            git push origin market-data
+          fi
