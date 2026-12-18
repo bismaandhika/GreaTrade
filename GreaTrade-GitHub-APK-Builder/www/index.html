@@ -130,7 +130,32 @@
     .font-mono-num { font-family: 'JetBrains Mono', monospace !important; font-variant-numeric: tabular-nums; }
     /* Script display reserved for greeting/name only; all utility text stays clean */
 
-    ::-webkit-scrollbar { width: 0px; height: 0px; }
+
+
+    /* CUBIX-INSPIRED VISUAL SYSTEM: violet gradients, restrained lime accents */
+    :root {
+      --gt-bg: #090711; --gt-panel: #171321; --gt-panel-soft: #21192D;
+      --gt-violet: #9B4DFF; --gt-lavender: #C9A5FF; --gt-lime: #C7FF59;
+      --gt-line: rgba(220,205,245,.12);
+    }
+    html, body, #root { background: #090711 !important; color: #F8F5FC !important; }
+    body { background-image: radial-gradient(ellipse at 4% 18%, rgba(129,54,220,.19), transparent 34%), radial-gradient(ellipse at 96% 72%, rgba(88,35,145,.14), transparent 38%) !important; }
+    .card-3d-obsidian { background: linear-gradient(145deg, rgba(35,27,49,.96), rgba(17,14,26,.98)) !important; border: 1px solid var(--gt-line) !important; box-shadow: 0 12px 30px rgba(0,0,0,.18) !important; }
+    .card-3d-lavender { background: linear-gradient(135deg, #7B36C9 0%, #51218B 48%, #24143C 100%) !important; color: #FAF7FF !important; border: 1px solid rgba(218,190,255,.24) !important; box-shadow: 0 12px 32px rgba(95,39,150,.2) !important; }
+    .card-3d-soft { background: linear-gradient(135deg, #21182F, #171321) !important; color: #F5F0FA !important; border: 1px solid var(--gt-line) !important; box-shadow: none !important; }
+    .pill-glow { background: rgba(35,26,49,.9) !important; color: #EDE5F8 !important; border: 1px solid var(--gt-line) !important; box-shadow: none !important; }
+    .btn-3d-primary { background: linear-gradient(110deg, #A44CFF 0%, #7436C7 58%, #55278E 100%) !important; color: white !important; border: 1px solid rgba(229,205,255,.18) !important; box-shadow: 0 8px 24px rgba(119,54,192,.22) !important; }
+    .font-serif-italic { color: var(--gt-lime) !important; }
+    h1,h2,h3,h4 { font-weight: 600 !important; letter-spacing: -.035em; }
+    p, label, button, input, select, textarea { font-weight: 400; }
+    .text-\[\#F2E9FF\], .text-\[\#F5F0FA\] { color: #F8F5FC !important; }
+    .text-\[\#D1B8FF\] { color: #D7C0F5 !important; }
+    .text-\[\#9D71E8\] { color: #B99BDD !important; }
+    .gt-lime { color: var(--gt-lime) !important; }
+    .gt-compact-row { background: rgba(255,255,255,.035); border: 1px solid rgba(220,205,245,.10); border-radius: 15px; padding: 10px 12px; }
+    .gt-tap { cursor: pointer; transition: background .18s ease, transform .18s ease; }
+    .gt-tap:active { transform: scale(.99); }
+    ::-webkit-scrollbar { width: 0; height: 0; }
   </style>
 
   <!-- GLOBAL SELF-HEALING & AUTO-BUG RECOVERY ENGINE -->
@@ -590,6 +615,7 @@
       const [activeTab, setActiveTab] = useState('home');
       const [showQuickAdd, setShowQuickAdd] = useState(false);
       const [showProfileModal, setShowProfileModal] = useState(false);
+      const [showHistoryModal, setShowHistoryModal] = useState(false);
       const [pnlPeriod, setPnlPeriod] = useState('daily');
       const [overtradeStep, setOvertradeStep] = useState(0);
       const [moodChoice, setMoodChoice] = useState('restless');
@@ -964,21 +990,45 @@
       const handlePhotoUpload = (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
+        const allowedTypes = ['image/jpeg', 'image/png'];
+        const extensionOk = /\\.(jpe?g|png)$/i.test(file.name || '');
+        if (!allowedTypes.includes(file.type) && !extensionOk) {
+          triggerToast('Format foto harus JPG, JPEG, atau PNG');
+          e.target.value = '';
+          return;
+        }
+        if (file.size > 6 * 1024 * 1024) {
+          triggerToast('Ukuran foto maksimal 6 MB');
+          e.target.value = '';
+          return;
+        }
         const reader = new FileReader();
+        reader.onerror = () => { triggerToast('Foto gagal dibaca. Coba pilih file lain.'); e.target.value = ''; };
         reader.onload = (ev) => {
           const img = new Image();
+          img.onerror = () => { triggerToast('File gambar tidak valid atau rusak'); e.target.value = ''; };
           img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const size = 256;
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-            const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-            setProfilePhoto(canvas.toDataURL('image/jpeg', 0.85));
-            triggerToast('Foto profil diperbarui');
+            try {
+              const canvas = document.createElement('canvas');
+              const size = 320;
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) throw new Error('Canvas tidak tersedia');
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              const compressedPhoto = canvas.toDataURL('image/jpeg', 0.82);
+              setProfilePhoto(compressedPhoto);
+              try { localStorage.setItem('gt_profile_photo', compressedPhoto); }
+              catch (storageError) { setProfilePhoto(''); triggerToast('Penyimpanan penuh. Hapus foto lama atau kosongkan ruang aplikasi.'); return; }
+              triggerToast('Foto profil diperbarui');
+            } catch (err) {
+              triggerToast('Foto tidak dapat diproses. Coba gambar lain.');
+            } finally {
+              e.target.value = '';
+            }
           };
           img.src = ev.target.result;
         };
@@ -1170,13 +1220,15 @@
                       return <span className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${label === 'BUY' ? 'bg-emerald-200 text-emerald-950' : label === 'SELL' ? 'bg-rose-200 text-rose-950' : 'bg-amber-100 text-amber-950'}`}>{marketLoading ? 'LOADING' : label}</span>;
                     })()}
                   </div>
-                  {calendarEvents.slice(0, 3).length > 0 ? calendarEvents.slice(0, 3).map((event, index) => (
-                    <div key={'home-news-' + index} className="rounded-2xl bg-white/5 border border-[#9D71E8]/20 p-3">
-                      <div className="flex items-center justify-between gap-2"><span className="text-[9px] font-extrabold text-[#D1B8FF]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} · {event.country}</span><span className="text-[9px] uppercase font-extrabold text-amber-200">{event.impact}</span></div>
-                      <p className="text-xs font-extrabold text-[#F2E9FF] mt-1">{event.insight?.name || event.title}</p>
-                      <p className="text-[10px] text-[#D1B8FF]/80 mt-1">{event.insight?.explanation || event.title}</p>
-                    </div>
-                  )) : <p className="text-[10px] text-[#D1B8FF]/75">{marketLoading ? 'Memuat agenda ekonomi...' : 'Agenda ekonomi belum tersedia. Buka Market Intelligence untuk cek status sumber.'}</p>}
+                  <button type="button" onClick={() => setActiveTab('markets')} className="w-full text-left space-y-2 gt-tap" aria-label="Buka semua berita ekonomi">
+                    {calendarEvents.slice(0, 2).length > 0 ? calendarEvents.slice(0, 2).map((event, index) => (
+                      <div key={'home-news-' + index} className="gt-compact-row">
+                        <div className="flex items-center justify-between gap-2"><span className="text-[9px] text-[#D7C0F5]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} · {event.country}</span><span className="text-[9px] uppercase text-amber-200">{event.impact}</span></div>
+                        <p className="text-[11px] font-medium text-[#F8F5FC] mt-1">{event.insight?.name || event.title}</p>
+                      </div>
+                    )) : <div className="gt-compact-row text-[10px] text-[#D7C0F5]">{marketLoading ? 'Memuat agenda ekonomi...' : 'Agenda belum tersedia · Ketuk untuk detail sumber'}</div>}
+                    <span className="block text-right text-[9px] text-[#C7FF59]">Buka Market Intelligence ↗</span>
+                  </button>
                   <p className="text-[9px] text-[#9D71E8]">Bias adalah indikasi tren teknikal, bukan sinyal pasti. Tunggu konfirmasi harga dan kelola risiko.</p>
                 </section>
 
@@ -1302,97 +1354,18 @@
                   <span className="font-serif-italic text-xl text-[#F2E9FF] pr-1">Entry →</span>
                 </button>
 
-                {/* RECENT TRADES LIST */}
-                <section className="pt-1">
-                  <div className="flex items-center justify-between mb-3 px-1">
-                    <h3 className="text-sm font-extrabold tracking-tight text-[#F2E9FF]">
-                      Riwayat <span className="font-serif-italic font-normal text-xl text-[#D1B8FF]">Jurnal Transaksi</span>
-                    </h3>
-                    <span className="font-mono-num text-xs text-[#9D71E8]">
-                      {accountTrades.length} Transaksi
-                    </span>
-                  </div>
-
-                  {accountTrades.length === 0 ? (
-                    <div className="card-3d-obsidian rounded-3xl p-6 text-center">
-                      <p className="text-sm font-semibold text-[#D1B8FF]">Belum ada catatan transaksi di akun ini.</p>
-                      <p className="text-xs text-[#9D71E8] mt-1">Tekan tombol "+ Catat Cepat Transaksi" di atas.</p>
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {accountTrades.map((trade) => {
-                        const isWin = trade.pnlAccount >= 0;
-                        const entryEmoObj = ENTRY_EMOTIONS.find(e => e.id === trade.entryEmotion);
-                        return (
-                          <div key={trade.id} className="card-3d-lavender rounded-3xl p-4 relative">
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-2.5">
-                                <span className={`px-2.5 py-1 rounded-xl font-mono-num text-xs font-extrabold ${
-                                  trade.direction === 'BUY'
-                                    ? 'bg-[#0B0720] text-[#D1B8FF]'
-                                    : 'bg-[#25134D] text-[#F2E9FF]'
-                                }`}>
-                                  {trade.direction}
-                                </span>
-                                <div>
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="font-extrabold text-base text-[#0B0720]">{trade.pair}</span>
-                                    <span className="font-mono-num text-xs font-bold text-[#0B0720]/70">
-                                      • {trade.lot} Lot
-                                    </span>
-                                  </div>
-                                  <span className="font-mono-num text-[11px] font-semibold text-[#0B0720]/70">
-                                    {trade.date} • {trade.time}
-                                  </span>
-                                </div>
-                              </div>
-
-                              <div className="text-right">
-                                <span className={`font-mono-num text-base font-extrabold block ${
-                                  isWin ? 'text-[#0B0720]' : 'text-[#B91C1C]'
-                                }`}>
-                                  {formatMoney(trade.pnlAccount, activeAccount?.currency, true)}
-                                </span>
-                                <span className={`font-mono-num text-xs font-bold ${
-                                  isWin ? 'text-[#0B0720]/80' : 'text-[#B91C1C]'
-                                }`}>
-                                  {trade.pnlPercent >= 0 ? '+' : ''}{trade.pnlPercent}% ({trade.pips >= 0 ? '+' : ''}{trade.pips} pips)
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="mt-3 pt-2.5 border-t border-[#0B0720]/15 flex items-center justify-between text-[11px] font-mono-num font-bold text-[#0B0720]/85">
-                              <span>In: {trade.entry}</span>
-                              <span>Out: {trade.exit}</span>
-                              <span>RR: {trade.rr !== null ? `1:${trade.rr}` : 'N/A'}</span>
-                              <button
-                                onClick={() => handleDeleteTrade(trade.id)}
-                                className="p-1 rounded-lg bg-[#0B0720]/10 hover:bg-[#B91C1C] hover:text-white text-[#0B0720] transition"
-                                title="Hapus Transaksi"
-                              >
-                                <Icon name="trash" className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-
-                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                                entryEmoObj?.safe
-                                  ? 'bg-[#0B0720] text-[#D1B8FF]'
-                                  : 'bg-[#B91C1C] text-[#FFFFFF]'
-                              }`}>
-                                Emosi: {entryEmoObj?.label || 'Netral'}
-                              </span>
-                              {trade.note && (
-                                <span className="text-[11px] font-medium text-[#0B0720]/80 italic truncate max-w-[210px]">
-                                  "{trade.note}"
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
+                {/* RECENT TRADES: compact preview, tap to open full history */}
+                <section className="card-3d-obsidian rounded-3xl p-3.5 space-y-2">
+                  <button type="button" onClick={() => setShowHistoryModal(true)} className="w-full flex items-center justify-between text-left gt-tap">
+                    <span><span className="block text-sm font-semibold text-[#F8F5FC]">Riwayat Trade</span><span className="block text-[10px] text-[#B99BDD] mt-0.5">{accountTrades.length} transaksi · akun aktif</span></span>
+                    <span className="text-[10px] font-medium text-[#C7FF59]">Lihat semua ↗</span>
+                  </button>
+                  {accountTrades.length === 0 ? <p className="text-[10px] text-[#B99BDD] px-1 pb-1">Belum ada transaksi di akun ini.</p> : accountTrades.slice(0,2).map(trade => (
+                    <button type="button" key={trade.id} onClick={() => setShowHistoryModal(true)} className="w-full gt-compact-row flex items-center justify-between gap-3 text-left gt-tap">
+                      <span className="min-w-0"><span className="block text-[11px] font-medium text-[#F8F5FC]">{trade.pair} <span className="text-[#B99BDD]">· {trade.direction}</span></span><span className="block text-[9px] text-[#B99BDD] mt-0.5">{trade.date} · {trade.time}</span></span>
+                      <span className={`font-mono-num text-[11px] ${Number(trade.pnlAccount) >= 0 ? 'text-[#C7FF59]' : 'text-rose-300'}`}>{formatMoney(trade.pnlAccount, activeAccount?.currency, true)}</span>
+                    </button>
+                  ))}
                 </section>
               </main>
             )}
@@ -1957,6 +1930,27 @@
               </div>
             )}
 
+            {showHistoryModal && (
+              <div className="fixed inset-0 z-[65] bg-[#080711]/90 backdrop-blur-md flex items-end sm:items-center justify-center p-3">
+                <div className="w-full max-w-lg max-h-[88vh] overflow-hidden rounded-[26px] border border-white/10 bg-[#171321] flex flex-col">
+                  <div className="p-4 flex items-center justify-between border-b border-white/10">
+                    <div><h3 className="text-base font-semibold text-[#F8F5FC]">Riwayat Trade</h3><p className="text-[10px] text-[#B99BDD] mt-1">{activeAccount?.name} · {accountTrades.length} transaksi</p></div>
+                    <button type="button" onClick={() => setShowHistoryModal(false)} className="w-9 h-9 rounded-full bg-white/5 text-white flex items-center justify-center"><Icon name="close" className="w-4 h-4"/></button>
+                  </div>
+                  <div className="p-3 overflow-y-auto space-y-2">
+                    {accountTrades.length === 0 ? <p className="text-xs text-[#B99BDD] text-center py-8">Belum ada transaksi.</p> : accountTrades.map(trade => (
+                      <div key={'history-modal-'+trade.id} className="rounded-2xl border border-white/10 bg-white/[.035] p-3">
+                        <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-medium text-white">{trade.pair} · {trade.direction}</p><p className="text-[10px] text-[#B99BDD] mt-1">{trade.date} · {trade.time} · {trade.lot} lot</p></div><p className={`font-mono-num text-xs ${Number(trade.pnlAccount)>=0?'text-[#C7FF59]':'text-rose-300'}`}>{formatMoney(trade.pnlAccount,activeAccount?.currency,true)}</p></div>
+                        <div className="grid grid-cols-3 gap-2 mt-3 text-[10px] text-[#D7C0F5]"><span>Entry: {trade.entry}</span><span>Exit: {trade.exit}</span><span>RR: {trade.rr ?? '—'}</span></div>
+                        {trade.note && <p className="text-[10px] text-[#B99BDD] mt-2">{trade.note}</p>}
+                        <div className="flex justify-end mt-2"><button type="button" onClick={() => handleDeleteTrade(trade.id)} className="text-[10px] text-rose-300 px-2 py-1">Hapus trade</button></div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* ================= MODAL: FOTO PROFIL, NAMA & AUTO-FIX SYSTEM ================= */}
             {showProfileModal && (
               <div className="fixed inset-0 z-40 bg-[#0B0720]/85 backdrop-blur-md flex items-center justify-center p-4">
@@ -1987,7 +1981,7 @@
                     <input
                       ref={fileInputRef}
                       type="file"
-                      accept="image/*"
+                      accept=".jpg,.jpeg,.png,image/jpeg,image/png"
                       onChange={handlePhotoUpload}
                       className="hidden"
                     />
