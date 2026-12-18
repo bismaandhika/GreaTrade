@@ -641,7 +641,7 @@
       if (payload.status !== 'ok' || payload.events.length === 0) {
         throw new Error('Feed kalender belum memiliki data terbaru');
       }
-      return payload.events;
+      return payload;
     }
 
     // --- MAIN APPLICATION ---
@@ -667,6 +667,8 @@
       const [marketRefreshing, setMarketRefreshing] = useState(false);
       const marketLoaderRef = useRef(null);
       const [calendarEvents, setCalendarEvents] = useState([]);
+      const [marketHeadlines, setMarketHeadlines] = useState([]);
+      const [marketSourceCount, setMarketSourceCount] = useState(0);
       const [usdIdrRate, setUsdIdrRate] = useState(null);
       const [usdIdrUpdated, setUsdIdrUpdated] = useState('');
       const [marketBias, setMarketBias] = useState([]);
@@ -849,8 +851,9 @@
           try {
             // Feed Forex Factory gratis hanya menyediakan minggu berjalan.
             // Gunakan fallback CORS untuk WebView yang memblokir request lintas domain.
-            const rawEvents = await fetchForexCalendar();
-            if (!rawEvents.length) failures.push('Kalender berita tidak merespons. Coba refresh lagi atau buka sumber Forex Factory.');
+            const marketFeed = await fetchForexCalendar();
+            const rawEvents = marketFeed.events || [];
+            if (!rawEvents.length && !(marketFeed.headlines || []).length) failures.push('Belum ada agenda atau headline yang berhasil diambil dari provider.');
             else {
               const events = rawEvents.map(item => ({
                 title: item.title || item.event || 'Agenda ekonomi',
@@ -865,7 +868,11 @@
                 const date = new Date(item.date);
                 return !Number.isNaN(date.getTime()) && date >= now && date <= horizon;
               }).sort((a, b) => new Date(a.date) - new Date(b.date));
-              if (!cancelled) setCalendarEvents(events);
+              if (!cancelled) {
+                setCalendarEvents(events);
+                setMarketHeadlines((marketFeed.headlines || []).filter(item => ['US','OIL','GOLD'].includes(String(item.category || '').toUpperCase())).slice(0, 12));
+                setMarketSourceCount(Number(marketFeed.sourceCount || 0));
+              }
             }
           } catch (err) {
             failures.push('Feed kalender belum tersedia. Coba refresh lagi setelah sinkronisasi server selesai.');
@@ -1744,7 +1751,7 @@
                   ))}
                 </section>
                 <section className="card-3d-soft rounded-3xl p-4 space-y-3">
-                  <div className="flex items-center justify-between gap-2"><div><span className="text-[10px] uppercase tracking-widest text-[#6A2FC8] font-extrabold">US · OIL · GOLD · MULTI-SOURCE</span><h3 className="text-lg font-extrabold text-[#0B0720]">Upcoming News</h3></div><span className="text-[10px] font-extrabold text-[#6A2FC8]">{calendarEvents.length} events</span></div>
+                  <div className="flex items-center justify-between gap-2"><div><span className="text-[10px] uppercase tracking-widest text-[#6A2FC8] font-extrabold">US · OIL · GOLD · {marketSourceCount}/7 SOURCES</span><h3 className="text-lg font-extrabold text-[#0B0720]">Upcoming News</h3></div><span className="text-[10px] font-extrabold text-[#6A2FC8]">{calendarEvents.length} events</span></div>
                   {marketLoading && <p className="text-xs text-[#6A2FC8]">Memuat kalender ekonomi...</p>}
                   {!marketLoading && calendarEvents.length === 0 && <p className="text-xs text-[#0B0720]/70">Belum ada event dalam jangkauan 10 hari, atau provider sedang tidak tersedia.</p>}
                   <div className="space-y-2">
@@ -1758,7 +1765,11 @@
                       </a>
                     ))}
                   </div>
-                  <p className="text-[10px] text-[#0B0720]/60">Agenda difilter untuk US, Oil, dan Gold. Data dihimpun dari beberapa provider; waktu mengikuti zona perangkat. Klik event untuk membuka sumber.</p>
+                  {marketHeadlines.length > 0 && <div className="pt-2 border-t border-[#9D71E8]/20 space-y-2">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#56318A]">Market headlines · 7-day context</p>
+                    {marketHeadlines.slice(0, 6).map((item, index) => <a key={item.url + index} href={item.url} target="_blank" rel="noreferrer" className="block rounded-xl bg-white/70 p-2.5 text-[#171020] border border-[#9D71E8]/15"><span className="text-[9px] font-bold text-[#56318A]">{item.category} · {item.source}</span><p className="text-[11px] font-semibold text-[#171020] mt-0.5">{item.title}</p></a>)}
+                  </div>}
+                  <p className="text-[10px] text-[#30283A]">Agenda difilter untuk US, Oil, dan Gold. Kalender dijadwalkan sinkron setiap jam; headline memberi konteks tujuh hari terakhir. Waktu mengikuti zona perangkat.</p>
                 </section>
                 {marketError && <div className="rounded-2xl border border-amber-300/30 bg-amber-200/10 p-3 text-[10px] text-amber-100">{marketError}</div>}
                 <div className="text-center text-[10px] text-[#9D71E8]">Market data checked: {marketUpdated ? new Date(marketUpdated).toLocaleString('id-ID') : '—'} · Auto refresh 5 menit + saat aplikasi aktif kembali</div>
