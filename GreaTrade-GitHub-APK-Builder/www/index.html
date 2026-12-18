@@ -297,7 +297,13 @@
       { id: 'acc-3', name: 'Akun Lokal Scalping', currency: 'IDR', initialBalance: 15000000, dailyTarget: 1000000 },
     ];
 
-    const todayISO = () => new Date().toISOString().split('T')[0];
+    const todayISO = () => {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    };
 
     const INITIAL_TRADES = [
       {
@@ -460,6 +466,18 @@
       return localDateKey(start);
     }
 
+    async function fetchJsonWithTimeout(url, timeoutMs = 12000) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return await response.json();
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
     // --- MAIN APPLICATION ---
     function App() {
       // Lewati splash jika baru saja melakukan refresh manual (?r=...)
@@ -477,6 +495,9 @@
       const [showProfileModal, setShowProfileModal] = useState(false);
       const [pnlPeriod, setPnlPeriod] = useState('daily');
       const [overtradeStep, setOvertradeStep] = useState(0);
+      const [moodChoice, setMoodChoice] = useState('restless');
+      const [marketRefreshing, setMarketRefreshing] = useState(false);
+      const marketLoaderRef = useRef(null);
       const [calendarEvents, setCalendarEvents] = useState([]);
       const [usdIdrRate, setUsdIdrRate] = useState(null);
       const [usdIdrUpdated, setUsdIdrUpdated] = useState('');
@@ -648,49 +669,51 @@
 
       useEffect(() => {
         let cancelled = false;
-        const loadMarketData = async () => {
-          setMarketLoading(true);
-          setMarketError('');
+        let loading = false;
+        const loadMarketData = async (manual = false) => {
+          if (loading || cancelled) return;
+          loading = true;
+          if (manual) setMarketRefreshing(true);
+          if (!marketUpdated) setMarketLoading(true);
           const failures = [];
+          const now = new Date();
+          const horizon = new Date(now.getTime() + 10 * 24 * 60 * 60 * 1000);
           try {
-            const urls = [
+            const calendarUrls = [
               'https://nfs.faireconomy.media/ff_calendar_thisweek.json',
               'https://nfs.faireconomy.media/ff_calendar_nextweek.json'
             ];
-            const results = await Promise.allSettled(urls.map(url => fetch(url, { cache: 'no-store' }).then(res => {
-              if (!res.ok) throw new Error('Calendar HTTP ' + res.status);
-              return res.json();
-            })));
-            const rawEvents = results.filter(r => r.status === 'fulfilled' && Array.isArray(r.value)).flatMap(r => r.value);
-            if (!rawEvents.length) failures.push('Kalender Forex Factory tidak dapat dimuat.');
-            const now = new Date();
-            const horizon = new Date(now.getTime() + 10 * 24 * 60 * 60 * 1000);
-            const events = rawEvents.map(item => ({
-              title: item.title || item.event || 'Economic event',
-              country: item.country || item.currency || '',
-              impact: item.impact || 'Unknown',
-              date: item.date || item.datetime || '',
-              forecast: item.forecast || '',
-              previous: item.previous || '',
-              url: item.url || 'https://www.forexfactory.com/calendar'
-            })).filter(item => {
-              const date = new Date(item.date);
-              return !Number.isNaN(date.getTime()) && date >= now && date <= horizon;
-            }).sort((a, b) => new Date(a.date) - new Date(b.date));
-            if (!cancelled) setCalendarEvents(events);
-          } catch (err) { failures.push(err.message); }
-
+            const results = await Promise.allSettled(calendarUrls.map(url => fetchJsonWithTimeout(url)));
+            const rawEvents = results.filter(result => result.status === 'fulfilled' && Array.isArray(result.value)).flatMap(result => result.value);
+            if (!rawEvents.length) failures.push('Kalender berita tidak merespons. Coba refresh lagi atau buka sumber Forex Factory.');
+            else {
+              const events = rawEvents.map(item => ({
+                title: item.title || item.event || 'Economic event',
+                country: item.country || item.currency || '',
+                impact: item.impact || 'Unknown',
+                date: item.date || item.datetime || '',
+                forecast: item.forecast || '',
+                previous: item.previous || '',
+                url: item.url || 'https://www.forexfactory.com/calendar'
+              })).filter(item => {
+                const date = new Date(item.date);
+                return !Number.isNaN(date.getTime()) && date >= now && date <= horizon;
+              }).sort((a, b) => new Date(a.date) - new Date(b.date));
+              if (!cancelled) setCalendarEvents(events);
+            }
+          } catch (err) {
+            failures.push('Kalender berita: ' + (err.name === 'AbortError' ? 'waktu permintaan habis.' : err.message));
+          }
           try {
-            const response = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
-            if (!response.ok) throw new Error('FX HTTP ' + response.status);
-            const fx = await response.json();
-            if (fx.result !== 'success' || !fx.rates?.IDR) throw new Error('Kurs USD/IDR tidak tersedia');
+            const fx = await fetchJsonWithTimeout('https://open.er-api.com/v6/latest/USD');
+            if (fx.result !== 'success' || !Number(fx.rates?.IDR)) throw new Error('Kurs USD/IDR tidak tersedia');
             if (!cancelled) {
               setUsdIdrRate(Number(fx.rates.IDR));
               setUsdIdrUpdated(fx.time_last_update_utc || '');
             }
-          } catch (err) { failures.push('Kurs USD/IDR: ' + err.message); }
-
+          } catch (err) {
+            failures.push('Kurs USD/IDR: ' + (err.name === 'AbortError' ? 'waktu permintaan habis.' : err.message));
+          }
           const instruments = [
             { symbol: 'GC=F', label: 'Gold (XAU proxy)', pair: 'XAUUSD' },
             { symbol: 'DX-Y.NYB', label: 'US Dollar Index', pair: 'DXY' }
@@ -698,29 +721,44 @@
           const biases = await Promise.all(instruments.map(async item => {
             try {
               const url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(item.symbol) + '?range=3mo&interval=1d';
-              const response = await fetch(url, { cache: 'no-store' });
-              if (!response.ok) throw new Error('Market data HTTP ' + response.status);
-              const json = await response.json();
+              const json = await fetchJsonWithTimeout(url);
               const quote = json.chart?.result?.[0]?.indicators?.quote?.[0]?.close || [];
-              const closes = quote.filter(v => Number.isFinite(v));
+              const closes = quote.filter(value => Number.isFinite(value));
               if (closes.length < 20) throw new Error('Data historis belum cukup');
               const last = closes[closes.length - 1];
               const sma5 = closes.slice(-5).reduce((a, b) => a + b, 0) / 5;
               const sma20 = closes.slice(-20).reduce((a, b) => a + b, 0) / 20;
               const bias = last > sma20 && sma5 > sma20 ? 'BUY' : (last < sma20 && sma5 < sma20 ? 'SELL' : 'NEUTRAL');
-              return { ...item, last, sma5, sma20, bias, source: 'Yahoo Finance • SMA 5/20' };
-            } catch (err) { return { ...item, bias: 'UNAVAILABLE', error: err.message, source: 'Yahoo Finance' }; }
+              return { ...item, last, sma5, sma20, bias, source: 'Yahoo Finance · SMA 5/20' };
+            } catch (err) {
+              return { ...item, bias: 'UNAVAILABLE', error: err.name === 'AbortError' ? 'Request timeout' : err.message, source: 'Yahoo Finance' };
+            }
           }));
           if (!cancelled) {
             setMarketBias(biases);
+            if (biases.some(item => item.bias === 'UNAVAILABLE')) failures.push('Sebagian data forecasting tidak tersedia (bisa karena pembatasan koneksi/CORS provider).');
+            setMarketError(failures.join(' '));
             setMarketUpdated(new Date().toISOString());
-            if (failures.length) setMarketError(failures.join(' '));
             setMarketLoading(false);
+            setMarketRefreshing(false);
           }
+          loading = false;
         };
+        marketLoaderRef.current = loadMarketData;
         loadMarketData();
-        const timer = setInterval(loadMarketData, 15 * 60 * 1000);
-        return () => { cancelled = true; clearInterval(timer); };
+        const timer = setInterval(() => loadMarketData(false), 5 * 60 * 1000);
+        const refreshOnFocus = () => {
+          if (document.visibilityState === 'visible') loadMarketData(false);
+        };
+        window.addEventListener('focus', refreshOnFocus);
+        document.addEventListener('visibilitychange', refreshOnFocus);
+        return () => {
+          cancelled = true;
+          clearInterval(timer);
+          window.removeEventListener('focus', refreshOnFocus);
+          document.removeEventListener('visibilitychange', refreshOnFocus);
+          marketLoaderRef.current = null;
+        };
       }, []);
 
       const acknowledgeOvertrade = () => {
@@ -897,6 +935,22 @@
                   <h2 className="font-y2k text-xl leading-tight mt-2">DON'T OVERTRADE.</h2>
                   <p className="font-extrabold text-sm mt-3">Jangan FOMO. Jangan revenge trade.</p>
                   <p className="text-xs mt-2 text-[#0B0720]/75 leading-relaxed">Market akan selalu buka lagi. Tidak semua pergerakan harus kamu ambil. Lindungi modal dan keputusanmu.</p>
+                  <div className="mt-5 rounded-2xl bg-white/55 p-3 text-left">
+                    <p className="text-[10px] uppercase tracking-wider font-extrabold text-[#6A2FC8]">Quick mood check</p>
+                    <p className="text-xs font-bold mt-1">Jujur, kondisi kepala lo sekarang gimana?</p>
+                    <div className="grid grid-cols-3 gap-2 mt-3">
+                      {[
+                        { id: 'calm', emoji: '😌', label: 'Calm' },
+                        { id: 'restless', emoji: '😵‍💫', label: 'Gelisah' },
+                        { id: 'angry', emoji: '😤', label: 'Emosi' }
+                      ].map(mood => (
+                        <button key={mood.id} onClick={() => setMoodChoice(mood.id)} className={`rounded-xl py-2 px-1 border text-center transition ${moodChoice === mood.id ? 'bg-[#6A2FC8] text-white border-[#6A2FC8] shadow-lg scale-[1.02]' : 'bg-white/60 text-[#0B0720] border-[#9D71E8]/30'}`}>
+                          <span className="block text-xl">{mood.emoji}</span><span className="block text-[10px] font-extrabold mt-1">{mood.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-[10px] text-[#0B0720]/65 mt-2">{moodChoice === 'calm' ? 'Bagus. Tetap ikuti trading plan, bukan ego.' : moodChoice === 'angry' ? 'Jangan balas market. Beri jarak sebelum ambil keputusan.' : 'Tidak perlu buru-buru. Ambil jeda sebelum menyentuh tombol Buy/Sell.'}</p>
+                  </div>
                   <button onClick={() => setOvertradeStep(2)} className="w-full mt-5 py-3.5 rounded-2xl bg-[#0B0720] text-[#F2E9FF] text-xs font-extrabold tracking-wide">NEXT — PAUSE FOR A MOMENT</button>
                   <button onClick={acknowledgeOvertrade} className="mt-3 text-[11px] font-bold text-[#0B0720]/65">Tutup pengingat</button>
                 </div>
@@ -907,6 +961,10 @@
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.22em]">A little reset</p>
                   <h2 className="font-y2k text-xl leading-tight mt-2">GET YOUR SOUL CALM.</h2>
                   <p className="text-sm font-bold mt-4">Tarik napas. Kamu tidak sedang dikejar market.</p>
+                  <div className="rounded-2xl bg-white/55 p-3 mt-4">
+                    <p className="text-[10px] uppercase tracking-wider font-extrabold">Your reset reminder</p>
+                    <p className="text-xs font-bold mt-1">{moodChoice === 'angry' ? 'You do not need to win it back right now.' : moodChoice === 'restless' ? 'Slow down. There is no setup worth losing your peace.' : 'Stay grounded. Discipline is also knowing when to stop.'}</p>
+                  </div>
                   <p className="text-xs mt-2 leading-relaxed">Tarik napas 4 detik · tahan 4 detik · hembuskan 6 detik. Ulangi pelan-pelan. Tidak perlu membalas market sekarang.</p>
                   <button onClick={acknowledgeOvertrade} className="w-full mt-5 py-3.5 rounded-2xl bg-[#831843] text-white text-xs font-extrabold">Udah tenang 🧘</button>
                 </div>
@@ -1507,7 +1565,13 @@
                 <div className="px-1">
                   <span className="pill-glow px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Macro & FX desk</span>
                   <h2 className="mt-2 text-2xl font-extrabold text-[#F2E9FF]">Market <span className="font-serif-italic font-normal text-3xl text-[#D1B8FF]">Intelligence</span></h2>
-                  <p className="text-[11px] text-[#9D71E8] mt-1">Upcoming in 10 days · Public market data</p>
+                  <div className="flex items-center justify-between gap-2 mt-1">
+                    <p className="text-[11px] text-[#9D71E8]">Upcoming in 10 days · Public market data</p>
+                    <button onClick={() => marketLoaderRef.current?.(true)} disabled={marketRefreshing} className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#D1B8FF] text-[#0B0720] px-3 py-2 text-[10px] font-extrabold disabled:opacity-60">
+                      <Icon name="refresh" className={marketRefreshing ? 'w-3.5 h-3.5 animate-spin-once' : 'w-3.5 h-3.5'} />
+                      {marketRefreshing ? 'Updating' : 'Refresh'}
+                    </button>
+                  </div>
                 </div>
                 <section className="card-3d-lavender rounded-3xl p-5">
                   <div className="flex items-center justify-between gap-2">
@@ -1544,7 +1608,7 @@
                   <p className="text-[10px] text-[#0B0720]/60">Data kalender dari Forex Factory. Waktu mengikuti zona waktu perangkat. Klik event untuk membuka sumber.</p>
                 </section>
                 {marketError && <div className="rounded-2xl border border-amber-300/30 bg-amber-200/10 p-3 text-[10px] text-amber-100">{marketError}</div>}
-                <div className="text-center text-[10px] text-[#9D71E8]">Market data checked: {marketUpdated ? new Date(marketUpdated).toLocaleString('id-ID') : '—'} · Auto refresh 15 menit</div>
+                <div className="text-center text-[10px] text-[#9D71E8]">Market data checked: {marketUpdated ? new Date(marketUpdated).toLocaleString('id-ID') : '—'} · Auto refresh 5 menit + saat aplikasi aktif kembali</div>
               </main>
             )}
 
