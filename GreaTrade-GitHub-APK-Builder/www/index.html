@@ -1333,7 +1333,7 @@
                     <div className="flex items-center justify-between mb-2"><span className="text-[10px] uppercase tracking-wider font-bold text-[#D1B8FF]">Kurva Akumulasi PnL</span><span className="text-[9px] text-[#9D71E8]">{pnlChartSeries.length} titik transaksi</span></div>
                     {pnlChartSeries.length > 0 ? <svg viewBox="0 0 320 110" className="w-full h-28 overflow-visible" role="img" aria-label="Grafik akumulasi PnL"><line x1="8" y1={98 - ((0 - chartMin) / chartRange) * 82} x2="312" y2={98 - ((0 - chartMin) / chartRange) * 82} stroke="#9D71E8" strokeDasharray="4 4" opacity=".6"/><polyline points={pnlChartPoints} fill="none" stroke="#C8A7FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>{pnlChartSeries.map((point,index) => <circle key={index} cx={pnlChartSeries.length <= 1 ? 160 : 12 + (index * 296 / (pnlChartSeries.length - 1))} cy={98 - ((point.value - chartMin) / chartRange) * 82} r="3" fill="#D7FF69" />)}</svg> : <p className="text-xs text-[#B99BDD] py-6 text-center">Belum ada transaksi pada periode ini.</p>}
                     <div className="flex justify-between text-[9px] text-[#9D71E8]"><span>{pnlChartSeries[0]?.date || '—'}</span><span>{pnlChartSeries[pnlChartSeries.length - 1]?.date || '—'}</span></div>
-                  </div>
+                  </div>}
                 </section>
 
                 <section className="card-3d-obsidian rounded-[26px] p-3.5 space-y-2.5">
