@@ -969,13 +969,13 @@
           const userPrompt = 'Hubungkan data yang telah diolah berikut; jangan mulai analisis dari nol:\n' + JSON.stringify(facts);
           const isGemini = appSettings.aiEndpoint.includes('generativelanguage.googleapis.com');
           let endpoint = appSettings.aiEndpoint.trim();
-          if (isGemini && !endpoint.includes(':generateContent')) endpoint = endpoint.replace(/\\/+$/, '') + '/models/' + encodeURIComponent(appSettings.aiModel.trim()) + ':generateContent';
+          if (isGemini && !endpoint.includes(':generateContent')) endpoint = endpoint.replace(/\/+$/, '') + '/models/' + encodeURIComponent(appSettings.aiModel.trim()) + ':generateContent';
           const headers = isGemini ? { 'Content-Type': 'application/json', 'x-goog-api-key': appSettings.aiApiKey.trim() } : { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + appSettings.aiApiKey.trim() };
-          const requestBody = isGemini ? { contents: [{ parts: [{ text: systemPrompt + '\\n\\n' + userPrompt }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 650 } } : { model: appSettings.aiModel.trim(), temperature: 0.2, max_tokens: 650, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] };
+          const requestBody = isGemini ? { contents: [{ parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 650 } } : { model: appSettings.aiModel.trim(), temperature: 0.2, max_tokens: 650, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] };
           const response = await fetch(endpoint, { method: 'POST', headers, signal: controller.signal, body: JSON.stringify(requestBody) });
           if (!response.ok) throw new Error('API ' + response.status + ': ' + (await response.text()).slice(0, 180));
           const data = await response.json(); const answer = data.choices?.[0]?.message?.content || data.output_text || data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n');
-          if (!answer) throw new Error('Format respons provider belum dikenali. Gunakan endpoint OpenAI-compatible.');
+          if (!answer) throw new Error('Format respons provider belum dikenali. Periksa endpoint dan model yang dipilih.');
           setAiMarketResult(String(answer));
         } catch (err) { setAiMarketResult(err.name === 'AbortError' ? 'Analisis dihentikan karena melewati batas 12 detik. Coba model Flash/lebih cepat.' : 'Analisis AI gagal: ' + err.message); }
         finally { clearTimeout(timeout); setAiMarketLoading(false); }
