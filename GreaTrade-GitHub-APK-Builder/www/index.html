@@ -1000,6 +1000,7 @@
       const [formSession, setFormSession] = useState('London');
       const [formSetup, setFormSetup] = useState('');
       const [formPhoto, setFormPhoto] = useState('');
+      const [formDetailsOpen, setFormDetailsOpen] = useState(false);
       const tradePhotoInputRef = useRef(null);
       const [goldenRules, setGoldenRules] = useState(() => { try { const v=JSON.parse(localStorage.getItem('gt_golden_rules_v1')||'null'); return Array.isArray(v)?v:['Ikuti trading plan','Risk maksimal sesuai batas','Tidak revenge trade','Berhenti saat target tercapai']; } catch { return ['Ikuti trading plan','Risk maksimal sesuai batas','Tidak revenge trade','Berhenti saat target tercapai']; } });
       const [newGoldenRule, setNewGoldenRule] = useState('');
@@ -1050,7 +1051,7 @@
         setFormExit('');
         setFormSl('');
         setFormNote('');
-        setFormSetup(''); setFormPhoto(''); setFormSession('London');
+        setFormSetup(''); setFormPhoto(''); setFormSession('London'); setFormDetailsOpen(false);
         setShowQuickAdd(false);
         triggerToast('Transaksi berhasil disimpan');
       };
@@ -2056,6 +2057,8 @@
                       </div>
                     </div>
 
+                    <button type="button" onClick={()=>setFormDetailsOpen(v=>!v)} className="w-full rounded-xl border border-[#0B0720]/20 bg-[#0B0720]/10 p-3 text-left text-xs font-bold text-[#0B0720]">{formDetailsOpen ? '− Sembunyikan detail transaksi' : '+ Tambah detail transaksi (sesi, emosi, setup, catatan, foto)'}</button>
+                    {formDetailsOpen && <>
                     <div>
                       <label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Kondisi Emosi Saat Entry</label>
                       <div className="flex flex-wrap gap-1.5">
@@ -2099,7 +2102,8 @@
                     <div><label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Sesi Trading</label><select value={formSession} onChange={e=>setFormSession(e.target.value)} className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs"><option>Asia</option><option>Euro</option><option>London</option><option>US</option></select></div>
                     <div><label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Setup Entry</label><textarea rows="2" value={formSetup} onChange={e=>setFormSetup(e.target.value)} placeholder="Tulis alasan dan struktur entry..." className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs"/></div>
                     <div><label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Catatan</label><textarea rows="2" value={formNote} onChange={e=>setFormNote(e.target.value)} placeholder="Catatan transaksi..." className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs"/></div>
-                    <div><input ref={tradePhotoInputRef} type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onChange={handleTradePhotoUpload} className="hidden"/><button type="button" onClick={()=>tradePhotoInputRef.current?.click()} className="w-full rounded-2xl border border-dashed border-[#9D71E8]/50 p-3 text-xs font-bold text-[#0B0720]">＋ Foto setup · JPG/PNG · maks. 10 MB</button>{formPhoto && <div className="mt-2"><img src={formPhoto} alt="Preview setup" className="w-full max-h-40 object-contain rounded-xl"/><button type="button" onClick={()=>setFormPhoto('')} className="text-[10px] text-rose-300 mt-1">Hapus foto</button></div>}</div>
+                    <div><input ref={tradePhotoInputRef} type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onChange={handleTradePhotoUpload} className="hidden"/><button type="button" onClick={()=>tradePhotoInputRef.current?.click()} className="w-full rounded-2xl border border-dashed border-[#9D71E8]/50 p-3 text-xs font-bold text-[#0B0720]">＋ Foto setup · JPG/JPEG/PNG · maks. 10 MB</button>{formPhoto && <div className="mt-2"><img src={formPhoto} alt="Preview setup" className="w-full max-h-40 object-contain rounded-xl"/><button type="button" onClick={()=>setFormPhoto('')} className="text-[10px] text-rose-300 mt-1">Hapus foto</button></div>}</div>
+                    </>}
 
                     <button type="submit" className="w-full btn-3d-primary py-3.5 rounded-2xl text-xs font-extrabold tracking-wide">
                       Simpan ke Jurnal Transaksi
