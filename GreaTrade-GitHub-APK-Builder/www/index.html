@@ -188,6 +188,17 @@
       border: 1px solid rgba(218,199,241,.18) !important;
     }
 
+
+    /* Final visual polish: brighter violet glow, calmer typography and clear lime focus */
+    body { background-image: radial-gradient(ellipse at 50% 0%, rgba(151,72,230,.25), transparent 42%), radial-gradient(ellipse at 0% 64%, rgba(117,52,190,.16), transparent 34%), radial-gradient(ellipse at 100% 92%, rgba(80,38,130,.13), transparent 36%) !important; }
+    .card-3d-obsidian { background: linear-gradient(145deg, rgba(39,29,57,.96), rgba(16,13,24,.98)) !important; }
+    .card-3d-lavender { background: linear-gradient(135deg, rgba(132,67,194,.97), rgba(73,43,105,.98) 55%, rgba(35,25,48,.99)) !important; }
+    .card-3d-soft { background: linear-gradient(140deg, rgba(49,36,67,.97), rgba(24,20,34,.99)) !important; }
+    .font-extrabold { font-weight: 650 !important; }
+    .font-bold { font-weight: 550 !important; }
+    .gt-mini-card { border: 1px solid rgba(224,204,246,.10); background: rgba(255,255,255,.035); border-radius: 16px; }
+    .gt-mini-card:active { background: rgba(174,113,236,.12); }
+
     ::-webkit-scrollbar { width: 0px; height: 0px; }
   </style>
 
@@ -648,6 +659,7 @@
       const [activeTab, setActiveTab] = useState('home');
       const [showQuickAdd, setShowQuickAdd] = useState(false);
       const [showProfileModal, setShowProfileModal] = useState(false);
+      const [showHistoryModal, setShowHistoryModal] = useState(false);
       const [pnlPeriod, setPnlPeriod] = useState('daily');
       const [showAllTrades, setShowAllTrades] = useState(false);
       const [overtradeStep, setOvertradeStep] = useState(0);
@@ -1400,102 +1412,20 @@
                   <span className="font-serif-italic text-xl text-[#F2E9FF] pr-1">Entry →</span>
                 </button>
 
-                {/* RECENT TRADES LIST */}
-                <section className="pt-1">
-                  <div className="flex items-center justify-between mb-3 px-1">
-                    <h3 className="text-sm font-extrabold tracking-tight text-[#F2E9FF]">
-                      Riwayat <span className="font-serif-italic font-normal text-xl text-[#D1B8FF]">Jurnal Transaksi</span>
-                    </h3>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono-num text-[10px] text-[#9D71E8]">{accountTrades.length} Transaksi</span>
-                      {accountTrades.length > 2 && (
-                        <button type="button" onClick={() => setShowAllTrades(v => !v)} className="text-[10px] font-semibold text-[#D9C4F5] px-2.5 py-1.5 rounded-full bg-white/5 border border-white/10">
-                          {showAllTrades ? 'Ringkas ↑' : 'Lihat semua →'}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
+                {/* RECENT TRADES: compact preview with full detail modal */}
+                <section className="card-3d-obsidian rounded-[26px] p-3.5 space-y-2.5">
+                  <button type="button" onClick={() => setShowHistoryModal(true)} className="w-full flex items-center justify-between text-left active:scale-[.99] transition">
+                    <span><span className="block text-sm font-semibold text-[#F6F1FA]">History Trade</span><span className="block text-[10px] text-[#BCA2DF] mt-0.5">{accountTrades.length} transaksi · {activeAccount?.name}</span></span>
+                    <span className="text-[10px] text-[#C7FF65]">Lihat detail ↗</span>
+                  </button>
                   {accountTrades.length === 0 ? (
-                    <div className="card-3d-obsidian rounded-3xl p-6 text-center">
-                      <p className="text-sm font-semibold text-[#D1B8FF]">Belum ada catatan transaksi di akun ini.</p>
-                      <p className="text-xs text-[#9D71E8] mt-1">Tekan tombol "+ Catat Cepat Transaksi" di atas.</p>
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {[...accountTrades].reverse().slice(0, showAllTrades ? accountTrades.length : 2).map((trade) => {
-                        const isWin = trade.pnlAccount >= 0;
-                        const entryEmoObj = ENTRY_EMOTIONS.find(e => e.id === trade.entryEmotion);
-                        return (
-                          <div key={trade.id} className="card-3d-lavender rounded-3xl p-4 relative">
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-2.5">
-                                <span className={`px-2.5 py-1 rounded-xl font-mono-num text-xs font-extrabold ${
-                                  trade.direction === 'BUY'
-                                    ? 'bg-[#0B0720] text-[#D1B8FF]'
-                                    : 'bg-[#25134D] text-[#F2E9FF]'
-                                }`}>
-                                  {trade.direction}
-                                </span>
-                                <div>
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="font-extrabold text-base text-[#0B0720]">{trade.pair}</span>
-                                    <span className="font-mono-num text-xs font-bold text-[#0B0720]/70">
-                                      • {trade.lot} Lot
-                                    </span>
-                                  </div>
-                                  <span className="font-mono-num text-[11px] font-semibold text-[#0B0720]/70">
-                                    {trade.date} • {trade.time}
-                                  </span>
-                                </div>
-                              </div>
-
-                              <div className="text-right">
-                                <span className={`font-mono-num text-base font-extrabold block ${
-                                  isWin ? 'text-[#0B0720]' : 'text-[#B91C1C]'
-                                }`}>
-                                  {formatMoney(trade.pnlAccount, activeAccount?.currency, true)}
-                                </span>
-                                <span className={`font-mono-num text-xs font-bold ${
-                                  isWin ? 'text-[#0B0720]/80' : 'text-[#B91C1C]'
-                                }`}>
-                                  {trade.pnlPercent >= 0 ? '+' : ''}{trade.pnlPercent}% ({trade.pips >= 0 ? '+' : ''}{trade.pips} pips)
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="mt-3 pt-2.5 border-t border-[#0B0720]/15 flex items-center justify-between text-[11px] font-mono-num font-bold text-[#0B0720]/85">
-                              <span>In: {trade.entry}</span>
-                              <span>Out: {trade.exit}</span>
-                              <span>RR: {trade.rr !== null ? `1:${trade.rr}` : 'N/A'}</span>
-                              <button
-                                onClick={() => handleDeleteTrade(trade.id)}
-                                className="p-1 rounded-lg bg-[#0B0720]/10 hover:bg-[#B91C1C] hover:text-white text-[#0B0720] transition"
-                                title="Hapus Transaksi"
-                              >
-                                <Icon name="trash" className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-
-                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                                entryEmoObj?.safe
-                                  ? 'bg-[#0B0720] text-[#D1B8FF]'
-                                  : 'bg-[#B91C1C] text-[#FFFFFF]'
-                              }`}>
-                                Emosi: {entryEmoObj?.label || 'Netral'}
-                              </span>
-                              {trade.note && (
-                                <span className="text-[11px] font-medium text-[#0B0720]/80 italic truncate max-w-[210px]">
-                                  "{trade.note}"
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
+                    <button type="button" onClick={() => setShowQuickAdd(true)} className="w-full gt-mini-card px-3 py-3 text-left text-[10px] text-[#CDBBE0]">Belum ada trade. Ketuk untuk mencatat transaksi.</button>
+                  ) : [...accountTrades].slice(0,2).map(trade => (
+                    <button type="button" key={'home-trade-'+trade.id} onClick={() => setShowHistoryModal(true)} className="w-full gt-mini-card px-3 py-2.5 flex items-center justify-between gap-3 text-left">
+                      <span className="min-w-0"><span className="block text-[11px] font-medium text-[#F6F1FA]">{trade.pair} · {trade.direction}</span><span className="block text-[9px] text-[#BCA2DF] mt-0.5">{trade.date} · {trade.time}</span></span>
+                      <span className={`font-mono-num text-[11px] shrink-0 ${Number(trade.pnlAccount)>=0?'text-[#C7FF65]':'text-rose-300'}`}>{formatMoney(trade.pnlAccount,activeAccount?.currency,true)}</span>
+                    </button>
+                  ))}
                 </section>
               </main>
             )}
@@ -2056,6 +1986,27 @@
                       Simpan ke Jurnal Transaksi
                     </button>
                   </form>
+                </div>
+              </div>
+            )}
+
+            {showHistoryModal && (
+              <div className="fixed inset-0 z-[65] bg-[#080711]/90 backdrop-blur-md flex items-end sm:items-center justify-center p-3">
+                <div className="w-full max-w-lg max-h-[88vh] overflow-hidden rounded-[26px] border border-white/10 bg-[#171321] flex flex-col">
+                  <div className="p-4 flex items-center justify-between border-b border-white/10">
+                    <div><h3 className="text-base font-semibold text-[#F8F5FC]">History Trade</h3><p className="text-[10px] text-[#B99BDD] mt-1">{activeAccount?.name} · {accountTrades.length} transaksi</p></div>
+                    <button type="button" onClick={() => setShowHistoryModal(false)} className="w-9 h-9 rounded-full bg-white/5 text-white flex items-center justify-center"><Icon name="close" className="w-4 h-4"/></button>
+                  </div>
+                  <div className="p-3 overflow-y-auto space-y-2">
+                    {accountTrades.length === 0 ? <p className="text-xs text-[#B99BDD] text-center py-8">Belum ada transaksi.</p> : [...accountTrades].map(trade => (
+                      <div key={'history-modal-'+trade.id} className="rounded-2xl border border-white/10 bg-white/[.035] p-3">
+                        <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-medium text-white">{trade.pair} · {trade.direction}</p><p className="text-[10px] text-[#B99BDD] mt-1">{trade.date} · {trade.time} · {trade.lot} lot</p></div><p className={`font-mono-num text-xs ${Number(trade.pnlAccount)>=0?'text-[#C7FF65]':'text-rose-300'}`}>{formatMoney(trade.pnlAccount,activeAccount?.currency,true)}</p></div>
+                        <div className="grid grid-cols-3 gap-2 mt-3 text-[10px] text-[#D7C0F5]"><span>Entry: {trade.entry}</span><span>Exit: {trade.exit}</span><span>RR: {trade.rr ?? '—'}</span></div>
+                        {trade.note && <p className="text-[10px] text-[#B99BDD] mt-2">{trade.note}</p>}
+                        <div className="flex justify-end mt-2"><button type="button" onClick={() => handleDeleteTrade(trade.id)} className="text-[10px] text-rose-300 px-2 py-1">Hapus trade</button></div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
