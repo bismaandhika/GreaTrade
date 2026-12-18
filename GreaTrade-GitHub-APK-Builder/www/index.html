@@ -11,7 +11,7 @@
   <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono, Syne & Unbounded (Y2K) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&family=Syne:wght@700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,9 +33,9 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overscroll-behavior-y: contain;
     }
-    .font-serif-italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+    .font-serif-italic { font-family: 'Great Vibes', 'Brush Script MT', cursive; font-style: normal; font-weight: 400; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    .font-y2k { font-family: 'Unbounded', 'Syne', sans-serif; }
+    .font-y2k { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; }
 
     /* 3D Violet-Obsidian Card & Button Surfaces */
     .card-3d-lavender {
@@ -101,6 +101,26 @@
     .animate-splash-text { animation: splashReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .animate-splash-bar { animation: progressSweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
     .animate-spin-once { animation: spinFast 0.65s linear infinite; }
+
+
+    /* --- CLEAN EDITORIAL UI: Jakarta Sans + Tempting-like script --- */
+    :root { --gt-bg: #100B1C; --gt-panel: #191326; --gt-panel-soft: #21182F; --gt-line: rgba(211,190,235,.13); }
+    html, body { background: var(--gt-bg) !important; color: #F5F0FA; font-family: 'Plus Jakarta Sans', sans-serif !important; }
+    .font-serif-italic { font-family: 'Great Vibes', 'Brush Script MT', cursive !important; font-style: normal !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+    .card-3d-lavender, .card-3d-soft, .card-3d-obsidian {
+      background: var(--gt-panel) !important; color: #F5F0FA !important;
+      border: 1px solid var(--gt-line) !important; box-shadow: none !important;
+    }
+    .pill-glow { background: #21182F !important; color: #E8DDF3 !important; border: 1px solid var(--gt-line) !important; box-shadow: none !important; }
+    .btn-3d-primary { background: #6E43B8 !important; color: #fff !important; border: 1px solid rgba(218,199,245,.15) !important; box-shadow: none !important; }
+    .btn-3d-primary:active { transform: scale(.985); box-shadow: none !important; }
+    /* Softer surfaces and less visual noise throughout the app */
+    [class*="shadow-"], [class*="drop-shadow"] { --tw-shadow: 0 0 #0000 !important; box-shadow: none !important; }
+    [class*="backdrop-blur"] { backdrop-filter: blur(8px); }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.035em; }
+    p, span, label, button, input, select, textarea { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace !important; font-variant-numeric: tabular-nums; }
+    /* Script display reserved for greeting/name only; all utility text stays clean */
 
     ::-webkit-scrollbar { width: 0px; height: 0px; }
   </style>
