@@ -787,7 +787,7 @@
       }, [profilePhoto]);
       useEffect(() => { localStorage.setItem('gt_accounts_v2', JSON.stringify(accounts)); }, [accounts]);
       useEffect(() => { localStorage.setItem('gt_active_acc_v2', activeAccountId); }, [activeAccountId]);
-      useEffect(() => { localStorage.setItem('gt_trades_v2', JSON.stringify(trades)); }, [trades]);
+      useEffect(() => { try { localStorage.setItem('gt_trades_v2', JSON.stringify(trades)); } catch (e) { triggerToast('Penyimpanan perangkat penuh. Hapus foto trade lama atau ekspor jurnal sebelum menambah data.'); } }, [trades]);
       useEffect(() => { localStorage.setItem('gt_checklist_v2', JSON.stringify(checklist)); }, [checklist]);
       useEffect(() => { localStorage.setItem('gt_golden_rules_v1', JSON.stringify(goldenRules)); }, [goldenRules]);
       useEffect(() => { try { localStorage.setItem('gt_app_settings_v1', JSON.stringify(appSettings)); document.body.classList.toggle('gt-compact', !!appSettings.compact); document.documentElement.style.setProperty('--gt-text-scale', appSettings.textScale === 'small' ? '.92' : appSettings.textScale === 'large' ? '1.08' : '1'); } catch (e) { triggerToast('Pengaturan tidak dapat disimpan: penyimpanan perangkat penuh.'); } }, [appSettings]);
