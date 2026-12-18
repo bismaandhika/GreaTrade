@@ -638,10 +638,10 @@
       if (!payload || !Array.isArray(payload.events)) {
         throw new Error('Format feed kalender tidak valid');
       }
-      if (payload.status !== 'ok' || payload.events.length === 0) {
+      if (payload.status !== 'ok' || (payload.events.length === 0 && !(payload.headlines || []).length)) {
         throw new Error('Feed kalender belum memiliki data terbaru');
       }
-      return payload.events;
+      return payload;
     }
 
     // --- MAIN APPLICATION ---
@@ -667,6 +667,8 @@
       const [marketRefreshing, setMarketRefreshing] = useState(false);
       const marketLoaderRef = useRef(null);
       const [calendarEvents, setCalendarEvents] = useState([]);
+      const [marketHeadlines, setMarketHeadlines] = useState([]);
+      const [marketSourceCount, setMarketSourceCount] = useState(0);
       const [usdIdrRate, setUsdIdrRate] = useState(null);
       const [usdIdrUpdated, setUsdIdrUpdated] = useState('');
       const [marketBias, setMarketBias] = useState([]);
@@ -849,8 +851,9 @@
           try {
             // Feed Forex Factory gratis hanya menyediakan minggu berjalan.
             // Gunakan fallback CORS untuk WebView yang memblokir request lintas domain.
-            const rawEvents = await fetchForexCalendar();
-            if (!rawEvents.length) failures.push('Kalender berita tidak merespons. Coba refresh lagi atau buka sumber Forex Factory.');
+            const marketFeed = await fetchForexCalendar();
+            const rawEvents = marketFeed.events || [];
+            if (!rawEvents.length && !(marketFeed.headlines || []).length) failures.push('Belum ada agenda atau headline yang berhasil diambil dari provider.');
             else {
               const events = rawEvents.map(item => ({
                 title: item.title || item.event || 'Agenda ekonomi',
@@ -863,9 +866,17 @@
                 insight: getEventInsight({ title: item.title || item.event, country: item.country || item.currency })
               })).filter(item => {
                 const date = new Date(item.date);
-                return !Number.isNaN(date.getTime()) && date >= now && date <= horizon;
+                const country = String(item.country || '').toLowerCase();
+                const title = String(item.title || '').toLowerCase();
+                const isUS = ['us','usd','united states','united states of america'].includes(country);
+                const isOilGold = /\b(oil|crude|wti|brent|opec|gold|xau|bullion)\b/.test(title);
+                return !Number.isNaN(date.getTime()) && date >= now && date <= horizon && (isUS || isOilGold);
               }).sort((a, b) => new Date(a.date) - new Date(b.date));
-              if (!cancelled) setCalendarEvents(events);
+              if (!cancelled) {
+                setCalendarEvents(events);
+                setMarketHeadlines((marketFeed.headlines || []).filter(item => ['US','OIL','GOLD'].includes(String(item.category || '').toUpperCase())).slice(0, 12));
+                setMarketSourceCount(Number(marketFeed.sourceCount || 0));
+              }
             }
           } catch (err) {
             failures.push('Feed kalender belum tersedia. Coba refresh lagi setelah sinkronisasi server selesai.');
@@ -1394,22 +1405,22 @@
                 {/* CTA: + CATAT CEPAT */}
                 <button
                   onClick={() => setShowQuickAdd(true)}
-                  className="w-full btn-3d-primary py-4 px-5 rounded-3xl flex items-center justify-between font-bold"
+                  className="w-full py-4 px-5 rounded-3xl flex items-center justify-between font-bold border border-[#B99AF2]/50 shadow-[0_10px_30px_rgba(111,54,181,0.22)]" style={{background:'linear-gradient(115deg,#DCCBFF 0%,#BFA0F4 55%,#A981E8 100%)',color:'#160D25'}}
                 >
                   <div className="flex items-center gap-3">
                     <span className="w-9 h-9 rounded-2xl bg-[#F2E9FF] text-[#0B0720] flex items-center justify-center shadow">
                       <Icon name="plus" className="w-5 h-5" />
                     </span>
                     <div className="text-left">
-                      <span className="block text-sm font-extrabold text-[#F2E9FF]">
+                      <span className="block text-sm font-bold text-[#160D25]">
                         + Catat Cepat Transaksi
                       </span>
-                      <span className="block text-[11px] text-[#D1B8FF]">
+                      <span className="block text-[11px] font-medium text-[#302044]">
                         Hitung otomatis PNL, %, Pips & Risk:Reward
                       </span>
                     </div>
                   </div>
-                  <span className="font-serif-italic text-xl text-[#F2E9FF] pr-1">Entry →</span>
+                  <span className="font-serif-italic text-xl text-[#160D25] pr-1">Entry →</span>
                 </button>
 
                 {/* RECENT TRADES: compact preview with full detail modal */}
@@ -1744,21 +1755,25 @@
                   ))}
                 </section>
                 <section className="card-3d-soft rounded-3xl p-4 space-y-3">
-                  <div className="flex items-center justify-between gap-2"><div><span className="text-[10px] uppercase tracking-widest text-[#6A2FC8] font-extrabold">Forex Factory calendar</span><h3 className="text-lg font-extrabold text-[#0B0720]">Upcoming News</h3></div><span className="text-[10px] font-extrabold text-[#6A2FC8]">{calendarEvents.length} events</span></div>
+                  <div className="flex items-center justify-between gap-2"><div><span className="text-[10px] uppercase tracking-widest text-[#6A2FC8] font-extrabold">US · OIL · GOLD · {marketSourceCount}/7 SOURCES</span><h3 className="text-lg font-extrabold text-[#0B0720]">Upcoming News</h3></div><span className="text-[10px] font-extrabold text-[#6A2FC8]">{calendarEvents.length} events</span></div>
                   {marketLoading && <p className="text-xs text-[#6A2FC8]">Memuat kalender ekonomi...</p>}
                   {!marketLoading && calendarEvents.length === 0 && <p className="text-xs text-[#0B0720]/70">Belum ada event dalam jangkauan 10 hari, atau provider sedang tidak tersedia.</p>}
                   <div className="space-y-2">
-                    {calendarEvents.map((event, index) => (
-                      <a key={event.date + event.title + index} href={event.url} target="_blank" rel="noreferrer" className="block rounded-2xl bg-white/65 p-3 border border-[#9D71E8]/20">
-                        <div className="flex items-center justify-between gap-2"><span className="text-[10px] font-mono-num font-extrabold text-[#6A2FC8]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span><span className={`text-[9px] font-extrabold uppercase px-2 py-1 rounded-lg ${String(event.impact).toLowerCase() === 'high' ? 'bg-rose-200 text-rose-900' : String(event.impact).toLowerCase() === 'medium' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}`}>{event.impact}</span></div>
-                        <p className="text-xs font-extrabold text-[#0B0720] mt-1">{event.country ? event.country + ' · ' : ''}{event.insight?.name || event.title}</p>
-                        <p className="text-[10px] text-[#0B0720]/75 mt-1">{event.insight?.explanation || 'Agenda ekonomi yang dapat memengaruhi volatilitas pasar.'}</p>
-                        <p className="text-[10px] font-bold text-[#6A2FC8] mt-1">Dampak potensial XAUUSD: {event.insight?.gold || 'Tunggu angka aktual dan reaksi pasar.'}</p>
-                        {(event.forecast || event.previous) && <p className="text-[10px] text-[#0B0720]/65 mt-1">Forecast: {event.forecast || '—'} · Previous: {event.previous || '—'}</p>}
+                    {calendarEvents.filter(event => { const country = String(event.country || '').toLowerCase(); const title = String(event.title || '').toLowerCase(); const isUS = ['us','usd','united states','united states of america'].includes(country); const isOilGold = /\b(oil|crude|wti|brent|opec|gold|xau|bullion)\b/.test(title); return isUS || isOilGold; }).map((event, index) => (
+                      <a key={event.date + event.title + index} href={event.url} target="_blank" rel="noreferrer" className="block rounded-2xl bg-[#E9E1F4] p-3 border border-[#9D71E8]/25 text-[#171020]">
+                        <div className="flex items-center justify-between gap-2"><span className="text-[10px] font-mono-num font-extrabold text-[#56318A]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span><span className={`text-[9px] font-extrabold uppercase px-2 py-1 rounded-lg ${String(event.impact).toLowerCase() === 'high' ? 'bg-rose-200 text-rose-900' : String(event.impact).toLowerCase() === 'medium' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}`}>{event.impact}</span></div>
+                        <p className="text-xs font-extrabold text-[#171020] mt-1">{event.country ? event.country + ' · ' : ''}{event.insight?.name || event.title}</p>
+                        <p className="text-[10px] text-[#30283A] mt-1">{event.insight?.explanation || 'Agenda ekonomi yang dapat memengaruhi volatilitas pasar.'}</p>
+                        <p className="text-[10px] font-bold text-[#56318A] mt-1">Dampak potensial XAUUSD: {event.insight?.gold || 'Tunggu angka aktual dan reaksi pasar.'}</p>
+                        {(event.forecast || event.previous) && <p className="text-[10px] text-[#30283A] mt-1">Forecast: {event.forecast || '—'} · Previous: {event.previous || '—'}</p>}
                       </a>
                     ))}
                   </div>
-                  <p className="text-[10px] text-[#0B0720]/60">Data kalender dari Forex Factory. Waktu mengikuti zona waktu perangkat. Klik event untuk membuka sumber.</p>
+                  {marketHeadlines.length > 0 && <div className="pt-2 border-t border-[#9D71E8]/20 space-y-2">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#56318A]">Market headlines · 7-day context</p>
+                    {marketHeadlines.slice(0, 6).map((item, index) => <a key={item.url + index} href={item.url} target="_blank" rel="noreferrer" className="block rounded-xl bg-white/70 p-2.5 text-[#171020] border border-[#9D71E8]/15"><span className="text-[9px] font-bold text-[#56318A]">{item.category} · {item.source}</span><p className="text-[11px] font-semibold text-[#171020] mt-0.5">{item.title}</p></a>)}
+                  </div>}
+                  <p className="text-[10px] text-[#30283A]">Agenda difilter untuk US, Oil, dan Gold. Kalender dijadwalkan sinkron setiap jam; headline memberi konteks tujuh hari terakhir. Waktu mengikuti zona perangkat.</p>
                 </section>
                 {marketError && <div className="rounded-2xl border border-amber-300/30 bg-amber-200/10 p-3 text-[10px] text-amber-100">{marketError}</div>}
                 <div className="text-center text-[10px] text-[#9D71E8]">Market data checked: {marketUpdated ? new Date(marketUpdated).toLocaleString('id-ID') : '—'} · Auto refresh 5 menit + saat aplikasi aktif kembali</div>
