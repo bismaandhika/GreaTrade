@@ -533,23 +533,18 @@
     }
 
     async function fetchForexCalendar() {
-      const source = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
-      const urls = [
-        source,
-        'https://api.allorigins.win/raw?url=' + encodeURIComponent(source),
-        'https://corsproxy.io/?url=' + encodeURIComponent(source)
-      ];
-      let lastError = null;
-      for (const url of urls) {
-        try {
-          const data = await fetchJsonWithTimeout(url, 10000);
-          if (Array.isArray(data)) return data;
-          throw new Error('Format kalender tidak dikenali');
-        } catch (error) {
-          lastError = error;
-        }
+      // APK hanya membaca JSON statis dari branch market-data.
+      // Pengambilan dari Forex Factory dilakukan server-side oleh GitHub Actions,
+      // sehingga Android WebView tidak perlu menghubungi Forex Factory atau CORS proxy.
+      const url = 'https://raw.githubusercontent.com/bismaandhika/GreaTrade/market-data/data/economic-calendar.json?v=' + Date.now();
+      const payload = await fetchJsonWithTimeout(url, 15000);
+      if (!payload || !Array.isArray(payload.events)) {
+        throw new Error('Format feed kalender tidak valid');
       }
-      throw lastError || new Error('Sumber kalender tidak tersedia');
+      if (payload.status !== 'ok' || payload.events.length === 0) {
+        throw new Error('Feed kalender belum memiliki data terbaru');
+      }
+      return payload.events;
     }
 
     // --- MAIN APPLICATION ---
@@ -774,7 +769,7 @@
               if (!cancelled) setCalendarEvents(events);
             }
           } catch (err) {
-            failures.push('Kalender ekonomi belum dapat dimuat. Sumber utama/proxy tidak merespons; coba refresh beberapa saat lagi.');
+            failures.push('Feed kalender belum tersedia. Coba refresh lagi setelah sinkronisasi server selesai.');
           }
           try {
             const fx = await fetchJsonWithTimeout('https://open.er-api.com/v6/latest/USD');
