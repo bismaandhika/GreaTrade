@@ -725,6 +725,12 @@
         try {
           const saved = localStorage.getItem('gt_accounts_v2');
           const parsed = saved ? JSON.parse(saved) : null;
+          if (Array.isArray(parsed) && parsed.length === 3 &&
+              parsed.some(a => a.id === 'acc-1' && a.name === 'Exness Pro Gold' && Number(a.initialBalance) === 2500) &&
+              parsed.some(a => a.id === 'acc-2' && a.name === 'Bybit Crypto Perp' && Number(a.initialBalance) === 1200) &&
+              parsed.some(a => a.id === 'acc-3' && a.name === 'Akun Lokal Scalping' && Number(a.initialBalance) === 15000000)) {
+            return INITIAL_ACCOUNTS;
+          }
           return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_ACCOUNTS;
         } catch {
           return INITIAL_ACCOUNTS;
@@ -740,7 +746,10 @@
         try {
           const saved = localStorage.getItem('gt_trades_v2');
           const parsed = saved ? JSON.parse(saved) : null;
-          return Array.isArray(parsed) ? parsed : INITIAL_TRADES;
+          if (!Array.isArray(parsed)) return INITIAL_TRADES;
+          // Hapus hanya transaksi demo bawaan versi lama; jurnal pengguna lain tetap dipertahankan.
+          return parsed.filter(t => !(t.id === 'tr-101' && t.accountId === 'acc-1' && t.pair === 'XAUUSD' &&
+            Number(t.entry) === 2642.5 && Number(t.exit) === 2650 && t.note === 'Sweep liquidity sesi London, entry bersih di demand M15.'));
         } catch {
           return INITIAL_TRADES;
         }
@@ -762,15 +771,15 @@
         }
       });
 
-      useEffect(() => { localStorage.setItem('gt_user_name', userName); }, [userName]);
+      useEffect(() => { try { localStorage.setItem('gt_user_name', userName); } catch (e) {} }, [userName]);
       useEffect(() => {
         try { localStorage.setItem('gt_profile_photo', profilePhoto); } catch (e) {}
       }, [profilePhoto]);
-      useEffect(() => { localStorage.setItem('gt_accounts_v2', JSON.stringify(accounts)); }, [accounts]);
-      useEffect(() => { localStorage.setItem('gt_active_acc_v2', activeAccountId); }, [activeAccountId]);
+      useEffect(() => { try { localStorage.setItem('gt_accounts_v2', JSON.stringify(accounts)); } catch (e) { triggerToast('Akun belum tersimpan. Penyimpanan perangkat penuh.'); } }, [accounts]);
+      useEffect(() => { try { localStorage.setItem('gt_active_acc_v2', activeAccountId); } catch (e) {} }, [activeAccountId]);
       useEffect(() => { try { localStorage.setItem('gt_trades_v2', JSON.stringify(trades)); } catch (e) { triggerToast('Penyimpanan perangkat penuh. Hapus foto trade lama atau ekspor jurnal sebelum menambah data.'); } }, [trades]);
-      useEffect(() => { localStorage.setItem('gt_checklist_v2', JSON.stringify(checklist)); }, [checklist]);
-      useEffect(() => { localStorage.setItem('gt_golden_rules_v1', JSON.stringify(goldenRules)); }, [goldenRules]);
+      useEffect(() => { try { localStorage.setItem('gt_checklist_v2', JSON.stringify(checklist)); } catch (e) { triggerToast('Refleksi belum tersimpan. Penyimpanan perangkat penuh.'); } }, [checklist]);
+      useEffect(() => { try { localStorage.setItem('gt_golden_rules_v1', JSON.stringify(goldenRules)); } catch (e) { triggerToast('Golden rules belum tersimpan. Penyimpanan perangkat penuh.'); } }, [goldenRules]);
       useEffect(() => { try { localStorage.setItem('gt_app_settings_v1', JSON.stringify(appSettings)); document.body.classList.toggle('gt-compact', !!appSettings.compact); document.documentElement.style.setProperty('--gt-text-scale', appSettings.textScale === 'small' ? '.92' : appSettings.textScale === 'large' ? '1.08' : '1'); } catch (e) { triggerToast('Pengaturan tidak dapat disimpan: penyimpanan perangkat penuh.'); } }, [appSettings]);
       useEffect(() => { const tick=()=>{const d=wibTodayISO();if(d!==reflectionDay){setChecklist(v=>({...v,reflectionNote:''}));setReflectionDay(d);}};tick();const id=setInterval(tick,30000);return()=>clearInterval(id); },[reflectionDay]);
 
