@@ -200,6 +200,11 @@
     .gt-mini-card:active { background: rgba(174,113,236,.12); }
 
     ::-webkit-scrollbar { width: 0px; height: 0px; }
+    body.gt-compact main { gap: .65rem !important; }
+    body.gt-compact section { padding: .85rem !important; }
+    body.gt-compact .gt-mini-card { border-radius: 12px; }
+    body { --gt-text-scale: 1; }
+    body p, body label, body button, body input, body select, body textarea { font-size: calc(1em * var(--gt-text-scale)); }
   </style>
 
   <!-- GLOBAL SELF-HEALING & AUTO-BUG RECOVERY ENGINE -->
@@ -394,13 +399,7 @@
       { id: 'acc-3', name: 'Akun Lokal Scalping', currency: 'IDR', initialBalance: 15000000, dailyTarget: 1000000 },
     ];
 
-    const todayISO = () => {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const day = String(now.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
-    };
+    const todayISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
     const INITIAL_TRADES = [
       {
@@ -682,6 +681,10 @@
       const [marketLoading, setMarketLoading] = useState(true);
       const [marketUpdated, setMarketUpdated] = useState('');
       const [marketError, setMarketError] = useState('');
+      const [showSettingsModal, setShowSettingsModal] = useState(false);
+      const [aiMarketResult, setAiMarketResult] = useState('');
+      const [aiMarketLoading, setAiMarketLoading] = useState(false);
+      const [appSettings, setAppSettings] = useState(() => { try { return { aiEnabled: false, aiEndpoint: 'https://api.openai.com/v1/chat/completions', aiModel: 'gpt-4o-mini', aiApiKey: '', newsQuality: 'high', compact: false, textScale: 'normal', showMarketImages: true, ...JSON.parse(localStorage.getItem('gt_app_settings_v1') || '{}') }; } catch { return { aiEnabled: false, aiEndpoint: 'https://api.openai.com/v1/chat/completions', aiModel: 'gpt-4o-mini', aiApiKey: '', newsQuality: 'high', compact: false, textScale: 'normal', showMarketImages: true }; } });
 
       // Refresh & Auto-Heal State
       const [isRefreshing, setIsRefreshing] = useState(false);
@@ -788,6 +791,7 @@
       useEffect(() => { localStorage.setItem('gt_trades_v2', JSON.stringify(trades)); }, [trades]);
       useEffect(() => { localStorage.setItem('gt_checklist_v2', JSON.stringify(checklist)); }, [checklist]);
       useEffect(() => { localStorage.setItem('gt_golden_rules_v1', JSON.stringify(goldenRules)); }, [goldenRules]);
+      useEffect(() => { try { localStorage.setItem('gt_app_settings_v1', JSON.stringify(appSettings)); document.body.classList.toggle('gt-compact', !!appSettings.compact); document.documentElement.style.setProperty('--gt-text-scale', appSettings.textScale === 'small' ? '.92' : appSettings.textScale === 'large' ? '1.08' : '1'); } catch (e) { triggerToast('Pengaturan tidak dapat disimpan: penyimpanan perangkat penuh.'); } }, [appSettings]);
       useEffect(() => { const tick=()=>{const d=wibTodayISO();if(d!==reflectionDay){setChecklist(v=>({...v,reflectionNote:''}));setReflectionDay(d);}};tick();const id=setInterval(tick,30000);return()=>clearInterval(id); },[reflectionDay]);
 
       const activeAccount = useMemo(() => {
@@ -954,6 +958,22 @@
           marketLoaderRef.current = null;
         };
       }, []);
+
+      const runAiMarketAnalysis = async () => {
+        if (!appSettings.aiEnabled) { triggerToast('Aktifkan AI di Pengaturan terlebih dahulu.'); return; }
+        if (!appSettings.aiEndpoint.trim() || !appSettings.aiModel.trim() || !appSettings.aiApiKey.trim()) { triggerToast('Lengkapi endpoint, model, dan API key di Pengaturan.'); setShowSettingsModal(true); return; }
+        setAiMarketLoading(true); setAiMarketResult('');
+        const facts = { updated: marketUpdated, calendar: calendarEvents.slice(0, 8).map(e => ({ name: e.insight?.name || e.title, country: e.country, impact: e.impact, time: e.date, forecast: e.forecast, previous: e.previous })), headlines: marketHeadlines.slice(0, 6).map(h => ({ category: h.category, title: h.title, source: h.source })), technical: marketBias.map(b => ({ pair: b.pair, last: b.last, sma5: b.sma5, sma20: b.sma20, bias: b.bias, source: b.source })) };
+        const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 12000);
+        try {
+          const response = await fetch(appSettings.aiEndpoint.trim(), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + appSettings.aiApiKey.trim() }, signal: controller.signal, body: JSON.stringify({ model: appSettings.aiModel.trim(), temperature: 0.2, max_tokens: 650, messages: [{ role: 'system', content: 'Anda adalah asisten penghubung data untuk trader forex dan gold. Jangan mencari atau mengarang data baru. Gunakan hanya fakta terstruktur yang diberikan. Tugas Anda hanya menghubungkan kalender US, headline, dan indikator teknikal yang sudah dihitung. Pisahkan fakta, interpretasi, dan skenario. Jika data tidak cukup, katakan tidak cukup. Jangan memberi kepastian atau perintah buy/sell. Jawab ringkas dalam Bahasa Indonesia: (1) hubungan data utama, (2) implikasi potensial USD dan XAUUSD, (3) skenario bullish/bearish beserta kondisi konfirmasi dan invalidasi, (4) risiko/event yang perlu ditunggu. Maksimal 350 kata.' }, { role: 'user', content: 'Hubungkan data yang telah diolah berikut; jangan mulai analisis dari nol:\n' + JSON.stringify(facts) }] }) });
+          if (!response.ok) throw new Error('API ' + response.status + ': ' + (await response.text()).slice(0, 180));
+          const data = await response.json(); const answer = data.choices?.[0]?.message?.content || data.output_text || data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n');
+          if (!answer) throw new Error('Format respons provider belum dikenali. Gunakan endpoint OpenAI-compatible.');
+          setAiMarketResult(String(answer));
+        } catch (err) { setAiMarketResult(err.name === 'AbortError' ? 'Analisis dihentikan karena melewati batas 12 detik. Coba model Flash/lebih cepat.' : 'Analisis AI gagal: ' + err.message); }
+        finally { clearTimeout(timeout); setAiMarketLoading(false); }
+      };
 
       const acknowledgeOvertrade = () => {
         const key = `gt_calm_ack_${activeAccount?.id || 'account'}_${todayISO()}`;
@@ -1271,6 +1291,7 @@
                     <Icon name="refresh" className="w-4 h-4 text-[#D1B8FF]" />
                   </span>
                 </button>
+                <button type="button" onClick={() => setShowSettingsModal(true)} className="pill-glow w-9 h-9 rounded-full flex items-center justify-center" title="Pengaturan"><Icon name="settings" className="w-4 h-4 text-[#D1B8FF]" /></button>
 
                 {/* PILIH AKUN */}
                 <button
@@ -1809,6 +1830,8 @@
                 </section>
                 <section className="card-3d-obsidian rounded-3xl p-4 space-y-3">
                   <div className="flex items-center justify-between"><div><span className="text-[10px] uppercase tracking-widest text-[#9D71E8] font-extrabold">Directional outlook</span><h3 className="text-lg font-extrabold text-[#F2E9FF]">Forecasting Bias</h3></div><span className="text-[10px] text-[#9D71E8]">{marketLoading ? 'Updating...' : 'Technical trend'}</span></div>
+                  <button type="button" onClick={runAiMarketAnalysis} disabled={aiMarketLoading || !appSettings.aiEnabled} className="w-full rounded-xl py-2.5 text-xs font-bold bg-[#C7FF65] text-[#171A12] disabled:opacity-45">{aiMarketLoading ? 'Menghubungkan data…' : '✦ AI Data Connector · Analisis cepat'}</button>
+                  {aiMarketResult && <div className="rounded-2xl bg-[#25134D] border border-white/10 p-3 text-[11px] leading-relaxed text-[#F4ECFF] whitespace-pre-wrap">{aiMarketResult}</div>}
                   <p className="text-[10px] text-[#9D71E8] leading-relaxed">Bias dihitung dari harga harian Yahoo Finance: posisi harga dan SMA 5 terhadap SMA 20. Ini indikator tren sederhana, bukan konsensus analis atau sinyal entry.</p>
                   {marketBias.length === 0 && <p className="text-xs text-[#D1B8FF]">Menunggu data harga publik...</p>}
                   {marketBias.map(item => (
@@ -1823,7 +1846,7 @@
                   {marketLoading && <p className="text-xs text-[#6A2FC8]">Memuat kalender ekonomi...</p>}
                   {!marketLoading && calendarEvents.length === 0 && <p className="text-xs text-[#0B0720]/70">Belum ada event dalam jangkauan 10 hari, atau provider sedang tidak tersedia.</p>}
                   <div className="space-y-2">
-                    {calendarEvents.filter(event => { const country = String(event.country || '').toLowerCase(); const title = String(event.title || '').toLowerCase(); const isUS = ['us','usd','united states','united states of america'].includes(country); const isOilGold = /\b(oil|crude|wti|brent|opec|gold|xau|bullion)\b/.test(title); return isUS || isOilGold; }).map((event, index) => (
+                    {calendarEvents.filter(event => { const country = String(event.country || '').toLowerCase(); const title = String(event.title || '').toLowerCase(); const isUS = ['us','usd','united states','united states of america'].includes(country); const isOilGold = /\b(oil|crude|wti|brent|opec|gold|xau|bullion)\b/.test(title); const impact = String(event.impact || '').toLowerCase(); const qualityOk = appSettings.newsQuality === 'low' || (appSettings.newsQuality === 'medium' ? impact !== 'low' : impact === 'high' || impact === 'medium'); return (isUS || isOilGold) && qualityOk; }).map((event, index) => (
                       <a key={event.date + event.title + index} href={event.url} target="_blank" rel="noreferrer" className="block rounded-2xl bg-[#E9E1F4] p-3 border border-[#9D71E8]/25 text-[#171020]">
                         <div className="flex items-center justify-between gap-2"><span className="text-[10px] font-mono-num font-extrabold text-[#56318A]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span><span className={`text-[9px] font-extrabold uppercase px-2 py-1 rounded-lg ${String(event.impact).toLowerCase() === 'high' ? 'bg-rose-200 text-rose-900' : String(event.impact).toLowerCase() === 'medium' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}`}>{event.impact}</span></div>
                         <p className="text-xs font-extrabold text-[#171020] mt-1">{event.country ? event.country + ' · ' : ''}{event.insight?.name || event.title}</p>
@@ -1843,6 +1866,24 @@
                 <div className="text-center text-[10px] text-[#9D71E8]">Market data checked: {marketUpdated ? new Date(marketUpdated).toLocaleString('id-ID') : '—'} · Auto refresh 5 menit + saat aplikasi aktif kembali</div>
               </main>
             )}
+
+            {/* ================= SETTINGS PANEL ================= */}
+            {showSettingsModal && <div className="fixed inset-0 z-[90] bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"><section className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#171321] border border-white/10 p-5 space-y-4"><div className="flex items-center justify-between"><div><p className="text-[10px] uppercase tracking-widest text-[#C7FF65]">Control center</p><h2 className="text-xl font-bold">Pengaturan GreaTrade</h2></div><button type="button" onClick={()=>setShowSettingsModal(false)} className="w-9 h-9 rounded-xl bg-white/10">✕</button></div>
+              <div className="rounded-2xl bg-white/[.04] p-3 space-y-3"><h3 className="text-xs font-bold">Tampilan & beban aplikasi</h3>
+                <label className="flex items-center justify-between text-xs">Mode ringkas <input type="checkbox" checked={!!appSettings.compact} onChange={e=>setAppSettings(v=>({...v,compact:e.target.checked}))}/></label>
+                <label className="block text-xs">Ukuran teks<select value={appSettings.textScale} onChange={e=>setAppSettings(v=>({...v,textScale:e.target.value}))} className="w-full mt-1 rounded-xl bg-[#0B0720] p-2.5"><option value="small">Kecil</option><option value="normal">Normal</option><option value="large">Besar</option></select></label>
+                <label className="block text-xs">Kualitas informasi news<select value={appSettings.newsQuality} onChange={e=>setAppSettings(v=>({...v,newsQuality:e.target.value}))} className="w-full mt-1 rounded-xl bg-[#0B0720] p-2.5"><option value="high">Tinggi · hanya High/Medium impact</option><option value="medium">Sedang · sembunyikan Low impact</option><option value="low">Semua agenda</option></select></label>
+                <label className="flex items-center justify-between text-xs">Tampilkan elemen visual market <input type="checkbox" checked={appSettings.showMarketImages !== false} onChange={e=>setAppSettings(v=>({...v,showMarketImages:e.target.checked}))}/></label>
+              </div>
+              <div className="rounded-2xl bg-white/[.04] p-3 space-y-3"><div className="flex items-center justify-between"><div><h3 className="text-xs font-bold">AI Data Connector</h3><p className="text-[10px] text-[#BCA2DF] mt-1">Opsional · hanya menghubungkan data yang sudah diolah.</p></div><input type="checkbox" checked={!!appSettings.aiEnabled} onChange={e=>setAppSettings(v=>({...v,aiEnabled:e.target.checked}))}/></div>
+                <label className="block text-xs">API endpoint (OpenAI-compatible)<input value={appSettings.aiEndpoint} onChange={e=>setAppSettings(v=>({...v,aiEndpoint:e.target.value}))} placeholder="https://.../v1/chat/completions" className="w-full mt-1 rounded-xl bg-[#0B0720] p-2.5 text-[11px]"/></label>
+                <label className="block text-xs">Model / versi cepat<input value={appSettings.aiModel} onChange={e=>setAppSettings(v=>({...v,aiModel:e.target.value}))} placeholder="gpt-4o-mini / model Flash compatible" className="w-full mt-1 rounded-xl bg-[#0B0720] p-2.5 text-[11px]"/></label>
+                <label className="block text-xs">API key<input type="password" value={appSettings.aiApiKey} onChange={e=>setAppSettings(v=>({...v,aiApiKey:e.target.value}))} placeholder="Masukkan API key milik Anda" className="w-full mt-1 rounded-xl bg-[#0B0720] p-2.5 text-[11px]" autoComplete="off"/></label>
+                <p className="text-[10px] text-amber-200/80">API key disimpan lokal di perangkat ini dan dikirim langsung ke endpoint yang Anda isi. Jangan gunakan perangkat bersama. Endpoint harus mendukung format OpenAI Chat Completions.</p>
+                <button type="button" onClick={()=>{setAppSettings(v=>({...v,aiEnabled:false,aiApiKey:''}));setAiMarketResult('');}} className="text-[10px] text-rose-300">Matikan AI & hapus API key tersimpan</button>
+              </div>
+              <div className="flex gap-2"><button type="button" onClick={()=>setShowSettingsModal(false)} className="flex-1 rounded-xl py-3 bg-[#C7FF65] text-[#171A12] text-xs font-extrabold">Selesai · tersimpan otomatis</button><button type="button" onClick={()=>{setAppSettings({aiEnabled:false,aiEndpoint:'https://api.openai.com/v1/chat/completions',aiModel:'gpt-4o-mini',aiApiKey:'',newsQuality:'high',compact:false,textScale:'normal',showMarketImages:true});setAiMarketResult('');}} className="rounded-xl px-3 py-3 bg-white/10 text-xs">Reset</button></div>
+            </section></div>}
 
             {/* ================= BOTTOM NAVIGATION ================= */}
             <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[94%] max-w-[420px] z-30 rounded-3xl bg-[#140B30]/95 backdrop-blur-xl border border-[#9D71E8]/40 px-2 py-2 shadow-[0_18px_40px_rgba(0,0,0,0.9)] flex items-center justify-around">
