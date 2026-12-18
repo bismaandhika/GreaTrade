@@ -28,6 +28,16 @@ jobs:
         run: |
           cd GreaTrade-GitHub-APK-Builder
           npm install
+          npm install --no-save @babel/parser
+          node <<'NODE'
+          const fs = require('fs');
+          const parser = require('@babel/parser');
+          const html = fs.readFileSync('www/index.html', 'utf8');
+          const match = html.match(/<script[^>]*type=["']text\/babel["'][^>]*>([\s\S]*?)<\/script>/i);
+          if (!match) throw new Error('React JSX source was not found in www/index.html');
+          parser.parse(match[1], { sourceType: 'script', plugins: ['jsx'] });
+          console.log('React JSX syntax validation passed.');
+          NODE
           npx cap add android
           npx cap sync android
           # Set an explicit release identifier so this build is distinguishable on-device.
