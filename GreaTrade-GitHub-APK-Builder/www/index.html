@@ -178,6 +178,15 @@
     button { -webkit-tap-highlight-color: transparent; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--gt-lime); outline-offset: 2px; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace !important; font-variant-numeric: tabular-nums; }
+    /* Keep labels readable after dark gradient surfaces replace the old pale cards. */
+    .card-3d-lavender [class*="text-[#0B0720]"],
+    .card-3d-soft [class*="text-[#0B0720]"] { color: #F6F1FA !important; }
+    .card-3d-lavender input, .card-3d-soft input,
+    .card-3d-lavender select, .card-3d-soft select,
+    .card-3d-lavender textarea, .card-3d-soft textarea {
+      background: rgba(9,7,17,.72) !important; color: #F6F1FA !important;
+      border: 1px solid rgba(218,199,241,.18) !important;
+    }
 
     ::-webkit-scrollbar { width: 0px; height: 0px; }
   </style>
@@ -1019,7 +1028,7 @@
         const allowedMime = ['image/jpeg', 'image/png'];
         const extension = (file.name.split('.').pop() || '').toLowerCase();
         const allowedExtension = ['jpg', 'jpeg', 'png'];
-        if (!allowedMime.includes(file.type) && !allowedExtension.includes(extension)) {
+        if (!allowedExtension.includes(extension) || (file.type && !allowedMime.includes(file.type))) {
           triggerToast('Format foto harus JPG, JPEG, atau PNG.');
           input.value = '';
           return;
