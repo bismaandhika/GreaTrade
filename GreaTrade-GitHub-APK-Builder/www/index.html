@@ -788,7 +788,7 @@
       useEffect(() => { localStorage.setItem('gt_trades_v2', JSON.stringify(trades)); }, [trades]);
       useEffect(() => { localStorage.setItem('gt_checklist_v2', JSON.stringify(checklist)); }, [checklist]);
       useEffect(() => { localStorage.setItem('gt_golden_rules_v1', JSON.stringify(goldenRules)); }, [goldenRules]);
-      useEffect(() => { const tick=()=>{const d=todayISO();if(d!==reflectionDay){setChecklist(v=>({...v,reflectionNote:''}));setReflectionDay(d);}};tick();const id=setInterval(tick,30000);return()=>clearInterval(id); },[reflectionDay]);
+      useEffect(() => { const tick=()=>{const d=wibTodayISO();if(d!==reflectionDay){setChecklist(v=>({...v,reflectionNote:''}));setReflectionDay(d);}};tick();const id=setInterval(tick,30000);return()=>clearInterval(id); },[reflectionDay]);
 
       const activeAccount = useMemo(() => {
         return accounts.find(a => a.id === activeAccountId) || accounts[0];
@@ -977,7 +977,8 @@
       const tradePhotoInputRef = useRef(null);
       const [goldenRules, setGoldenRules] = useState(() => { try { const v=JSON.parse(localStorage.getItem('gt_golden_rules_v1')||'null'); return Array.isArray(v)?v:['Ikuti trading plan','Risk maksimal sesuai batas','Tidak revenge trade','Berhenti saat target tercapai']; } catch { return ['Ikuti trading plan','Risk maksimal sesuai batas','Tidak revenge trade','Berhenti saat target tercapai']; } });
       const [newGoldenRule, setNewGoldenRule] = useState('');
-      const [reflectionDay, setReflectionDay] = useState(todayISO());
+      const wibTodayISO = () => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      const [reflectionDay, setReflectionDay] = useState(wibTodayISO());
 
       const livePreview = useMemo(() => {
         return calculateTradeMetrics({
@@ -1613,7 +1614,7 @@
 
             {/* ================= TAB 4: MULTI-AKUN CUSTOM (HINGGA 15 AKUN) ================= */}
             {showAccountModal && (
-              <main className="relative z-10 space-y-4">
+              <div className="fixed inset-0 z-[75] bg-[#080711]/90 backdrop-blur-md flex items-end sm:items-center justify-center p-3"><main className="relative z-10 w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-4 bg-[#171321] space-y-4">
                 <div className="flex items-center justify-between px-1">
                   <div>
                     <span className="pill-glow px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
@@ -1781,7 +1782,7 @@
                   </div>
                 )}
                 <button type="button" onClick={() => setShowAccountModal(false)} className="w-full py-3 rounded-xl bg-[#C7FF65] text-[#171A12] text-xs font-extrabold">Tutup</button>
-              </main></div>
+              <button type="button" onClick={() => setShowAccountModal(false)} className="w-full py-3 rounded-xl bg-[#C7FF65] text-[#171A12] text-xs font-extrabold">Tutup</button></main></div></div>
             )}
 
             {/* ================= TAB 5: MARKET INTELLIGENCE ================= */}
@@ -2049,15 +2050,10 @@
                       </div>
                     </div>
 
-                    <div>
-                      <input
-                        type="text"
-                        value={formNote}
-                        onChange={(e) => setFormNote(e.target.value)}
-                        placeholder="Catatan setup singkat (opsional)..."
-                        className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs font-medium placeholder-[#9D71E8]/60"
-                      />
-                    </div>
+                    <div><label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Sesi Trading</label><select value={formSession} onChange={e=>setFormSession(e.target.value)} className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs"><option>Asia</option><option>Euro</option><option>London</option><option>US</option></select></div>
+                    <div><label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Setup Entry</label><textarea rows="2" value={formSetup} onChange={e=>setFormSetup(e.target.value)} placeholder="Tulis alasan dan struktur entry..." className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs"/></div>
+                    <div><label className="block text-[11px] font-bold text-[#0B0720]/80 mb-1">Catatan</label><textarea rows="2" value={formNote} onChange={e=>setFormNote(e.target.value)} placeholder="Catatan transaksi..." className="w-full rounded-2xl px-3.5 py-2.5 bg-[#0B0720] text-[#F2E9FF] text-xs"/></div>
+                    <div><input ref={tradePhotoInputRef} type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onChange={handleTradePhotoUpload} className="hidden"/><button type="button" onClick={()=>tradePhotoInputRef.current?.click()} className="w-full rounded-2xl border border-dashed border-[#9D71E8]/50 p-3 text-xs font-bold text-[#0B0720]">＋ Foto setup · JPG/PNG · maks. 10 MB</button>{formPhoto && <div className="mt-2"><img src={formPhoto} alt="Preview setup" className="w-full max-h-40 object-contain rounded-xl"/><button type="button" onClick={()=>setFormPhoto('')} className="text-[10px] text-rose-300 mt-1">Hapus foto</button></div>}</div>
 
                     <button type="submit" className="w-full btn-3d-primary py-3.5 rounded-2xl text-xs font-extrabold tracking-wide">
                       Simpan ke Jurnal Transaksi
