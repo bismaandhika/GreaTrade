@@ -297,7 +297,13 @@
       { id: 'acc-3', name: 'Akun Lokal Scalping', currency: 'IDR', initialBalance: 15000000, dailyTarget: 1000000 },
     ];
 
-    const todayISO = () => new Date().toISOString().split('T')[0];
+    const todayISO = () => {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    };
 
     const INITIAL_TRADES = [
       {
@@ -443,6 +449,35 @@
       );
     }
 
+    function localDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getPnlPeriodStart(period) {
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
+      if (period === 'weekly') start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+      else if (period === 'monthly') start.setDate(1);
+      else if (period === 'quarterly') start.setMonth(Math.floor(start.getMonth() / 3) * 3, 1);
+      else if (period === 'yearly') start.setMonth(0, 1);
+      return localDateKey(start);
+    }
+
+    async function fetchJsonWithTimeout(url, timeoutMs = 12000) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return await response.json();
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
     // --- MAIN APPLICATION ---
     function App() {
       // Lewati splash jika baru saja melakukan refresh manual (?r=...)
@@ -458,6 +493,18 @@
       const [activeTab, setActiveTab] = useState('home');
       const [showQuickAdd, setShowQuickAdd] = useState(false);
       const [showProfileModal, setShowProfileModal] = useState(false);
+      const [pnlPeriod, setPnlPeriod] = useState('daily');
+      const [overtradeStep, setOvertradeStep] = useState(0);
+      const [moodChoice, setMoodChoice] = useState('restless');
+      const [marketRefreshing, setMarketRefreshing] = useState(false);
+      const marketLoaderRef = useRef(null);
+      const [calendarEvents, setCalendarEvents] = useState([]);
+      const [usdIdrRate, setUsdIdrRate] = useState(null);
+      const [usdIdrUpdated, setUsdIdrUpdated] = useState('');
+      const [marketBias, setMarketBias] = useState([]);
+      const [marketLoading, setMarketLoading] = useState(true);
+      const [marketUpdated, setMarketUpdated] = useState('');
+      const [marketError, setMarketError] = useState('');
 
       // Refresh & Auto-Heal State
       const [isRefreshing, setIsRefreshing] = useState(false);
@@ -605,6 +652,120 @@
           avgPsychScore,
         };
       }, [accountTrades, activeAccount]);
+
+      const pnlPeriodStart = pnlPeriod === 'all' ? null : getPnlPeriodStart(pnlPeriod);
+      const periodTrades = useMemo(() => accountTrades.filter(t => !pnlPeriodStart || (t.date && t.date >= pnlPeriodStart)), [accountTrades, pnlPeriodStart]);
+      const periodPnl = periodTrades.reduce((sum, t) => sum + (Number(t.pnlAccount) || 0), 0);
+
+      useEffect(() => {
+        const todays = accountTrades.filter(t => t.date === todayISO()).slice()
+          .sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')));
+        const twoLosses = todays.length >= 2 && todays[0].pnlAccount < 0 && todays[1].pnlAccount < 0;
+        if (todays.length >= 5 || twoLosses) {
+          const key = `gt_calm_ack_${activeAccount?.id || 'account'}_${todayISO()}`;
+          if (!localStorage.getItem(key)) setOvertradeStep(1);
+        }
+      }, [accountTrades, activeAccount]);
+
+      useEffect(() => {
+        let cancelled = false;
+        let loading = false;
+        const loadMarketData = async (manual = false) => {
+          if (loading || cancelled) return;
+          loading = true;
+          if (manual) setMarketRefreshing(true);
+          if (!marketUpdated) setMarketLoading(true);
+          const failures = [];
+          const now = new Date();
+          const horizon = new Date(now.getTime() + 10 * 24 * 60 * 60 * 1000);
+          try {
+            const calendarUrls = [
+              'https://nfs.faireconomy.media/ff_calendar_thisweek.json',
+              'https://nfs.faireconomy.media/ff_calendar_nextweek.json'
+            ];
+            const results = await Promise.allSettled(calendarUrls.map(url => fetchJsonWithTimeout(url)));
+            const rawEvents = results.filter(result => result.status === 'fulfilled' && Array.isArray(result.value)).flatMap(result => result.value);
+            if (!rawEvents.length) failures.push('Kalender berita tidak merespons. Coba refresh lagi atau buka sumber Forex Factory.');
+            else {
+              const events = rawEvents.map(item => ({
+                title: item.title || item.event || 'Economic event',
+                country: item.country || item.currency || '',
+                impact: item.impact || 'Unknown',
+                date: item.date || item.datetime || '',
+                forecast: item.forecast || '',
+                previous: item.previous || '',
+                url: item.url || 'https://www.forexfactory.com/calendar'
+              })).filter(item => {
+                const date = new Date(item.date);
+                return !Number.isNaN(date.getTime()) && date >= now && date <= horizon;
+              }).sort((a, b) => new Date(a.date) - new Date(b.date));
+              if (!cancelled) setCalendarEvents(events);
+            }
+          } catch (err) {
+            failures.push('Kalender berita: ' + (err.name === 'AbortError' ? 'waktu permintaan habis.' : err.message));
+          }
+          try {
+            const fx = await fetchJsonWithTimeout('https://open.er-api.com/v6/latest/USD');
+            if (fx.result !== 'success' || !Number(fx.rates?.IDR)) throw new Error('Kurs USD/IDR tidak tersedia');
+            if (!cancelled) {
+              setUsdIdrRate(Number(fx.rates.IDR));
+              setUsdIdrUpdated(fx.time_last_update_utc || '');
+            }
+          } catch (err) {
+            failures.push('Kurs USD/IDR: ' + (err.name === 'AbortError' ? 'waktu permintaan habis.' : err.message));
+          }
+          const instruments = [
+            { symbol: 'GC=F', label: 'Gold (XAU proxy)', pair: 'XAUUSD' },
+            { symbol: 'DX-Y.NYB', label: 'US Dollar Index', pair: 'DXY' }
+          ];
+          const biases = await Promise.all(instruments.map(async item => {
+            try {
+              const url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(item.symbol) + '?range=3mo&interval=1d';
+              const json = await fetchJsonWithTimeout(url);
+              const quote = json.chart?.result?.[0]?.indicators?.quote?.[0]?.close || [];
+              const closes = quote.filter(value => Number.isFinite(value));
+              if (closes.length < 20) throw new Error('Data historis belum cukup');
+              const last = closes[closes.length - 1];
+              const sma5 = closes.slice(-5).reduce((a, b) => a + b, 0) / 5;
+              const sma20 = closes.slice(-20).reduce((a, b) => a + b, 0) / 20;
+              const bias = last > sma20 && sma5 > sma20 ? 'BUY' : (last < sma20 && sma5 < sma20 ? 'SELL' : 'NEUTRAL');
+              return { ...item, last, sma5, sma20, bias, source: 'Yahoo Finance · SMA 5/20' };
+            } catch (err) {
+              return { ...item, bias: 'UNAVAILABLE', error: err.name === 'AbortError' ? 'Request timeout' : err.message, source: 'Yahoo Finance' };
+            }
+          }));
+          if (!cancelled) {
+            setMarketBias(biases);
+            if (biases.some(item => item.bias === 'UNAVAILABLE')) failures.push('Sebagian data forecasting tidak tersedia (bisa karena pembatasan koneksi/CORS provider).');
+            setMarketError(failures.join(' '));
+            setMarketUpdated(new Date().toISOString());
+            setMarketLoading(false);
+            setMarketRefreshing(false);
+          }
+          loading = false;
+        };
+        marketLoaderRef.current = loadMarketData;
+        loadMarketData();
+        const timer = setInterval(() => loadMarketData(false), 5 * 60 * 1000);
+        const refreshOnFocus = () => {
+          if (document.visibilityState === 'visible') loadMarketData(false);
+        };
+        window.addEventListener('focus', refreshOnFocus);
+        document.addEventListener('visibilitychange', refreshOnFocus);
+        return () => {
+          cancelled = true;
+          clearInterval(timer);
+          window.removeEventListener('focus', refreshOnFocus);
+          document.removeEventListener('visibilitychange', refreshOnFocus);
+          marketLoaderRef.current = null;
+        };
+      }, []);
+
+      const acknowledgeOvertrade = () => {
+        const key = `gt_calm_ack_${activeAccount?.id || 'account'}_${todayISO()}`;
+        localStorage.setItem(key, '1');
+        setOvertradeStep(0);
+      };
 
       // --- QUICK ADD TRADE FORM STATE ---
       const [formPair, setFormPair] = useState('XAUUSD');
@@ -764,6 +925,53 @@
             </div>
           )}
 
+          {overtradeStep > 0 && (
+            <div className="fixed inset-0 z-[70] bg-[#080515]/90 backdrop-blur-lg flex items-center justify-center p-5">
+              {overtradeStep === 1 ? (
+                <div className="w-full max-w-sm card-3d-lavender rounded-[2rem] p-6 text-center relative">
+                  <button onClick={acknowledgeOvertrade} aria-label="Close reminder" className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#0B0720]/10 flex items-center justify-center"><Icon name="close" className="w-4 h-4" /></button>
+                  <div className="text-4xl mb-3">🛑</div>
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#6A2FC8]">Psychology guard</p>
+                  <h2 className="font-y2k text-xl leading-tight mt-2">DON'T OVERTRADE.</h2>
+                  <p className="font-extrabold text-sm mt-3">Jangan FOMO. Jangan revenge trade.</p>
+                  <p className="text-xs mt-2 text-[#0B0720]/75 leading-relaxed">Market akan selalu buka lagi. Tidak semua pergerakan harus kamu ambil. Lindungi modal dan keputusanmu.</p>
+                  <div className="mt-5 rounded-2xl bg-white/55 p-3 text-left">
+                    <p className="text-[10px] uppercase tracking-wider font-extrabold text-[#6A2FC8]">Quick mood check</p>
+                    <p className="text-xs font-bold mt-1">Jujur, kondisi kepala lo sekarang gimana?</p>
+                    <div className="grid grid-cols-3 gap-2 mt-3">
+                      {[
+                        { id: 'calm', emoji: '😌', label: 'Calm' },
+                        { id: 'restless', emoji: '😵‍💫', label: 'Gelisah' },
+                        { id: 'angry', emoji: '😤', label: 'Emosi' }
+                      ].map(mood => (
+                        <button key={mood.id} onClick={() => setMoodChoice(mood.id)} className={`rounded-xl py-2 px-1 border text-center transition ${moodChoice === mood.id ? 'bg-[#6A2FC8] text-white border-[#6A2FC8] shadow-lg scale-[1.02]' : 'bg-white/60 text-[#0B0720] border-[#9D71E8]/30'}`}>
+                          <span className="block text-xl">{mood.emoji}</span><span className="block text-[10px] font-extrabold mt-1">{mood.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-[10px] text-[#0B0720]/65 mt-2">{moodChoice === 'calm' ? 'Bagus. Tetap ikuti trading plan, bukan ego.' : moodChoice === 'angry' ? 'Jangan balas market. Beri jarak sebelum ambil keputusan.' : 'Tidak perlu buru-buru. Ambil jeda sebelum menyentuh tombol Buy/Sell.'}</p>
+                  </div>
+                  <button onClick={() => setOvertradeStep(2)} className="w-full mt-5 py-3.5 rounded-2xl bg-[#0B0720] text-[#F2E9FF] text-xs font-extrabold tracking-wide">NEXT — PAUSE FOR A MOMENT</button>
+                  <button onClick={acknowledgeOvertrade} className="mt-3 text-[11px] font-bold text-[#0B0720]/65">Tutup pengingat</button>
+                </div>
+              ) : (
+                <div className="w-full max-w-sm rounded-[2rem] p-6 text-center relative shadow-2xl border border-pink-200" style={{ background: 'linear-gradient(145deg,#FCE7F3,#FBCFE8)', color: '#831843' }}>
+                  <button onClick={acknowledgeOvertrade} aria-label="Close calm reminder" className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/70 flex items-center justify-center"><Icon name="close" className="w-4 h-4" /></button>
+                  <div className="text-5xl mb-3">🌸</div>
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.22em]">A little reset</p>
+                  <h2 className="font-y2k text-xl leading-tight mt-2">GET YOUR SOUL CALM.</h2>
+                  <p className="text-sm font-bold mt-4">Tarik napas. Kamu tidak sedang dikejar market.</p>
+                  <div className="rounded-2xl bg-white/55 p-3 mt-4">
+                    <p className="text-[10px] uppercase tracking-wider font-extrabold">Your reset reminder</p>
+                    <p className="text-xs font-bold mt-1">{moodChoice === 'angry' ? 'You do not need to win it back right now.' : moodChoice === 'restless' ? 'Slow down. There is no setup worth losing your peace.' : 'Stay grounded. Discipline is also knowing when to stop.'}</p>
+                  </div>
+                  <p className="text-xs mt-2 leading-relaxed">Tarik napas 4 detik · tahan 4 detik · hembuskan 6 detik. Ulangi pelan-pelan. Tidak perlu membalas market sekarang.</p>
+                  <button onClick={acknowledgeOvertrade} className="w-full mt-5 py-3.5 rounded-2xl bg-[#831843] text-white text-xs font-extrabold">Udah tenang 🧘</button>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Mobile App Shell */}
           <div className="w-full max-w-md min-h-screen relative pb-28 px-4 pt-5 overflow-x-hidden">
             <div
@@ -830,6 +1038,30 @@
             {/* ================= TAB 1: HOME (JURNAL & DAILY TARGET) ================= */}
             {activeTab === 'home' && (
               <main className="relative z-10 space-y-4">
+                <section className="card-3d-obsidian rounded-3xl p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div><span className="text-[10px] uppercase tracking-widest text-[#9D71E8] font-extrabold">Performance analytics</span><h2 className="text-lg font-extrabold text-[#F2E9FF]">Akumulasi PnL</h2></div>
+                    <span className="text-[10px] font-bold text-[#D1B8FF] truncate max-w-[120px]">{activeAccount?.name}</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { id: 'daily', label: 'Daily' }, { id: 'weekly', label: 'Weekly' },
+                      { id: 'monthly', label: 'Monthly' }, { id: 'quarterly', label: 'Quarterly' },
+                      { id: 'yearly', label: 'Yearly' }, { id: 'all', label: 'All Time' }
+                    ].map(item => (
+                      <button key={item.id} onClick={() => setPnlPeriod(item.id)} className={`py-2 rounded-xl text-[10px] font-extrabold transition ${pnlPeriod === item.id ? 'bg-[#D1B8FF] text-[#0B0720]' : 'bg-[#25134D] text-[#D1B8FF] border border-[#9D71E8]/30'}`}>{item.label}</button>
+                    ))}
+                  </div>
+                  <div className="rounded-2xl bg-[#25134D]/80 p-4 flex items-end justify-between gap-3">
+                    <div>
+                      <span className="block text-[10px] text-[#D1B8FF]/75 uppercase tracking-wider">{pnlPeriod === 'all' ? 'Total sepanjang waktu' : 'Total periode terpilih'}</span>
+                      <span className={`font-mono-num text-2xl font-extrabold block mt-1 ${periodPnl >= 0 ? 'text-[#D1B8FF]' : 'text-[#FCA5A5]'}`}>{formatMoney(periodPnl, activeAccount?.currency, true)}</span>
+                      <span className="text-[10px] text-[#9D71E8]">{periodTrades.length} transaksi · {pnlPeriod === 'all' ? 'All time' : 'Sejak ' + pnlPeriodStart}</span>
+                    </div>
+                    <span className="text-3xl">{periodPnl >= 0 ? '↗️' : '↘️'}</span>
+                  </div>
+                </section>
+
                 <section className="card-3d-lavender rounded-3xl p-5 relative overflow-hidden">
                   <div className="flex items-start justify-between">
                     <div>
@@ -1327,20 +1559,74 @@
               </main>
             )}
 
+            {/* ================= TAB 5: MARKET INTELLIGENCE ================= */}
+            {activeTab === 'markets' && (
+              <main className="relative z-10 space-y-4">
+                <div className="px-1">
+                  <span className="pill-glow px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Macro & FX desk</span>
+                  <h2 className="mt-2 text-2xl font-extrabold text-[#F2E9FF]">Market <span className="font-serif-italic font-normal text-3xl text-[#D1B8FF]">Intelligence</span></h2>
+                  <div className="flex items-center justify-between gap-2 mt-1">
+                    <p className="text-[11px] text-[#9D71E8]">Upcoming in 10 days · Public market data</p>
+                    <button onClick={() => marketLoaderRef.current?.(true)} disabled={marketRefreshing} className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#D1B8FF] text-[#0B0720] px-3 py-2 text-[10px] font-extrabold disabled:opacity-60">
+                      <Icon name="refresh" className={marketRefreshing ? 'w-3.5 h-3.5 animate-spin-once' : 'w-3.5 h-3.5'} />
+                      {marketRefreshing ? 'Updating' : 'Refresh'}
+                    </button>
+                  </div>
+                </div>
+                <section className="card-3d-lavender rounded-3xl p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div><span className="text-[10px] uppercase tracking-wider font-extrabold text-[#0B0720]/65">USD / IDR</span><h3 className="text-2xl font-extrabold font-mono-num text-[#0B0720] mt-1">{usdIdrRate ? 'Rp ' + usdIdrRate.toLocaleString('id-ID', { maximumFractionDigits: 2 }) : 'Memuat kurs...'}</h3></div>
+                    <span className="rounded-2xl bg-[#0B0720] text-[#D1B8FF] px-3 py-2 text-xs font-extrabold">1 USD</span>
+                  </div>
+                  <p className="text-[10px] text-[#0B0720]/70 mt-2">Sumber: ExchangeRate-API · pembaruan mengikuti jadwal provider (umumnya harian).</p>
+                  {usdIdrUpdated && <p className="text-[10px] text-[#0B0720]/60 mt-1">Last provider update: {usdIdrUpdated}</p>}
+                </section>
+                <section className="card-3d-obsidian rounded-3xl p-4 space-y-3">
+                  <div className="flex items-center justify-between"><div><span className="text-[10px] uppercase tracking-widest text-[#9D71E8] font-extrabold">Directional outlook</span><h3 className="text-lg font-extrabold text-[#F2E9FF]">Forecasting Bias</h3></div><span className="text-[10px] text-[#9D71E8]">{marketLoading ? 'Updating...' : 'Technical trend'}</span></div>
+                  <p className="text-[10px] text-[#9D71E8] leading-relaxed">Bias dihitung dari harga harian Yahoo Finance: posisi harga dan SMA 5 terhadap SMA 20. Ini indikator tren sederhana, bukan konsensus analis atau sinyal entry.</p>
+                  {marketBias.length === 0 && <p className="text-xs text-[#D1B8FF]">Menunggu data harga publik...</p>}
+                  {marketBias.map(item => (
+                    <div key={item.pair} className="rounded-2xl bg-[#25134D] p-3 flex items-center justify-between gap-3">
+                      <div><span className="block text-xs font-extrabold text-[#F2E9FF]">{item.label}</span><span className="block text-[10px] text-[#9D71E8] mt-1">{item.source}{item.last ? ' · Last ' + Number(item.last).toFixed(2) : ''}</span>{item.error && <span className="block text-[10px] text-[#FCA5A5] mt-1">{item.error}</span>}</div>
+                      <span className={`shrink-0 px-3 py-1.5 rounded-xl text-[10px] font-extrabold ${item.bias === 'BUY' ? 'bg-emerald-200 text-emerald-950' : item.bias === 'SELL' ? 'bg-rose-200 text-rose-950' : 'bg-[#D1B8FF] text-[#0B0720]'}`}>{item.bias}</span>
+                    </div>
+                  ))}
+                </section>
+                <section className="card-3d-soft rounded-3xl p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2"><div><span className="text-[10px] uppercase tracking-widest text-[#6A2FC8] font-extrabold">Forex Factory calendar</span><h3 className="text-lg font-extrabold text-[#0B0720]">Upcoming News</h3></div><span className="text-[10px] font-extrabold text-[#6A2FC8]">{calendarEvents.length} events</span></div>
+                  {marketLoading && <p className="text-xs text-[#6A2FC8]">Memuat kalender ekonomi...</p>}
+                  {!marketLoading && calendarEvents.length === 0 && <p className="text-xs text-[#0B0720]/70">Belum ada event dalam jangkauan 10 hari, atau provider sedang tidak tersedia.</p>}
+                  <div className="space-y-2">
+                    {calendarEvents.map((event, index) => (
+                      <a key={event.date + event.title + index} href={event.url} target="_blank" rel="noreferrer" className="block rounded-2xl bg-white/65 p-3 border border-[#9D71E8]/20">
+                        <div className="flex items-center justify-between gap-2"><span className="text-[10px] font-mono-num font-extrabold text-[#6A2FC8]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span><span className={`text-[9px] font-extrabold uppercase px-2 py-1 rounded-lg ${String(event.impact).toLowerCase() === 'high' ? 'bg-rose-200 text-rose-900' : String(event.impact).toLowerCase() === 'medium' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}`}>{event.impact}</span></div>
+                        <p className="text-xs font-extrabold text-[#0B0720] mt-1">{event.country ? event.country + ' · ' : ''}{event.title}</p>
+                        {(event.forecast || event.previous) && <p className="text-[10px] text-[#0B0720]/65 mt-1">Forecast: {event.forecast || '—'} · Previous: {event.previous || '—'}</p>}
+                      </a>
+                    ))}
+                  </div>
+                  <p className="text-[10px] text-[#0B0720]/60">Data kalender dari Forex Factory. Waktu mengikuti zona waktu perangkat. Klik event untuk membuka sumber.</p>
+                </section>
+                {marketError && <div className="rounded-2xl border border-amber-300/30 bg-amber-200/10 p-3 text-[10px] text-amber-100">{marketError}</div>}
+                <div className="text-center text-[10px] text-[#9D71E8]">Market data checked: {marketUpdated ? new Date(marketUpdated).toLocaleString('id-ID') : '—'} · Auto refresh 5 menit + saat aplikasi aktif kembali</div>
+              </main>
+            )}
+
             {/* ================= BOTTOM NAVIGATION ================= */}
-            <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[400px] z-30 rounded-3xl bg-[#140B30]/95 backdrop-blur-xl border border-[#9D71E8]/40 px-3 py-2 shadow-[0_18px_40px_rgba(0,0,0,0.9)] flex items-center justify-around">
+            <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[94%] max-w-[420px] z-30 rounded-3xl bg-[#140B30]/95 backdrop-blur-xl border border-[#9D71E8]/40 px-2 py-2 shadow-[0_18px_40px_rgba(0,0,0,0.9)] flex items-center justify-around">
               {[
                 { id: 'home', label: 'Jurnal', icon: 'home' },
                 { id: 'psych', label: 'Psikologi', icon: 'brain' },
                 { id: 'eval', label: 'Evaluasi', icon: 'check' },
                 { id: 'accounts', label: 'Akun', icon: 'wallet' },
+                { id: 'markets', label: 'Market', icon: 'sparkles' },
               ].map((nav) => {
                 const active = activeTab === nav.id;
                 return (
                   <button
                     key={nav.id}
                     onClick={() => setActiveTab(nav.id)}
-                    className={`flex flex-col items-center justify-center py-1.5 px-3.5 rounded-2xl transition ${
+                    className={`flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl transition ${
                       active
                         ? 'bg-[#D1B8FF] text-[#0B0720] font-extrabold shadow-[0_4px_14px_rgba(209,184,255,0.45)]'
                         : 'text-[#D1B8FF]/70 hover:text-[#F2E9FF]'
