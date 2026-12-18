@@ -1,6 +1,8 @@
 name: Refresh GreaTrade Economic Calendar
 
 on:
+  push:
+    branches: [ market-data ]
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
