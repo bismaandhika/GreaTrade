@@ -1361,7 +1361,7 @@
                   </button>
                   {calendarEvents.filter(event => { const impact=String(event.impact||'').toLowerCase(); const qualityOk=appSettings.newsQuality==='low'||(appSettings.newsQuality==='medium'?impact!=='low':impact==='high'||impact==='medium'); return localDateKey(new Date(event.date))===todayISO() && qualityOk; }).slice(0, 3).length > 0 ? calendarEvents.filter(event => { const impact=String(event.impact||'').toLowerCase(); const qualityOk=appSettings.newsQuality==='low'||(appSettings.newsQuality==='medium'?impact!=='low':impact==='high'||impact==='medium'); return localDateKey(new Date(event.date))===todayISO() && qualityOk; }).slice(0, 3).map((event, index) => (
                     <button type="button" key={'home-news-' + index} onClick={() => setActiveTab('market')} className="w-full rounded-2xl bg-white/[0.035] border border-white/[0.07] px-3 py-2 text-left active:scale-[0.99] transition">
-                      <p className="text-[11px] font-semibold text-[#F4EFF9]">{event.insight?.name || event.title}</p>
+                      <p className="text-[11px] font-semibold text-[#F4EFF9]">{event.title}</p>
                     </button>
                   )) : <button type="button" onClick={() => setActiveTab('market')} className="w-full text-left text-[10px] text-[#CDBBE0] rounded-xl bg-white/[0.035] px-3 py-2">{marketLoading ? 'Memuat agenda ekonomi...' : 'Tidak ada agenda hari ini · Buka Market →'}</button>}
                   <p className="text-[9px] text-[#A995BD]">Indikasi tren, bukan sinyal pasti. Ketuk untuk melihat penjelasan lengkap.</p>
