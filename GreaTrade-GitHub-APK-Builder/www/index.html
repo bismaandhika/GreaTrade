@@ -478,6 +478,80 @@
       }
     }
 
+
+    // --- INDONESIAN ECONOMIC NEWS EXPLAINER ---
+    function getEventInsight(event) {
+      const title = String(event.title || '').toLowerCase();
+      const currency = String(event.country || '').toUpperCase();
+      if (/nonfarm|nfp|payroll/.test(title)) return {
+        name: 'Data tenaga kerja AS (NFP)',
+        explanation: 'Mengukur penambahan lapangan kerja di Amerika Serikat. Data yang jauh lebih kuat dari perkiraan biasanya mendukung USD dan dapat menekan harga emas.',
+        gold: 'NFP lebih kuat dari perkiraan: risiko XAUUSD turun. NFP lebih lemah: peluang XAUUSD menguat.'
+      };
+      if (/consumer price|\bcpi\b|inflation|pce price/.test(title)) return {
+        name: 'Inflasi Amerika Serikat',
+        explanation: 'Mengukur perubahan harga barang dan jasa. Inflasi tinggi dapat membuat The Fed mempertahankan suku bunga tinggi lebih lama.',
+        gold: 'Inflasi di atas perkiraan cenderung negatif untuk emas; di bawah perkiraan cenderung mendukung emas.'
+      };
+      if (/fomc|federal funds|interest rate decision|fed rate/.test(title)) return {
+        name: 'Keputusan suku bunga The Fed',
+        explanation: 'Menunjukkan arah kebijakan moneter bank sentral AS. Suku bunga atau pernyataan yang lebih hawkish biasanya menguatkan USD.',
+        gold: 'Sikap hawkish cenderung menekan XAUUSD; sikap dovish cenderung mendukung XAUUSD.'
+      };
+      if (/gross domestic|\bgdp\b/.test(title)) return {
+        name: 'Pertumbuhan ekonomi (GDP)',
+        explanation: 'Mengukur pertumbuhan ekonomi. Pertumbuhan yang kuat dapat memperkuat USD jika pasar menilai suku bunga akan tetap tinggi.',
+        gold: 'GDP jauh di atas perkiraan berpotensi menekan emas; angka lemah dapat mendukung emas.'
+      };
+      if (/pmi| ism manufacturing|ism services/.test(title)) return {
+        name: 'Indeks aktivitas bisnis (PMI/ISM)',
+        explanation: 'Menggambarkan kondisi aktivitas sektor manufaktur atau jasa. Angka di atas 50 umumnya menunjukkan ekspansi.',
+        gold: 'Aktivitas AS yang kuat dapat mendukung USD dan menekan emas; angka lemah dapat memberi dukungan pada emas.'
+      };
+      if (/unemployment|jobless claims/.test(title)) return {
+        name: 'Kondisi pengangguran AS',
+        explanation: 'Menggambarkan kekuatan pasar tenaga kerja. Klaim pengangguran yang meningkat biasanya menandakan pasar tenaga kerja melemah.',
+        gold: 'Pasar tenaga kerja melemah dapat menekan USD dan mendukung emas; hasil sebaliknya dapat menekan emas.'
+      };
+      if (/retail sales/.test(title)) return {
+        name: 'Penjualan ritel AS',
+        explanation: 'Mengukur belanja konsumen. Konsumsi yang kuat dapat mendukung pertumbuhan dan USD.',
+        gold: 'Penjualan di atas perkiraan berpotensi menekan emas; di bawah perkiraan dapat mendukung emas.'
+      };
+      if (/powell|lagarde|press conference|speaks|speech/.test(title)) return {
+        name: 'Pidato pejabat bank sentral',
+        explanation: 'Pasar akan mencari petunjuk tentang arah suku bunga dan kebijakan moneter. Perhatikan perubahan nada hawkish atau dovish.',
+        gold: 'Belum ada arah pasti sebelum isi pidato diketahui. Waspadai lonjakan volatilitas.'
+      };
+      return {
+        name: event.title || 'Agenda ekonomi',
+        explanation: currency === 'USD'
+          ? 'Agenda ekonomi Amerika Serikat dapat mengubah ekspektasi suku bunga, pergerakan USD, dan volatilitas emas.'
+          : 'Agenda ini dapat memengaruhi mata uang ' + (currency || 'terkait') + '. Dampak ke XAUUSD biasanya tidak langsung dan bergantung pada reaksi pasar.',
+        gold: 'Arah belum dapat dipastikan sebelum data dirilis. Bandingkan angka aktual dengan forecast.'
+      };
+    }
+
+    async function fetchForexCalendar() {
+      const source = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
+      const urls = [
+        source,
+        'https://api.allorigins.win/raw?url=' + encodeURIComponent(source),
+        'https://corsproxy.io/?url=' + encodeURIComponent(source)
+      ];
+      let lastError = null;
+      for (const url of urls) {
+        try {
+          const data = await fetchJsonWithTimeout(url, 10000);
+          if (Array.isArray(data)) return data;
+          throw new Error('Format kalender tidak dikenali');
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError || new Error('Sumber kalender tidak tersedia');
+    }
+
     // --- MAIN APPLICATION ---
     function App() {
       // Lewati splash jika baru saja melakukan refresh manual (?r=...)
@@ -679,22 +753,20 @@
           const now = new Date();
           const horizon = new Date(now.getTime() + 10 * 24 * 60 * 60 * 1000);
           try {
-            const calendarUrls = [
-              'https://nfs.faireconomy.media/ff_calendar_thisweek.json',
-              'https://nfs.faireconomy.media/ff_calendar_nextweek.json'
-            ];
-            const results = await Promise.allSettled(calendarUrls.map(url => fetchJsonWithTimeout(url)));
-            const rawEvents = results.filter(result => result.status === 'fulfilled' && Array.isArray(result.value)).flatMap(result => result.value);
+            // Feed Forex Factory gratis hanya menyediakan minggu berjalan.
+            // Gunakan fallback CORS untuk WebView yang memblokir request lintas domain.
+            const rawEvents = await fetchForexCalendar();
             if (!rawEvents.length) failures.push('Kalender berita tidak merespons. Coba refresh lagi atau buka sumber Forex Factory.');
             else {
               const events = rawEvents.map(item => ({
-                title: item.title || item.event || 'Economic event',
+                title: item.title || item.event || 'Agenda ekonomi',
                 country: item.country || item.currency || '',
                 impact: item.impact || 'Unknown',
                 date: item.date || item.datetime || '',
                 forecast: item.forecast || '',
                 previous: item.previous || '',
-                url: item.url || 'https://www.forexfactory.com/calendar'
+                url: item.url || 'https://www.forexfactory.com/calendar',
+                insight: getEventInsight({ title: item.title || item.event, country: item.country || item.currency })
               })).filter(item => {
                 const date = new Date(item.date);
                 return !Number.isNaN(date.getTime()) && date >= now && date <= horizon;
@@ -702,7 +774,7 @@
               if (!cancelled) setCalendarEvents(events);
             }
           } catch (err) {
-            failures.push('Kalender berita: ' + (err.name === 'AbortError' ? 'waktu permintaan habis.' : err.message));
+            failures.push('Kalender ekonomi belum dapat dimuat. Sumber utama/proxy tidak merespons; coba refresh beberapa saat lagi.');
           }
           try {
             const fx = await fetchJsonWithTimeout('https://open.er-api.com/v6/latest/USD');
@@ -1060,6 +1132,29 @@
                     </div>
                     <span className="text-3xl">{periodPnl >= 0 ? '↗️' : '↘️'}</span>
                   </div>
+                </section>
+
+                <section className="card-3d-obsidian rounded-3xl p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div><span className="text-[10px] uppercase tracking-widest text-[#9D71E8] font-extrabold">Macro radar</span><h2 className="text-lg font-extrabold text-[#F2E9FF]">News & Trading Bias</h2></div>
+                    <button onClick={() => setActiveTab('markets')} className="text-[10px] font-extrabold text-[#D1B8FF]">Lihat semua ↗</button>
+                  </div>
+                  <div className="rounded-2xl bg-[#25134D]/80 p-3 flex items-center justify-between gap-3">
+                    <div><span className="text-[9px] uppercase tracking-wider text-[#D1B8FF]/70">Bias teknikal XAUUSD</span><p className="text-xs text-[#F2E9FF] mt-1">Berdasarkan tren SMA 5/20</p></div>
+                    {(() => {
+                      const gold = marketBias.find(item => item.pair === 'XAUUSD');
+                      const label = !gold || gold.bias === 'UNAVAILABLE' ? 'WAIT' : gold.bias;
+                      return <span className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${label === 'BUY' ? 'bg-emerald-200 text-emerald-950' : label === 'SELL' ? 'bg-rose-200 text-rose-950' : 'bg-amber-100 text-amber-950'}`}>{marketLoading ? 'LOADING' : label}</span>;
+                    })()}
+                  </div>
+                  {calendarEvents.slice(0, 3).length > 0 ? calendarEvents.slice(0, 3).map((event, index) => (
+                    <div key={'home-news-' + index} className="rounded-2xl bg-white/5 border border-[#9D71E8]/20 p-3">
+                      <div className="flex items-center justify-between gap-2"><span className="text-[9px] font-extrabold text-[#D1B8FF]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} · {event.country}</span><span className="text-[9px] uppercase font-extrabold text-amber-200">{event.impact}</span></div>
+                      <p className="text-xs font-extrabold text-[#F2E9FF] mt-1">{event.insight?.name || event.title}</p>
+                      <p className="text-[10px] text-[#D1B8FF]/80 mt-1">{event.insight?.explanation || event.title}</p>
+                    </div>
+                  )) : <p className="text-[10px] text-[#D1B8FF]/75">{marketLoading ? 'Memuat agenda ekonomi...' : 'Agenda ekonomi belum tersedia. Buka Market Intelligence untuk cek status sumber.'}</p>}
+                  <p className="text-[9px] text-[#9D71E8]">Bias adalah indikasi tren teknikal, bukan sinyal pasti. Tunggu konfirmasi harga dan kelola risiko.</p>
                 </section>
 
                 <section className="card-3d-lavender rounded-3xl p-5 relative overflow-hidden">
@@ -1600,7 +1695,9 @@
                     {calendarEvents.map((event, index) => (
                       <a key={event.date + event.title + index} href={event.url} target="_blank" rel="noreferrer" className="block rounded-2xl bg-white/65 p-3 border border-[#9D71E8]/20">
                         <div className="flex items-center justify-between gap-2"><span className="text-[10px] font-mono-num font-extrabold text-[#6A2FC8]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span><span className={`text-[9px] font-extrabold uppercase px-2 py-1 rounded-lg ${String(event.impact).toLowerCase() === 'high' ? 'bg-rose-200 text-rose-900' : String(event.impact).toLowerCase() === 'medium' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}`}>{event.impact}</span></div>
-                        <p className="text-xs font-extrabold text-[#0B0720] mt-1">{event.country ? event.country + ' · ' : ''}{event.title}</p>
+                        <p className="text-xs font-extrabold text-[#0B0720] mt-1">{event.country ? event.country + ' · ' : ''}{event.insight?.name || event.title}</p>
+                        <p className="text-[10px] text-[#0B0720]/75 mt-1">{event.insight?.explanation || 'Agenda ekonomi yang dapat memengaruhi volatilitas pasar.'}</p>
+                        <p className="text-[10px] font-bold text-[#6A2FC8] mt-1">Dampak potensial XAUUSD: {event.insight?.gold || 'Tunggu angka aktual dan reaksi pasar.'}</p>
                         {(event.forecast || event.previous) && <p className="text-[10px] text-[#0B0720]/65 mt-1">Forecast: {event.forecast || '—'} · Previous: {event.previous || '—'}</p>}
                       </a>
                     ))}
