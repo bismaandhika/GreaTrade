@@ -128,7 +128,56 @@
     h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.035em; }
     p, span, label, button, input, select, textarea { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace !important; font-variant-numeric: tabular-nums; }
-    /* Script display reserved for greeting/name only; all utility text stays clean */
+    /* CUBIX-INSPIRED VISUAL PASS: deep plum, soft violet glow, restrained lime accents */
+    :root {
+      --gt-bg: #090711;
+      --gt-panel: rgba(25, 20, 37, .88);
+      --gt-panel-soft: rgba(37, 29, 52, .78);
+      --gt-line: rgba(218, 199, 241, .12);
+      --gt-lime: #C7FF65;
+      --gt-lavender: #C9A7FF;
+    }
+    html, body { background: #090711 !important; color: #F6F1FA !important; }
+    body { background-image: radial-gradient(ellipse at 50% 2%, rgba(120, 66, 184, .22), transparent 38%), radial-gradient(ellipse at 4% 72%, rgba(108, 55, 161, .12), transparent 30%) !important; background-attachment: fixed; }
+    .font-serif-italic { font-family: 'Great Vibes', 'Brush Script MT', cursive !important; font-weight: 400 !important; color: var(--gt-lime) !important; }
+    h1, h2, h3, h4 { font-weight: 600 !important; letter-spacing: -.035em; }
+    .font-extrabold { font-weight: 650 !important; }
+    .font-bold { font-weight: 550 !important; }
+    .card-3d-obsidian {
+      background: linear-gradient(145deg, rgba(39, 30, 54, .92), rgba(18, 15, 27, .96)) !important;
+      color: #F6F1FA !important; border: 1px solid var(--gt-line) !important;
+      box-shadow: 0 14px 38px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.035) !important;
+    }
+    .card-3d-lavender {
+      background: linear-gradient(135deg, rgba(111, 65, 157, .96), rgba(53, 34, 77, .98)) !important;
+      color: #F8F4FC !important; border: 1px solid rgba(220, 196, 255, .18) !important;
+      box-shadow: 0 14px 34px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.10) !important;
+    }
+    .card-3d-soft {
+      background: linear-gradient(140deg, rgba(53, 39, 71, .95), rgba(29, 24, 40, .98)) !important;
+      color: #F6F1FA !important; border: 1px solid var(--gt-line) !important;
+      box-shadow: 0 12px 30px rgba(0,0,0,.16) !important;
+    }
+    .pill-glow {
+      background: rgba(37, 29, 52, .88) !important; color: #E9DDF5 !important;
+      border: 1px solid var(--gt-line) !important; box-shadow: none !important;
+    }
+    .btn-3d-primary {
+      background: linear-gradient(115deg, #C7FF65, #A8E94C) !important;
+      color: #171A12 !important; border: 0 !important;
+      box-shadow: 0 8px 24px rgba(166, 231, 82, .16) !important;
+    }
+    .btn-3d-primary:active { transform: scale(.985); }
+    nav.fixed {
+      background: rgba(17, 14, 25, .94) !important;
+      border-color: rgba(211, 190, 235, .12) !important;
+      box-shadow: 0 10px 32px rgba(0,0,0,.32) !important;
+    }
+    nav.fixed button[class*="bg-[#D1B8FF]"] { background: var(--gt-lime) !important; color: #171A12 !important; }
+    input, select, textarea { border: 1px solid rgba(218,199,241,.14); }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--gt-lime); outline-offset: 2px; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace !important; font-variant-numeric: tabular-nums; }
 
     ::-webkit-scrollbar { width: 0px; height: 0px; }
   </style>
@@ -591,6 +640,7 @@
       const [showQuickAdd, setShowQuickAdd] = useState(false);
       const [showProfileModal, setShowProfileModal] = useState(false);
       const [pnlPeriod, setPnlPeriod] = useState('daily');
+      const [showAllTrades, setShowAllTrades] = useState(false);
       const [overtradeStep, setOvertradeStep] = useState(0);
       const [moodChoice, setMoodChoice] = useState('restless');
       const [marketRefreshing, setMarketRefreshing] = useState(false);
@@ -962,23 +1012,63 @@
       // --- PROFILE PHOTO HANDLER ---
       const fileInputRef = useRef(null);
       const handlePhotoUpload = (e) => {
-        const file = e.target.files?.[0];
+        const input = e.target;
+        const file = input.files?.[0];
         if (!file) return;
+
+        const allowedMime = ['image/jpeg', 'image/png'];
+        const extension = (file.name.split('.').pop() || '').toLowerCase();
+        const allowedExtension = ['jpg', 'jpeg', 'png'];
+        if (!allowedMime.includes(file.type) && !allowedExtension.includes(extension)) {
+          triggerToast('Format foto harus JPG, JPEG, atau PNG.');
+          input.value = '';
+          return;
+        }
+        if (file.size > 6 * 1024 * 1024) {
+          triggerToast('Ukuran foto maksimal 6 MB.');
+          input.value = '';
+          return;
+        }
+        if (file.size === 0) {
+          triggerToast('File foto kosong atau tidak valid.');
+          input.value = '';
+          return;
+        }
+
         const reader = new FileReader();
+        reader.onerror = () => {
+          triggerToast('Foto gagal dibaca. Coba pilih file lain.');
+          input.value = '';
+        };
         reader.onload = (ev) => {
           const img = new Image();
+          img.onerror = () => {
+            triggerToast('File bukan gambar yang valid.');
+            input.value = '';
+          };
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const size = 256;
+            const size = 320;
             canvas.width = size;
             canvas.height = size;
             const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              triggerToast('Perangkat tidak dapat memproses foto.');
+              input.value = '';
+              return;
+            }
             const minSide = Math.min(img.width, img.height);
             const sx = (img.width - minSide) / 2;
             const sy = (img.height - minSide) / 2;
             ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-            setProfilePhoto(canvas.toDataURL('image/jpeg', 0.85));
-            triggerToast('Foto profil diperbarui');
+            try {
+              const compressedPhoto = canvas.toDataURL('image/jpeg', 0.82);
+              setProfilePhoto(compressedPhoto);
+              triggerToast('Foto profil berhasil diperbarui.');
+            } catch (err) {
+              triggerToast('Foto gagal disimpan. Coba gambar yang lebih kecil.');
+            }
+            input.value = '';
           };
           img.src = ev.target.result;
         };
@@ -1157,27 +1247,26 @@
                   </div>
                 </section>
 
-                <section className="card-3d-obsidian rounded-3xl p-4 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div><span className="text-[10px] uppercase tracking-widest text-[#9D71E8] font-extrabold">Macro radar</span><h2 className="text-lg font-extrabold text-[#F2E9FF]">News & Trading Bias</h2></div>
-                    <button onClick={() => setActiveTab('markets')} className="text-[10px] font-extrabold text-[#D1B8FF]">Lihat semua ↗</button>
-                  </div>
-                  <div className="rounded-2xl bg-[#25134D]/80 p-3 flex items-center justify-between gap-3">
-                    <div><span className="text-[9px] uppercase tracking-wider text-[#D1B8FF]/70">Bias teknikal XAUUSD</span><p className="text-xs text-[#F2E9FF] mt-1">Berdasarkan tren SMA 5/20</p></div>
+                <section className="card-3d-obsidian rounded-[26px] p-3.5 space-y-2.5">
+                  <button type="button" onClick={() => setActiveTab('markets')} className="w-full text-left flex items-center justify-between gap-2">
+                    <div><span className="text-[9px] uppercase tracking-[0.16em] text-[#BCA2DF] font-medium">Macro radar</span><h2 className="text-sm font-semibold text-[#F6F0FC] mt-0.5">News & Trading Bias</h2></div>
+                    <span className="text-[10px] text-[#D7C5ED]">Detail ↗</span>
+                  </button>
+                  <button type="button" onClick={() => setActiveTab('markets')} className="w-full rounded-2xl bg-white/[0.045] border border-white/[0.08] px-3 py-2.5 flex items-center justify-between text-left">
+                    <div><span className="text-[9px] text-[#C5B3D8]">XAUUSD · tren teknikal</span><p className="text-[10px] text-[#E7DDF0] mt-0.5">SMA 5 / SMA 20</p></div>
                     {(() => {
                       const gold = marketBias.find(item => item.pair === 'XAUUSD');
                       const label = !gold || gold.bias === 'UNAVAILABLE' ? 'WAIT' : gold.bias;
-                      return <span className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${label === 'BUY' ? 'bg-emerald-200 text-emerald-950' : label === 'SELL' ? 'bg-rose-200 text-rose-950' : 'bg-amber-100 text-amber-950'}`}>{marketLoading ? 'LOADING' : label}</span>;
+                      return <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold ${label === 'BUY' ? 'bg-lime-300/15 text-lime-200' : label === 'SELL' ? 'bg-rose-300/15 text-rose-200' : 'bg-violet-300/15 text-violet-100'}`}>{marketLoading ? 'LOADING' : label}</span>;
                     })()}
-                  </div>
-                  {calendarEvents.slice(0, 3).length > 0 ? calendarEvents.slice(0, 3).map((event, index) => (
-                    <div key={'home-news-' + index} className="rounded-2xl bg-white/5 border border-[#9D71E8]/20 p-3">
-                      <div className="flex items-center justify-between gap-2"><span className="text-[9px] font-extrabold text-[#D1B8FF]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} · {event.country}</span><span className="text-[9px] uppercase font-extrabold text-amber-200">{event.impact}</span></div>
-                      <p className="text-xs font-extrabold text-[#F2E9FF] mt-1">{event.insight?.name || event.title}</p>
-                      <p className="text-[10px] text-[#D1B8FF]/80 mt-1">{event.insight?.explanation || event.title}</p>
-                    </div>
-                  )) : <p className="text-[10px] text-[#D1B8FF]/75">{marketLoading ? 'Memuat agenda ekonomi...' : 'Agenda ekonomi belum tersedia. Buka Market Intelligence untuk cek status sumber.'}</p>}
-                  <p className="text-[9px] text-[#9D71E8]">Bias adalah indikasi tren teknikal, bukan sinyal pasti. Tunggu konfirmasi harga dan kelola risiko.</p>
+                  </button>
+                  {calendarEvents.slice(0, 2).length > 0 ? calendarEvents.slice(0, 2).map((event, index) => (
+                    <button type="button" key={'home-news-' + index} onClick={() => setActiveTab('markets')} className="w-full rounded-2xl bg-white/[0.035] border border-white/[0.07] px-3 py-2 text-left active:scale-[0.99] transition">
+                      <div className="flex items-center justify-between gap-2"><span className="text-[9px] text-[#CDBBE0]">{new Date(event.date).toLocaleString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} · {event.country}</span><span className="text-[8px] uppercase tracking-wide text-[#D9C4F5]">{event.impact}</span></div>
+                      <p className="text-[11px] font-medium text-[#F4EFF9] mt-1">{event.insight?.name || event.title}</p>
+                    </button>
+                  )) : <button type="button" onClick={() => setActiveTab('markets')} className="w-full text-left text-[10px] text-[#CDBBE0] rounded-xl bg-white/[0.035] px-3 py-2">{marketLoading ? 'Memuat agenda ekonomi...' : 'Agenda belum tersedia · Buka detail market →'}</button>}
+                  <p className="text-[9px] text-[#A995BD]">Indikasi tren, bukan sinyal pasti. Ketuk untuk melihat penjelasan lengkap.</p>
                 </section>
 
                 <section className="card-3d-lavender rounded-3xl p-5 relative overflow-hidden">
@@ -1308,9 +1397,14 @@
                     <h3 className="text-sm font-extrabold tracking-tight text-[#F2E9FF]">
                       Riwayat <span className="font-serif-italic font-normal text-xl text-[#D1B8FF]">Jurnal Transaksi</span>
                     </h3>
-                    <span className="font-mono-num text-xs text-[#9D71E8]">
-                      {accountTrades.length} Transaksi
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono-num text-[10px] text-[#9D71E8]">{accountTrades.length} Transaksi</span>
+                      {accountTrades.length > 2 && (
+                        <button type="button" onClick={() => setShowAllTrades(v => !v)} className="text-[10px] font-semibold text-[#D9C4F5] px-2.5 py-1.5 rounded-full bg-white/5 border border-white/10">
+                          {showAllTrades ? 'Ringkas ↑' : 'Lihat semua →'}
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   {accountTrades.length === 0 ? (
@@ -1320,7 +1414,7 @@
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      {accountTrades.map((trade) => {
+                      {[...accountTrades].reverse().slice(0, showAllTrades ? accountTrades.length : 2).map((trade) => {
                         const isWin = trade.pnlAccount >= 0;
                         const entryEmoObj = ENTRY_EMOTIONS.find(e => e.id === trade.entryEmotion);
                         return (
@@ -1987,7 +2081,7 @@
                     <input
                       ref={fileInputRef}
                       type="file"
-                      accept="image/*"
+                      accept=".jpg,.jpeg,.png,image/jpeg,image/png"
                       onChange={handlePhotoUpload}
                       className="hidden"
                     />
