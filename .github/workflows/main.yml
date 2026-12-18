@@ -30,6 +30,9 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+          # Set an explicit release identifier so this build is distinguishable on-device.
+          sed -i -E 's/versionCode [0-9]+/versionCode 2/; s/versionName "[^"]+"/versionName "1.1.0"/' android/app/build.gradle
+          grep -nE 'versionCode|versionName' android/app/build.gradle
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           for dir in android/app/src/main/res/mipmap-*; do
             cp "assets/icon-only (1).png" "$dir/ic_launcher.png"
@@ -38,10 +41,13 @@ jobs:
           done
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew clean assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../GreaTrade-v1.1.0.apk
 
       - name: Upload GreaTrade APK
         uses: actions/upload-artifact@v4
         with:
-          name: GreaTrade-APK
-          path: GreaTrade-GitHub-APK-Builder/android/app/build/outputs/apk/debug/app-debug.apk
+          name: GreaTrade-APK-v1.1.0
+          path: GreaTrade-GitHub-APK-Builder/GreaTrade-v1.1.0.apk
+          if-no-files-found: error
+          retention-days: 14
