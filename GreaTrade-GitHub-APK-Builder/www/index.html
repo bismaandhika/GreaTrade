@@ -1331,11 +1331,11 @@
                     </div>
                     <span className="text-3xl">{periodPnl >= 0 ? '↗️' : '↘️'}</span>
                   </div>
-                  {appSettings.showMarketImages !== false && <div className="rounded-2xl bg-[#171020]/85 border border-[#9D71E8]/25 p-3 mt-3">
+                  <div className="rounded-2xl bg-[#171020]/85 border border-[#9D71E8]/25 p-3 mt-3">
                     <div className="flex items-center justify-between mb-2"><span className="text-[10px] uppercase tracking-wider font-bold text-[#D1B8FF]">Kurva Akumulasi PnL</span><span className="text-[9px] text-[#9D71E8]">{pnlChartSeries.length} titik transaksi</span></div>
                     {pnlChartSeries.length > 0 ? <svg viewBox="0 0 320 110" className="w-full h-28 overflow-visible" role="img" aria-label="Grafik akumulasi PnL"><line x1="8" y1={98 - ((0 - chartMin) / chartRange) * 82} x2="312" y2={98 - ((0 - chartMin) / chartRange) * 82} stroke="#9D71E8" strokeDasharray="4 4" opacity=".6"/><polyline points={pnlChartPoints} fill="none" stroke="#C8A7FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>{pnlChartSeries.map((point,index) => <circle key={index} cx={pnlChartSeries.length <= 1 ? 160 : 12 + (index * 296 / (pnlChartSeries.length - 1))} cy={98 - ((point.value - chartMin) / chartRange) * 82} r="3" fill="#D7FF69" />)}</svg> : <p className="text-xs text-[#B99BDD] py-6 text-center">Belum ada transaksi pada periode ini.</p>}
                     <div className="flex justify-between text-[9px] text-[#9D71E8]"><span>{pnlChartSeries[0]?.date || '—'}</span><span>{pnlChartSeries[pnlChartSeries.length - 1]?.date || '—'}</span></div>
-                  </div>}
+                  </div>
                 </section>
 
                 <section className="card-3d-obsidian rounded-[26px] p-3.5 space-y-2.5">
@@ -1657,7 +1657,11 @@
                     return (
                       <div
                         key={acc.id}
-                        onClick={() => setActiveAccountId(acc.id)}
+                        onClick={() => { setActiveAccountId(acc.id); startEditAccount(acc); }}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveAccountId(acc.id); startEditAccount(acc); } }}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Pilih dan edit akun ${acc.name}`}
                         className={`rounded-3xl p-4 cursor-pointer transition flex items-center justify-between ${
                           isSelected ? 'card-3d-lavender ring-2 ring-[#F2E9FF]' : 'card-3d-obsidian'
                         }`}
@@ -1866,12 +1870,11 @@
             )}
 
             {/* ================= SETTINGS PANEL ================= */}
-            {showSettingsModal && <div className="fixed inset-0 z-[90] bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"><section className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#171321] border border-white/10 p-5 space-y-4"><div className="flex items-center justify-between"><div><p className="text-[10px] uppercase tracking-widest text-[#C7FF65]">Control center</p><h2 className="text-xl font-bold">Pengaturan GreaTrade</h2></div><button type="button" onClick={()=>setShowSettingsModal(false)} className="w-9 h-9 rounded-xl bg-white/10">✕</button></div>
+            {showSettingsModal && <div className="fixed inset-0 z-[90] bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3"><section className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#171321] border border-white/10 p-5 space-y-4"><div className="flex items-center justify-between"><div><p className="text-[10px] uppercase tracking-widest text-[#C7FF65]">Control center · v1.1.0</p><h2 className="text-xl font-bold">Pengaturan GreaTrade</h2></div><button type="button" onClick={()=>setShowSettingsModal(false)} className="w-9 h-9 rounded-xl bg-white/10">✕</button></div>
               <div className="rounded-2xl bg-white/[.04] p-3 space-y-3"><h3 className="text-xs font-bold">Tampilan & beban aplikasi</h3>
                 <label className="flex items-center justify-between text-xs">Mode ringkas <input type="checkbox" checked={!!appSettings.compact} onChange={e=>setAppSettings(v=>({...v,compact:e.target.checked}))}/></label>
                 <label className="block text-xs">Ukuran teks<select value={appSettings.textScale} onChange={e=>setAppSettings(v=>({...v,textScale:e.target.value}))} className="w-full mt-1 rounded-xl bg-[#0B0720] p-2.5"><option value="small">Kecil</option><option value="normal">Normal</option><option value="large">Besar</option></select></label>
                 <label className="block text-xs">Kualitas informasi news<select value={appSettings.newsQuality} onChange={e=>setAppSettings(v=>({...v,newsQuality:e.target.value}))} className="w-full mt-1 rounded-xl bg-[#0B0720] p-2.5"><option value="high">Tinggi · hanya High/Medium impact</option><option value="medium">Sedang · sembunyikan Low impact</option><option value="low">Semua agenda</option></select></label>
-                <label className="flex items-center justify-between text-xs">Tampilkan grafik PnL <input type="checkbox" checked={appSettings.showMarketImages !== false} onChange={e=>setAppSettings(v=>({...v,showMarketImages:e.target.checked}))}/></label>
               </div>
               <div className="rounded-2xl bg-white/[.04] p-3 space-y-3"><div className="flex items-center justify-between"><div><h3 className="text-xs font-bold">AI Data Connector</h3><p className="text-[10px] text-[#BCA2DF] mt-1">Opsional · hanya menghubungkan data yang sudah diolah.</p></div><input type="checkbox" checked={!!appSettings.aiEnabled} onChange={e=>setAppSettings(v=>({...v,aiEnabled:e.target.checked}))}/></div>
                 <label className="block text-xs">API endpoint (OpenAI-compatible / Gemini)<input value={appSettings.aiEndpoint} onChange={e=>setAppSettings(v=>({...v,aiEndpoint:e.target.value}))} placeholder="https://.../v1/chat/completions" className="w-full mt-1 rounded-xl bg-[#0B0720] p-2.5 text-[11px]"/></label>
