@@ -57,7 +57,7 @@ jobs:
           async function addRss(name, url, category) {
             try {
               const xml = await (await get(url, { Accept: 'application/rss+xml, application/xml, text/xml' })).text();
-              const items = [...xml.matchAll(/<item[\\s\\S]*?<\\/item>/gi)].map(m => m[0]);
+              const items = [...xml.matchAll(/<item[\s\S]*?<\/item>/gi)].map(m => m[0]);
               let count = 0;
               for (const item of items) {
                 const read = tag => {
@@ -115,7 +115,7 @@ jobs:
             if (!unique.size && !uniqueHeadlines.length) throw new Error('All calendar and headline providers returned no usable data; previous file is preserved.');
             const payload = { updatedAt: new Date().toISOString(), status: 'ok', windowDays: 10, events: [...unique.values()].sort((a,b) => new Date(a.date)-new Date(b.date)), headlines: uniqueHeadlines, sources, sourceCount: sources.filter(x => x.status === 'ok').length };
             fs.mkdirSync('data', { recursive: true });
-            fs.writeFileSync('data/economic-calendar.json', JSON.stringify(payload, null, 2) + '\\n');
+            fs.writeFileSync('data/economic-calendar.json', JSON.stringify(payload, null, 2) + '\n');
             console.log('Saved ' + payload.events.length + ' upcoming events, ' + uniqueHeadlines.length + ' headlines from ' + payload.sourceCount + '/7 responding sources.');
           })().catch(e => { console.error(e); process.exit(1); });
           NODE
