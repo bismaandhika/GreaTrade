@@ -661,6 +661,12 @@
       const [showProfileModal, setShowProfileModal] = useState(false);
       const [showHistoryModal, setShowHistoryModal] = useState(false);
       const [pnlPeriod, setPnlPeriod] = useState('daily');
+      const [warningEnabled, setWarningEnabled] = useState(() => localStorage.getItem('gt_warning_enabled') !== 'false');
+      const [editingAccountId, setEditingAccountId] = useState('');
+      const [editAccName, setEditAccName] = useState('');
+      const [editAccCurrency, setEditAccCurrency] = useState('USD');
+      const [editAccBalance, setEditAccBalance] = useState('');
+      const [editAccTarget, setEditAccTarget] = useState('');
       const [showAllTrades, setShowAllTrades] = useState(false);
       const [overtradeStep, setOvertradeStep] = useState(0);
       const [moodChoice, setMoodChoice] = useState('restless');
@@ -826,16 +832,24 @@
       const pnlPeriodStart = pnlPeriod === 'all' ? null : getPnlPeriodStart(pnlPeriod);
       const periodTrades = useMemo(() => accountTrades.filter(t => !pnlPeriodStart || (t.date && t.date >= pnlPeriodStart)), [accountTrades, pnlPeriodStart]);
       const periodPnl = periodTrades.reduce((sum, t) => sum + (Number(t.pnlAccount) || 0), 0);
+      const pnlChartSeries = [...periodTrades].sort((a,b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.time || '').localeCompare(String(b.time || ''))).reduce((arr, trade) => { const prev = arr.length ? arr[arr.length - 1].value : 0; arr.push({ date: trade.date, value: prev + (Number(trade.pnlAccount) || 0) }); return arr; }, []);
+      const chartValues = [0, ...pnlChartSeries.map(point => point.value)];
+      const chartMin = Math.min(...chartValues, 0);
+      const chartMax = Math.max(...chartValues, 0);
+      const chartRange = chartMax - chartMin || 1;
+      const pnlChartPoints = pnlChartSeries.map((point, index) => `${pnlChartSeries.length <= 1 ? 160 : 12 + (index * 296 / (pnlChartSeries.length - 1))},${98 - ((point.value - chartMin) / chartRange) * 82}`).join(' ');
 
       useEffect(() => {
         const todays = accountTrades.filter(t => t.date === todayISO()).slice()
           .sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')));
         const twoLosses = todays.length >= 2 && todays[0].pnlAccount < 0 && todays[1].pnlAccount < 0;
-        if (todays.length >= 5 || twoLosses) {
+        if (warningEnabled && (todays.length >= 5 || twoLosses)) {
           const key = `gt_calm_ack_${activeAccount?.id || 'account'}_${todayISO()}`;
           if (!localStorage.getItem(key)) setOvertradeStep(1);
         }
-      }, [accountTrades, activeAccount]);
+      }, [accountTrades, activeAccount, warningEnabled]);
+
+      useEffect(() => { localStorage.setItem('gt_warning_enabled', warningEnabled ? 'true' : 'false'); }, [warningEnabled]);
 
       useEffect(() => {
         let cancelled = false;
@@ -1029,6 +1043,10 @@
         setNewAccTarget('');
         triggerToast(`Akun ${created.name} aktif`);
       };
+
+      const startEditAccount = (acc) => { setEditingAccountId(acc.id); setEditAccName(acc.name || ''); setEditAccCurrency(acc.currency || 'USD'); setEditAccBalance(String(acc.initialBalance ?? 0)); setEditAccTarget(String(acc.dailyTarget ?? 0)); };
+
+      const handleUpdateAccount = (e) => { e.preventDefault(); if (!editingAccountId || !editAccName.trim() || !editAccBalance) return; setAccounts(accounts.map(acc => acc.id === editingAccountId ? { ...acc, name: editAccName.trim(), currency: editAccCurrency, initialBalance: Number(editAccBalance) || 0, dailyTarget: Number(editAccTarget) || (editAccCurrency === 'IDR' ? 500000 : 50) } : acc)); setEditingAccountId(''); triggerToast('Perubahan akun berhasil disimpan'); };
 
       const handleDeleteAccount = (accId) => {
         if (accounts.length <= 1) return;
@@ -1277,6 +1295,11 @@
                     </div>
                     <span className="text-3xl">{periodPnl >= 0 ? '↗️' : '↘️'}</span>
                   </div>
+                  <div className="rounded-2xl bg-[#171020]/85 border border-[#9D71E8]/25 p-3 mt-3">
+                    <div className="flex items-center justify-between mb-2"><span className="text-[10px] uppercase tracking-wider font-bold text-[#D1B8FF]">Kurva Akumulasi PnL</span><span className="text-[9px] text-[#9D71E8]">{pnlChartSeries.length} titik transaksi</span></div>
+                    {pnlChartSeries.length > 0 ? <svg viewBox="0 0 320 110" className="w-full h-28 overflow-visible" role="img" aria-label="Grafik akumulasi PnL"><line x1="8" y1={98 - ((0 - chartMin) / chartRange) * 82} x2="312" y2={98 - ((0 - chartMin) / chartRange) * 82} stroke="#9D71E8" strokeDasharray="4 4" opacity=".6"/><polyline points={pnlChartPoints} fill="none" stroke="#C8A7FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>{pnlChartSeries.map((point,index) => <circle key={index} cx={pnlChartSeries.length <= 1 ? 160 : 12 + (index * 296 / (pnlChartSeries.length - 1))} cy={98 - ((point.value - chartMin) / chartRange) * 82} r="3" fill="#D7FF69" />)}</svg> : <p className="text-xs text-[#B99BDD] py-6 text-center">Belum ada transaksi pada periode ini.</p>}
+                    <div className="flex justify-between text-[9px] text-[#9D71E8]"><span>{pnlChartSeries[0]?.date || '—'}</span><span>{pnlChartSeries[pnlChartSeries.length - 1]?.date || '—'}</span></div>
+                  </div>
                 </section>
 
                 <section className="card-3d-obsidian rounded-[26px] p-3.5 space-y-2.5">
@@ -1337,7 +1360,7 @@
                 </section>
 
                 {/* DAILY TARGET PROGRESS & AUTOMATED "WARNING OVER TRADE" CARD */}
-                {accountStats.isOverTradeWarning ? (
+                {accountStats.isOverTradeWarning && warningEnabled ? (
                   <section
                     className="rounded-3xl p-5 border-2 border-[#FCA5A5] text-[#FFFFFF] shadow-[0_16px_38px_rgba(220,38,38,0.65)] animate-pulse"
                     style={{ background: 'linear-gradient(145deg, #EF4444 0%, #B91C1C 55%, #7F1D1D 100%)' }}
@@ -1452,6 +1475,12 @@
                     Analisis <span className="font-serif-italic font-normal text-3xl text-[#D1B8FF]">Psikologi Trading</span>
                   </h2>
                 </div>
+
+                <section className="card-3d-soft rounded-3xl p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-3"><div><h3 className="text-sm font-extrabold text-[#171020]">Psychology Guard</h3><p className="text-[10px] text-[#51445F] mt-1">Atur pengingat overtrade sesuai kebutuhan.</p></div><button type="button" role="switch" aria-checked={warningEnabled} onClick={() => setWarningEnabled(v => !v)} className={`w-14 h-8 rounded-full p-1 transition ${warningEnabled ? 'bg-[#6A2FC8]' : 'bg-[#8B8494]'}`}><span className={`block w-6 h-6 rounded-full bg-white transition ${warningEnabled ? 'translate-x-6' : 'translate-x-0'}`}/></button></div>
+                  <p className={`text-[10px] font-bold ${warningEnabled ? 'text-[#6A2FC8]' : 'text-[#51445F]'}`}>{warningEnabled ? 'Pengingat otomatis aktif' : 'Pengingat otomatis dimatikan'}</p>
+                  <button type="button" onClick={() => { setMoodChoice('restless'); setOvertradeStep(2); }} className="w-full rounded-2xl py-3 bg-gradient-to-r from-[#EBC9F7] to-[#FBCFE8] text-[#581C87] text-xs font-extrabold">🌸 Get Your Soul Calm · Mulai calming down</button>
+                </section>
 
                 <section className="card-3d-lavender rounded-3xl p-5">
                   <div className="flex items-center justify-between">
@@ -1618,6 +1647,9 @@
                           </div>
                         </div>
 
+                        <button type="button" onClick={(e) => { e.stopPropagation(); startEditAccount(acc); }} className={`p-2.5 rounded-2xl transition ${isSelected ? 'bg-[#0B0720]/15 text-[#0B0720]' : 'bg-[#25134D] text-[#D1B8FF]'}`} title="Edit Akun">
+                          <Icon name="edit" className="w-4 h-4" />
+                        </button>
                         {accounts.length > 1 && (
                           <button
                             type="button"
@@ -1639,6 +1671,17 @@
                     );
                   })}
                 </div>
+
+                {editingAccountId && (
+                  <form onSubmit={handleUpdateAccount} className="card-3d-lavender rounded-3xl p-5 space-y-3">
+                    <div className="flex items-center justify-between"><h3 className="text-sm font-extrabold text-[#0B0720]">Edit Akun Trading</h3><button type="button" onClick={() => setEditingAccountId('')} className="text-xs font-bold text-[#6A2FC8]">Batal</button></div>
+                    <label className="block text-[11px] font-bold text-[#0B0720]">Nama Akun / Broker<input required value={editAccName} onChange={e => setEditAccName(e.target.value)} className="w-full mt-1 rounded-xl px-3 py-2.5 bg-white/80 text-[#171020] text-xs" /></label>
+                    <label className="block text-[11px] font-bold text-[#0B0720]">Mata Uang<select value={editAccCurrency} onChange={e => setEditAccCurrency(e.target.value)} className="w-full mt-1 rounded-xl px-3 py-2.5 bg-white/80 text-[#171020] text-xs">{['USD','USDC','IDR'].map(c => <option key={c} value={c}>{c}</option>)}</select></label>
+                    <label className="block text-[11px] font-bold text-[#0B0720]">Saldo Awal<input required type="number" step="any" value={editAccBalance} onChange={e => setEditAccBalance(e.target.value)} className="w-full mt-1 rounded-xl px-3 py-2.5 bg-white/80 text-[#171020] text-xs" /></label>
+                    <label className="block text-[11px] font-bold text-[#0B0720]">Target Harian<input type="number" step="any" value={editAccTarget} onChange={e => setEditAccTarget(e.target.value)} className="w-full mt-1 rounded-xl px-3 py-2.5 bg-white/80 text-[#171020] text-xs" /></label>
+                    <button type="submit" className="w-full py-3 rounded-xl bg-[#25134D] text-white text-xs font-extrabold">Simpan Perubahan Akun</button>
+                  </form>
+                )}
 
                 {accounts.length < 15 ? (
                   <form onSubmit={handleCreateAccount} className="card-3d-soft rounded-3xl p-5 space-y-3">
