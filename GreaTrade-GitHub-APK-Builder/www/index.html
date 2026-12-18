@@ -994,7 +994,7 @@
         const file = e.target.files?.[0];
         if (!file) return;
         const allowedTypes = ['image/jpeg', 'image/png'];
-        const extensionOk = /\\.(jpe?g|png)$/i.test(file.name || '');
+        const extensionOk = /\.(jpe?g|png)$/i.test(file.name || '');
         if (!allowedTypes.includes(file.type) && !extensionOk) {
           triggerToast('Format foto harus JPG, JPEG, atau PNG');
           e.target.value = '';
