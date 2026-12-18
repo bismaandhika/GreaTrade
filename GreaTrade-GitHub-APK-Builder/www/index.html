@@ -869,7 +869,7 @@
                 const country = String(item.country || '').toLowerCase();
                 const title = String(item.title || '').toLowerCase();
                 const isUS = ['us','usd','united states','united states of america'].includes(country);
-                const isOilGold = /\\b(oil|crude|wti|brent|opec|gold|xau|bullion)\\b/.test(title);
+                const isOilGold = /\b(oil|crude|wti|brent|opec|gold|xau|bullion)\b/.test(title);
                 return !Number.isNaN(date.getTime()) && date >= now && date <= horizon && (isUS || isOilGold);
               }).sort((a, b) => new Date(a.date) - new Date(b.date));
               if (!cancelled) {
