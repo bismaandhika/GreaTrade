@@ -638,7 +638,7 @@
       if (!payload || !Array.isArray(payload.events)) {
         throw new Error('Format feed kalender tidak valid');
       }
-      if (payload.status !== 'ok' || payload.events.length === 0) {
+      if (payload.status !== 'ok' || (payload.events.length === 0 && !(payload.headlines || []).length)) {
         throw new Error('Feed kalender belum memiliki data terbaru');
       }
       return payload;
@@ -866,7 +866,11 @@
                 insight: getEventInsight({ title: item.title || item.event, country: item.country || item.currency })
               })).filter(item => {
                 const date = new Date(item.date);
-                return !Number.isNaN(date.getTime()) && date >= now && date <= horizon;
+                const country = String(item.country || '').toLowerCase();
+                const title = String(item.title || '').toLowerCase();
+                const isUS = ['us','usd','united states','united states of america'].includes(country);
+                const isOilGold = /\\b(oil|crude|wti|brent|opec|gold|xau|bullion)\\b/.test(title);
+                return !Number.isNaN(date.getTime()) && date >= now && date <= horizon && (isUS || isOilGold);
               }).sort((a, b) => new Date(a.date) - new Date(b.date));
               if (!cancelled) {
                 setCalendarEvents(events);
