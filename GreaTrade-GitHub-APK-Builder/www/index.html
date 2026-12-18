@@ -337,7 +337,7 @@
       return `${sign}${cfg.symbol}${formatted}`;
     }
 
-    function calculateTradeMetrics({ pair, direction, lot, entry, exit, sl, balance, currency }) {
+    function calculateTradeMetrics({ pair, direction, lot, entry, exit, sl, balance, currency, usdIdrRate }) {
       const spec = PAIR_SPECS[pair] || PAIR_SPECS.XAUUSD;
       const lotNum = parseFloat(lot) || 0;
       const entryNum = parseFloat(entry) || 0;
@@ -358,7 +358,8 @@
         pnlUsd = pnlUsd / exitNum;
       }
 
-      const pnlAccount = pnlUsd * cfg.rateFromUsd;
+      const effectiveUsdRate = currency === 'IDR' && Number(usdIdrRate) > 0 ? Number(usdIdrRate) : cfg.rateFromUsd;
+      const pnlAccount = pnlUsd * effectiveUsdRate;
       const pnlPercent = (pnlAccount / balNum) * 100;
 
       let rr = null;
@@ -393,35 +394,15 @@
       { id: 'greedy', label: 'Serakah Geser TP', score: 30, safe: false },
     ];
 
+    // Akun awal tanpa saldo contoh agar angka PnL tidak menyesatkan pengguna.
     const INITIAL_ACCOUNTS = [
-      { id: 'acc-1', name: 'Exness Pro Gold', currency: 'USD', initialBalance: 2500, dailyTarget: 150 },
-      { id: 'acc-2', name: 'Bybit Crypto Perp', currency: 'USDC', initialBalance: 1200, dailyTarget: 80 },
-      { id: 'acc-3', name: 'Akun Lokal Scalping', currency: 'IDR', initialBalance: 15000000, dailyTarget: 1000000 },
+      { id: 'acc-1', name: 'Akun Trading 1', currency: 'USD', initialBalance: 0, dailyTarget: 0 },
     ];
 
     const todayISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
-    const INITIAL_TRADES = [
-      {
-        id: 'tr-101',
-        accountId: 'acc-1',
-        date: todayISO(),
-        time: '09:42',
-        pair: 'XAUUSD',
-        direction: 'BUY',
-        lot: 0.15,
-        entry: 2642.50,
-        exit: 2650.00,
-        sl: 2638.50,
-        pnlAccount: 112.50,
-        pnlPercent: 4.50,
-        pips: 75.0,
-        rr: 1.88,
-        entryEmotion: 'calm',
-        exitEmotion: 'tp_plan',
-        note: 'Sweep liquidity sesi London, entry bersih di demand M15.',
-      },
-    ];
+    // Tidak ada transaksi demo pada instalasi baru.
+    const INITIAL_TRADES = [];
 
     const Icon = ({ name, className = 'w-5 h-5' }) => {
       const icons = {
@@ -770,14 +751,14 @@
         try {
           const saved = localStorage.getItem('gt_checklist_v2');
           return saved ? JSON.parse(saved) : {
-            noFomo: true,
-            slAttached: true,
-            maxRiskRespected: true,
+            noFomo: false,
+            slAttached: false,
+            maxRiskRespected: false,
             stopOnTarget: false,
-            reflectionNote: 'Fokus eksekusi A+ setup saja, jangan kejar candle yang sudah jalan.'
+            reflectionNote: ''
           };
         } catch {
-          return { noFomo: true, slAttached: true, maxRiskRespected: true, stopOnTarget: false, reflectionNote: '' };
+          return { noFomo: false, slAttached: false, maxRiskRespected: false, stopOnTarget: false, reflectionNote: '' };
         }
       });
 
@@ -1017,8 +998,9 @@
           sl: formSl,
           balance: accountStats.currentBalance,
           currency: activeAccount?.currency || 'USD',
+          usdIdrRate,
         });
-      }, [formPair, formDir, formLot, formEntry, formExit, formSl, accountStats.currentBalance, activeAccount]);
+      }, [formPair, formDir, formLot, formEntry, formExit, formSl, accountStats.currentBalance, activeAccount, usdIdrRate]);
 
       const handleSaveTrade = (e) => {
         e.preventDefault();
@@ -1037,6 +1019,7 @@
           sl: formSl ? parseFloat(formSl) : null,
           pnlAccount: livePreview.pnlAccount,
           pnlPercent: livePreview.pnlPercent,
+          usdIdrRate: activeAccount?.currency === 'IDR' ? (Number(usdIdrRate) > 0 ? Number(usdIdrRate) : CURRENCY_CONFIG.IDR.rateFromUsd) : null,
           pips: livePreview.pips,
           rr: livePreview.rr,
           entryEmotion: formEntryEmo,
@@ -1809,7 +1792,7 @@
                   </div>
                 )}
                 <button type="button" onClick={() => setShowAccountModal(false)} className="w-full py-3 rounded-xl bg-[#C7FF65] text-[#171A12] text-xs font-extrabold">Tutup</button>
-              <button type="button" onClick={() => setShowAccountModal(false)} className="w-full py-3 rounded-xl bg-[#C7FF65] text-[#171A12] text-xs font-extrabold">Tutup</button></main></div></div>
+              </main></div></div>
             )}
 
             {/* ================= TAB 5: MARKET INTELLIGENCE ================= */}
