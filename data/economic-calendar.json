@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:00:15.420Z",
+  "updatedAt": "2026-12-20T15:54:19.257Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -2362,6 +2362,156 @@
       "previous": 57.4,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "EIA Ethanol Production",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 1205,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Ethanol Stocks",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 24121,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Cushing Crude Oil Stocks Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Crude Oil Imports Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Refinery Crude Runs Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Distillate Fuel Production Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Gasoline Production Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Crude Oil Stocks Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Distillate Stocks Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Gasoline Stocks Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Heating Oil Stocks Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "United States-EIA OIL STOCKS-EIA Weekly Rfg Stocks*",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Product Imports Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Refinery Utilization Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "EIA Crude Oil Exports Change",
+      "country": "USD",
+      "date": "2026-12-30T15:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
     }
   ],
   "headlines": [
@@ -2534,6 +2684,13 @@
       "source": "Google News · Gold"
     },
     {
+      "title": "Robin Brooks Sees Gold Struggling to Hold Above $4,000 in 2027 - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOT25HZVNENkkyRjdGWFZ5RVh5b2pEb0lMQmZBZmJheEJuOGl1NzE2MV9jU01jT1RialQxNlp3ZFZ6Sk1yb2stUWpGWnRzZDlRdWRER00yWVQ2cG9VTC11ZFE3WVBVeXRfQzhybUxRdnMzVG9vRjhQYmRqZGpTYy1Tc3lDSGRYZWdMSFJ5Um50bHhwck5GZ3JJLXlXanZBSFN2NDg4YjFYMUhuZy02NFdBYUZRZ2xQdVpza3dmYnhKaUUxdw?oc=5",
+      "date": "2026-12-20T13:13:27.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
       "title": "Gold Price Forecast: XAU/USD sellers keep lurking above $3,700 - FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcFBUM0tRd3poSVpCeGFEYk52ZWdaTkhkTTVXQ1dkUl9GOG81ZVJHQXhWUUtZTjFaUTJEZWQ1b3hxdGdYYVpseFAyR3A4X0RwR2dLWjFoNWhGSGhHLXNodnUtRFdOM1pKV0xrcERlSTVuUVFJYXRHZThPejVPYmlEUFdmLUh4QURNdWhBMmFiZl94eUVGU3JZNG1vdExMLVBORG1ZbXNtbHI4NEE?oc=5",
       "date": "2026-12-18T04:40:16.000Z",
@@ -2632,13 +2789,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Trend, pullback, trigger - three checks before a setup is marked for OANDA:XAUUSD by chanceuponatrade - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdU56aFlnRm04ZFRjbWM4YmIwYzl6bnMyOHQyOFFhRGhPWmU2TnVabk5CSWJ6Y3dKbmd1Uk1idEs2dDlIRXhXdVNjV1JXbWNiSmVzUndndXNmZ0F2Tlhfa2swbUJiZFJpem44OVdMb2VHbXMtWnNTN3Y4ZC1XbkpNYzB4NU83azR5RFNnUTVIUzI3QWlTQmdacjUzak16UmxrbVdQajg5TWp3VUxoS2F6TQ?oc=5",
-      "date": "2026-12-20T07:32:09.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Gold Holds Above $3,650 as Rate-Hike Views Weigh In - TradingPedia",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcjhYQVRpbl9na1c3LVYtZk15U3JkaUVCbERSazUzNVBoOE4tOExoclVla2pXSnNnZzh2OFhpUDFKRlQtV2FTQWcxQWhqbmYxQ2dsT25oekt0Tl9MT1RfbGczOXd1TTI1QURBZmdnM2RsRWdpQVhTSjVObW9IWkNtVzk2THpqd3g1aUJZenltMVVXU3JU?oc=5",
       "date": "2026-12-18T08:06:47.000Z",
@@ -2650,7 +2800,7 @@
     {
       "name": "TradingView Economic Calendar",
       "status": "ok",
-      "count": 190
+      "count": 205
     },
     {
       "name": "Forex Factory",
@@ -2670,7 +2820,7 @@
     {
       "name": "Google News · Gold",
       "status": "ok",
-      "count": 52
+      "count": 53
     },
     {
       "name": "Google News · Oil",
