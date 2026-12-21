@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T20:58:36.913Z",
+  "updatedAt": "2026-12-21T21:56:16.604Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -2682,6 +2682,16 @@
       "previous": 7.15,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "Fed Balance Sheet",
+      "country": "USD",
+      "date": "2026-12-31T21:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 6.74968,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
     }
   ],
   "headlines": [
@@ -2854,13 +2864,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 18, 2026 - Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNb29DNHVyU0pRNkZqVGJWVUdESFlmakFlTVlMTmJHcUJZbU9WMUMxTWppdS0xNlkzQkpJNW16SktwNUstMG4wYmk4U3Q4SlI1SzE5NVNPd2NsdTF6S1N2MXpDLW5MNFQ2UDZBY25WZHVCb3RPWTF6cHpfQUFjemotVXJtaHZiNnNSXzYyUFVKMmIwbl9QV1E?oc=5",
-      "date": "2026-12-18T03:58:05.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Gold (XAU/USD) Price Forecast: Support Holds as Bullish Reversal Signals Emerge - FXEmpire",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNTJWNGZTWld1ZlZBZnY5X1h0dkktUV9aU1BRZTVtR0hJWFh0QmYzdXlwNDUzOGx5aGp6bG1JSUZBY1ItazdSQ2dGQ3JzQmlzY3BXRnhBQThsSlpOb0JfakVQb0ZDVHZkeDY3XzV2LVZJaldYa25tWDBReU04VjFRR195Nmg0cE5YUHptMmZoNDQwSjd1cFpfT3JsQm82Wng3d2dZWUUwOVRQbTNYYkRvX3JpZk9JcGNlUllxZXMwV0VWUUlHQ2c?oc=5",
       "date": "2026-12-19T06:04:00.000Z",
@@ -2868,9 +2871,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "A short week, a crowded Wednesday: Gold and the daily loss limit before Christmas - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcGNCd2VFMEE5SmVRRHRxRExIRXZLTmlRNFVicV9wMXdNaTdKV1VsNzdwWDZ1em56Z2M1cEVvc25Eak1HY0pkU0tpUXNuRThTVVRwM1JwN0NuaEVlRERyaVQ1OVFhcnBWa3pvdnowWGcwUWZpVmx0Q1llSzNKd1Y0SjdsQUg5Skx5WDBzMHBHRm1NZzdRQndjcU1od0lSOWtiVTFndVY4REMzUWFzNE5KUTZwdmF6U0pWX20wcVZFYVhWbHJV?oc=5",
-      "date": "2026-12-21T09:20:37.000Z",
+      "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 18, 2026 - Mitrade",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNb29DNHVyU0pRNkZqVGJWVUdESFlmakFlTVlMTmJHcUJZbU9WMUMxTWppdS0xNlkzQkpJNW16SktwNUstMG4wYmk4U3Q4SlI1SzE5NVNPd2NsdTF6S1N2MXpDLW5MNFQ2UDZBY25WZHVCb3RPWTF6cHpfQUFjemotVXJtaHZiNnNSXzYyUFVKMmIwbl9QV1E?oc=5",
+      "date": "2026-12-18T03:58:05.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2882,13 +2885,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold heads for its worst year since 2013, nearly 40% below its record - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPLWRCNHQxZjJKa25SdWJncUh6RUEwRjRjNmcta2MxLTItN3dwbV82bHBvVlgwRWVQdEtMRVd3LTJNajFfcUYwZ3N4XzFEZXR0dk5EX0NkVkdHTlMyajF3MmVtOTN3akJfNzBmWWlaaGdjLUpmaHdVTXRhd2Z6Wmc3b1JnYVJyd1lqaEtjeUhyVmt0RG8yZkxlMl9hdU9heE1CMWZuRFNvYUR5dkJEUHpYWU1iV3k?oc=5",
-      "date": "2026-12-21T14:31:14.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk - Forex.com",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTlNxZkt6TGhtbUQ3WElNUzBVX3NhRTZtbGVHQWxzb3p0YWdmcTd2elItMnRzVlZuc3ZFX05GMzJXOWJjSVZvbkoxZ3lhamZLTVdPeXFzLTFaTkJCSnNGLXNFaUNtcVVtVWNVdHN6NURqU1M0MWtPS2YwM3ZabTREQUpMRFktdWRpSEtHRXNFc19nSTlsTVZvbUkzdnBLUDJlRVcyaUlBc1VZRzVCTE1Wc1RaSmpVaFNQeWFyNWpmUmdLUQ?oc=5",
       "date": "2026-12-19T22:56:06.000Z",
@@ -2896,9 +2892,23 @@
       "source": "Google News · Gold"
     },
     {
+      "title": "A short week, a crowded Wednesday: Gold and the daily loss limit before Christmas - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcGNCd2VFMEE5SmVRRHRxRExIRXZLTmlRNFVicV9wMXdNaTdKV1VsNzdwWDZ1em56Z2M1cEVvc25Eak1HY0pkU0tpUXNuRThTVVRwM1JwN0NuaEVlRERyaVQ1OVFhcnBWa3pvdnowWGcwUWZpVmx0Q1llSzNKd1Y0SjdsQUg5Skx5WDBzMHBHRm1NZzdRQndjcU1od0lSOWtiVTFndVY4REMzUWFzNE5KUTZwdmF6U0pWX20wcVZFYVhWbHJV?oc=5",
+      "date": "2026-12-21T09:20:37.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
       "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 17, 2026 - Mitrade",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbVoydUhYZ1dWUlRUSEJEdlRVWl9zb0M5TldrRjQ4Sm1IWldRSGxtLVpNektldzRqd3JyV1pfM1N1QjVlZlVYaEE0Q1pHTHlMOWhMM05lUFkxdXBXR1B6a29oMkhBTlgwSk55cFdhUXZuQ2k3V1dhWDZERDFVVmdsZlJuWlBKNHhfMFFKalR5eXBkQ1E?oc=5",
       "date": "2026-12-17T04:00:48.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold heads for its worst year since 2013, nearly 40% below its record - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPLWRCNHQxZjJKa25SdWJncUh6RUEwRjRjNmcta2MxLTItN3dwbV82bHBvVlgwRWVQdEtMRVd3LTJNajFfcUYwZ3N4XzFEZXR0dk5EX0NkVkdHTlMyajF3MmVtOTN3akJfNzBmWWlaaGdjLUpmaHdVTXRhd2Z6Wmc3b1JnYVJyd1lqaEtjeUhyVmt0RG8yZkxlMl9hdU9heE1CMWZuRFNvYUR5dkJEUHpYWU1iV3k?oc=5",
+      "date": "2026-12-21T14:31:14.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2917,16 +2927,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold volatility shifts across sessions for IC:XAUUSD by TheApexEdge - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdzM0R3lGLWdVcHdVb2tKWElBaFBfak9HbDJkRkc5bzdWV3ExbzhtY19LNzRnOFZuMWZmbndkSEQ4SXV1aVVhWU1GR2NzUEZ0YmE3REsyd3l2dXdXT19VS0NPTjROSUx3eXhXZW4xS1ZjY1oyTEdjcy1mRkFCXzQydW5PZlFNZTV3cVJYMWExLUZSazQ?oc=5",
-      "date": "2026-12-18T19:52:13.000Z",
+      "title": "Gold Price Forecast: XAU/USD remains a ‘sell-on-bounce’ trade - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTGh4bUxOMDM2ekZnRFZQTkZhcUh5LWxGalQyYy1nc1RRdDJnRDVfM3lldzdzYmx5eFZ2dmlWVEY1TF9Ea3Q1bmQzQ0FyaEJudFprSmNUZTcyNXdJUEpxWEdyQVBMazFuSFdwTXd6U2Y3dk5KSlprWWQwMWJyME1YTmdfV1J5RWtYYUFyVW1HSjk5blZaSWdwVUFKTkd5U3EtMUM4QU9reVE?oc=5",
+      "date": "2026-12-17T03:14:23.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold's mid-December low - swept or broken on the 1-hour for OANDA:XAUUSD by chanceuponatrade - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd0t1SW16NzF5MHU4a3hneGV6Z0ZnR1dYYTRMQmJILWNFMGVCbnBSSFhfU0Jaam1iRFo1VUtiYm5aaTlwZlhFNm1heUlNZUNERVR1TWZKZUlTSjdpaloyYmlEOHhMVWhjOXFWNGpFcDE2VHhQTkVxbjFkTGVQOVNvTmhOZTVtZzl6aXRJalh5Z3VyMGFiTWprWkVYWFRtMnl6N2hYQ3RVYw?oc=5",
-      "date": "2026-12-21T05:30:24.000Z",
+      "title": "Gold volatility shifts across sessions for IC:XAUUSD by TheApexEdge - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdzM0R3lGLWdVcHdVb2tKWElBaFBfak9HbDJkRkc5bzdWV3ExbzhtY19LNzRnOFZuMWZmbndkSEQ4SXV1aVVhWU1GR2NzUEZ0YmE3REsyd3l2dXdXT19VS0NPTjROSUx3eXhXZW4xS1ZjY1oyTEdjcy1mRkFCXzQydW5PZlFNZTV3cVJYMWExLUZSazQ?oc=5",
+      "date": "2026-12-18T19:52:13.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2938,16 +2948,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Binance opens USDC-settled gold, silver and chip-stock perps with up to 100x leverage - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPbzE2QlR0OEl3YUVUOExZcnhVcFVkcXFWd0tkNng2ZERnOEJFbkFKMnE5ZlZlandFR3VRQ0FQYU9ZNDU3TkN3RXBub1VpR2hNaTZydDl6dG1WYnpjWUNzQ2w2VHRVOExQNjFRdEVMaktwTDhlSXRHM2NPQ1lNNmJsNG40Z09wZk9MNHlUZjVxVmhIZV9OdTVYN09zbW9wTERldVQ1dzBBUWVuc0M4Vzdqal9vZzdRWkxVSnVKZjFOSmYyT0M4V0RwUEZxSGt1MDE2dnNwNDZpRW4xR2RJbHc?oc=5",
-      "date": "2026-12-21T09:48:09.000Z",
+      "title": "Gold's mid-December low - swept or broken on the 1-hour for OANDA:XAUUSD by chanceuponatrade - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd0t1SW16NzF5MHU4a3hneGV6Z0ZnR1dYYTRMQmJILWNFMGVCbnBSSFhfU0Jaam1iRFo1VUtiYm5aaTlwZlhFNm1heUlNZUNERVR1TWZKZUlTSjdpaloyYmlEOHhMVWhjOXFWNGpFcDE2VHhQTkVxbjFkTGVQOVNvTmhOZTVtZzl6aXRJalh5Z3VyMGFiTWprWkVYWFRtMnl6N2hYQ3RVYw?oc=5",
+      "date": "2026-12-21T05:30:24.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Price Forecast: XAU/USD sellers keep lurking above $3,700 - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcFBUM0tRd3poSVpCeGFEYk52ZWdaTkhkTTVXQ1dkUl9GOG81ZVJHQXhWUUtZTjFaUTJEZWQ1b3hxdGdYYVpseFAyR3A4X0RwR2dLWjFoNWhGSGhHLXNodnUtRFdOM1pKV0xrcERlSTVuUVFJYXRHZThPejVPYmlEUFdmLUh4QURNdWhBMmFiZl94eUVGU3JZNG1vdExMLVBORG1ZbXNtbHI4NEE?oc=5",
-      "date": "2026-12-18T04:40:16.000Z",
+      "title": "Binance opens USDC-settled gold, silver and chip-stock perps with up to 100x leverage - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPbzE2QlR0OEl3YUVUOExZcnhVcFVkcXFWd0tkNng2ZERnOEJFbkFKMnE5ZlZlandFR3VRQ0FQYU9ZNDU3TkN3RXBub1VpR2hNaTZydDl6dG1WYnpjWUNzQ2w2VHRVOExQNjFRdEVMaktwTDhlSXRHM2NPQ1lNNmJsNG40Z09wZk9MNHlUZjVxVmhIZV9OdTVYN09zbW9wTERldVQ1dzBBUWVuc0M4Vzdqal9vZzdRWkxVSnVKZjFOSmYyT0M4V0RwUEZxSGt1MDE2dnNwNDZpRW4xR2RJbHc?oc=5",
+      "date": "2026-12-21T09:48:09.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2970,7 +2980,7 @@
     {
       "name": "TradingView Economic Calendar",
       "status": "ok",
-      "count": 228
+      "count": 229
     },
     {
       "name": "Forex Factory",
@@ -2990,12 +3000,12 @@
     {
       "name": "Google News · Gold",
       "status": "ok",
-      "count": 56
+      "count": 57
     },
     {
       "name": "Google News · Oil",
       "status": "ok",
-      "count": 10
+      "count": 4
     },
     {
       "name": "EIA",
