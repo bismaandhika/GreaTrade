@@ -1,168 +1,8 @@
 {
-  "updatedAt": "2026-12-23T15:09:09.526Z",
+  "updatedAt": "2026-12-23T16:04:52.607Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
-    {
-      "title": "EIA Ethanol Production",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 1205,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Ethanol Stocks",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 24121,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Cushing Crude Oil Stocks Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": -0.257,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Crude Oil Imports Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": -1.69,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Refinery Crude Runs Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": -0.272,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Distillate Fuel Production Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 0.024,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Gasoline Production Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": -0.022,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Crude Oil Stocks Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": -1,
-      "previous": -2.074,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Distillate Stocks Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": 0.8,
-      "previous": 0.637,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Gasoline Stocks Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": 1.92,
-      "previous": 3.109,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Heating Oil Stocks Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 0.159,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "United States-EIA OIL STOCKS-EIA Weekly Rfg Stocks*",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 0.001,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Product Imports Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": -0.195,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Refinery Utilization Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": -0.1,
-      "previous": -0.8,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Crude Oil Exports Change",
-      "country": "USD",
-      "date": "2026-12-23T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 0.746,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "Crude Oil Inventories",
-      "country": "USD",
-      "date": "2026-12-23T10:30:00-05:00",
-      "impact": "Low",
-      "forecast": "-0.9M",
-      "previous": "-2.1M",
-      "url": "https://www.forexfactory.com/calendar",
-      "provider": "Forex Factory"
-    },
     {
       "title": "2-Year FRN Auction Allotted at High",
       "country": "USD",
@@ -1104,32 +944,12 @@
       "provider": "TradingView"
     },
     {
-      "title": "EIA Ethanol Production",
-      "country": "USD",
-      "date": "2026-12-30T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 1205,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "EIA Ethanol Stocks",
-      "country": "USD",
-      "date": "2026-12-30T15:30:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 24121,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
       "title": "EIA Cushing Crude Oil Stocks Change",
       "country": "USD",
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 1.218,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1139,7 +959,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 1.276,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1149,7 +969,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 0.313,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1159,7 +979,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 0.027,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1169,7 +989,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 0.039,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1179,7 +999,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 0.828,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1189,7 +1009,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 1.661,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1199,7 +1019,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 0.877,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1209,7 +1029,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 0.438,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1219,7 +1039,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 1190,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1229,7 +1049,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 0.04,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1239,7 +1059,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": 1.3,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1249,7 +1069,7 @@
       "date": "2026-12-30T15:30:00.000Z",
       "impact": "Low",
       "forecast": "",
-      "previous": "",
+      "previous": -0.323,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
     },
@@ -1664,9 +1484,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Price Forecast: XAU/USD looks vulnerable to further fall below $3,600 - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcXpfWnZpb2tPYlF0aVVMaHFRSTNLV19YUWFNVm1SUWptcTZfVjdfbmpiSjhHeG0zcVZsLThmVFBXdGlvazF6dTF0UUw3YVZfZ2JIRGFlVTdiT3p1eVhPNndTU0VjZFZvdFViWU5BenVMbXZVWjdBckJaZ3dUUDhkWDhKUjUzcjZ3RjVRX2F2bUpxWllRQXhNQWpTTDVwRGVHV21uYXpMM3BFRFhsQ2xDczZOT0dXNWlOUXA4?oc=5",
-      "date": "2026-12-22T03:42:38.000Z",
+      "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 23, 2026 - Mitrade",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWTltbjFveVVBOFU0cmVkN19jOTg3YndWS3BqNmVrMUgwaFo0anJiWkdUeWZsZC1VVW5jbWU5NnNsMTNGY2VKeE1UVkJMZGxQd24wUHpKVy1NeElOZWloWWZCN2ZOLWhRUmM3Y2lyU3NxUUozRHItdjhlOEJLQVBsOTItOEVaY000MmhoTUFFNWl3UkRpMFctYQ?oc=5",
+      "date": "2026-12-23T03:54:12.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1678,9 +1498,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 23, 2026 - Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWTltbjFveVVBOFU0cmVkN19jOTg3YndWS3BqNmVrMUgwaFo0anJiWkdUeWZsZC1VVW5jbWU5NnNsMTNGY2VKeE1UVkJMZGxQd24wUHpKVy1NeElOZWloWWZCN2ZOLWhRUmM3Y2lyU3NxUUozRHItdjhlOEJLQVBsOTItOEVaY000MmhoTUFFNWl3UkRpMFctYQ?oc=5",
-      "date": "2026-12-23T03:54:12.000Z",
+      "title": "Gold Price Forecast: XAU/USD looks vulnerable to further fall below $3,600 - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcXpfWnZpb2tPYlF0aVVMaHFRSTNLV19YUWFNVm1SUWptcTZfVjdfbmpiSjhHeG0zcVZsLThmVFBXdGlvazF6dTF0UUw3YVZfZ2JIRGFlVTdiT3p1eVhPNndTU0VjZFZvdFViWU5BenVMbXZVWjdBckJaZ3dUUDhkWDhKUjUzcjZ3RjVRX2F2bUpxWllRQXhNQWpTTDVwRGVHV21uYXpMM3BFRFhsQ2xDczZOT0dXNWlOUXA4?oc=5",
+      "date": "2026-12-22T03:42:38.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1764,7 +1584,7 @@
     {
       "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 22, 2026 - Mitrade",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQcWk0M0JGdWNwRnAxSE9HSVlkc3FjbWFjYkdiU25JVzg1cktSOGQ1Ulo5empPTmZWUURtNWhLQXZlMFgzVHJfUzQyeWMxbDl0TGI2V2FrX0NCLTBvRjU3YkhGYzBjN08xOHdvSzV3TWEwMmNwbFJ5MzJBNUdEcU90YlFCc0ppaFZGdTFDdXF6RQ?oc=5",
-      "date": "2026-12-22T09:02:05.000Z",
+      "date": "2026-12-22T03:56:55.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1804,16 +1624,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold News: Oil-Driven Inflation Fears Keep Spot Gold Under Pressure Ahead of PCE - FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPbUhRZEtncE44aEtBU054V0RCakU5UDdfdW9lRXBIaTNWcUpocjZxUTkwM2ZQRmZNWWpUX0ZQLUpxNkV1Nzl0RjRMVVRram1xNUhkN3NjdE5HLTBsMXV4T0dSQ1NKOVBVekU3MGpZNmU0WmVDYUNRTFhxQVJsVGtEZWlnOEYtS010YmxNVmwtQ2llVXl3Um1rYzk4aGc0cWluLVJBSk14TEJTVGhaSFFaME02VmVaMVhndWprV3FyMHR3bGdneUJBeVB3?oc=5",
-      "date": "2026-12-23T02:49:00.000Z",
+      "title": "Gold slides below $3,600 as US PCE data keeps Fed rate hike expectations intact - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVTVhanZ1Sks4d3RzNWNuMmtaT216NHhmWTBYd3ZLMzY4UGFjZkd0dE5EellLX3c0UjVma1k2NW1mNXA5bThpYVkwOWRjcnlNSG1yelEtcWhlLVBxdTIxWmV0SkstQ0hlSGhiZGtiYzZvZHY5U3pYMFY2aEhKSDZiSk5SOHFodDJsRHhzS3UwcWw5bXFFUGt1Z3ZEbFhGR1JNX3RyYQ?oc=5",
+      "date": "2026-12-23T14:10:55.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold slides below $3,600 as US PCE data keeps Fed rate hike expectations intact - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVTVhanZ1Sks4d3RzNWNuMmtaT216NHhmWTBYd3ZLMzY4UGFjZkd0dE5EellLX3c0UjVma1k2NW1mNXA5bThpYVkwOWRjcnlNSG1yelEtcWhlLVBxdTIxWmV0SkstQ0hlSGhiZGtiYzZvZHY5U3pYMFY2aEhKSDZiSk5SOHFodDJsRHhzS3UwcWw5bXFFUGt1Z3ZEbFhGR1JNX3RyYQ?oc=5",
-      "date": "2026-12-23T14:10:55.000Z",
+      "title": "Gold News: Oil-Driven Inflation Fears Keep Spot Gold Under Pressure Ahead of PCE - FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPbUhRZEtncE44aEtBU054V0RCakU5UDdfdW9lRXBIaTNWcUpocjZxUTkwM2ZQRmZNWWpUX0ZQLUpxNkV1Nzl0RjRMVVRram1xNUhkN3NjdE5HLTBsMXV4T0dSQ1NKOVBVekU3MGpZNmU0WmVDYUNRTFhxQVJsVGtEZWlnOEYtS010YmxNVmwtQ2llVXl3Um1rYzk4aGc0cWluLVJBSk14TEJTVGhaSFFaME02VmVaMVhndWprV3FyMHR3bGdneUJBeVB3?oc=5",
+      "date": "2026-12-23T02:49:00.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1825,9 +1645,23 @@
       "source": "Google News · Gold"
     },
     {
+      "title": "Gold on Fed day: three moves, and the first one faded for OANDA:XAUUSD by KeelCharts - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxORGtlVVg4c0NTc29yLUlpeEdIV3I3eTdNYlc4ZTBWLXhsRWprcnM0LWZqRkdJcVhORXNYenplOWNvMkRiSUg2eFFCZHd3N3p4X09Idmt1Mm5FZDBTM0NRaHhxbzBuOGpfU2R2RkZTUFVhZllzQm5MdjRyVkxmVUVpQTNyWHhMbTBQNTk3UnR6M0VTaW5XLWF3SkJhYm1wSlpkNEYwcA?oc=5",
+      "date": "2026-12-23T12:32:43.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
       "title": "Gold Price Forecast — XAU/USD ($3,640) $3,780 Upside Target on 5% Yields and $2.4B ETF Exit - TradingNEWS",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQUktyODRPOUhBWjhobWR4MUN0bndmdWNBTHJ0eld4VDdtS2Z6aUdYNF93dW1HRC1lN1gzZmlIMnV4YnpvRUpod1NIYVZfYnhGSTE3UHpqVmw4MnZSVUxzRnVPcWM0UVo2VVFyU2VaSzRyWU9lQ2VPWkZhREthVUxnenV6U04yZlVqajV4aEd1bDkzTjJPY3V0MVNILWpyRVVscm44N3RzdVUweWNjU3BDdDRDZnBURjVvV3hR?oc=5",
       "date": "2026-12-21T17:25:22.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "EUR/USD, USD/CAD, Gold Weekly Technical Outlook - www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaVRraG9FQkJOSENyZlFuX2kwZ2FVWGFRWFlIWW1KbGtyM1Y4TWdJYlJtOGx3bGJZcFlMQVJJVHc5dmZUcW9MT0FxNG00SUpBemxJVU1PYzhNMklUY256MEdFTjBveTBfQW9wOTB3QlJHQzNUcU0zcG1FSGxUa29FanRuMjBaQ2RzMlZ5SFNlVHVJcjRacGQzcg?oc=5",
+      "date": "2026-12-21T18:28:46.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1874,9 +1708,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Fields: My New Position Ahead Of Gold's Next Bull Run - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd2g0Y09rQlpEUjdIM0tkTkt2UG5UNmo1dUZPeWJTVF9hWl95Mm91SjFNaUlXLUVyU1ZERWhCa1M4cF9RLU9zYWNMTEhjYk5KSXJGdXFRb0NFY1FxSFBheFY2a1BzSzhZaFhHN0trUk9vYjktcEYxVVZIMEZSM1dsaEh2VV9QQ09YalpzalNLUFQtSTdBWC1HZ0FURG1Odw?oc=5",
-      "date": "2026-12-23T07:56:55.000Z",
+      "title": "Gold outlook: XAU/USD stays under pressure as the dollar extends its winning streak - Forex.com",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbm1zbWV2OU8tNEQ5MmIzTkY2Q3BoR2dNQUFRSTlWY2I3RGZ6S1ZqYUhRdVlpMElpSHNiU0xJR0VjU2ZoWE5LZ0JIZTlPa2I1d1J6bC10eWd2cWsyRkZlTndoRkhtMHBmc2lOTVlGbnRVWFRYUXNRa0p0SDN5NFhMMXk1ZEtFaTlOTy1xaWhpQm4xcndiaXEtYlE4V0xTVjRKMlRHVzhYa2V2Yk1SY0N5TktrSkQ2Q0R3QXlEWWxsZmFuRFV4ZFpGcg?oc=5",
+      "date": "2026-12-21T14:53:27.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1888,30 +1722,16 @@
       "source": "Google News · Gold"
     },
     {
+      "title": "Gold Fields: My New Position Ahead Of Gold's Next Bull Run - Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd2g0Y09rQlpEUjdIM0tkTkt2UG5UNmo1dUZPeWJTVF9hWl95Mm91SjFNaUlXLUVyU1ZERWhCa1M4cF9RLU9zYWNMTEhjYk5KSXJGdXFRb0NFY1FxSFBheFY2a1BzSzhZaFhHN0trUk9vYjktcEYxVVZIMEZSM1dsaEh2VV9QQ09YalpzalNLUFQtSTdBWC1HZ0FURG1Odw?oc=5",
+      "date": "2026-12-23T07:56:55.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
       "title": "Gold slips below $3,600 as rising oil prices reinforce Fed rate hike bets (GLD:NYSEARCA) - Seeking Alpha",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMlM4NVF4My1QeVVyODZheTA0bi16bTgxZ3pYRnlWVnJ0ZEt6Qk5LbzlPbUk5bUZaWmZQNm9vVGlYTlZwek1GSW5PWERjbnVBMmxJS2JzWnotTE9BblBsSW5KUjRNcDNBSUtRM2VHckhab3RfMVRtWmViUTRGRFduX2tWeERvY1lIQVI5NWV2eldPWnpzTG4tUjRiTEpWS3NPMU14Um01NXNiVjQxRVE?oc=5",
       "date": "2026-12-22T22:30:03.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold outlook: XAU/USD stays under pressure as the dollar extends its winning streak - Forex.com",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbm1zbWV2OU8tNEQ5MmIzTkY2Q3BoR2dNQUFRSTlWY2I3RGZ6S1ZqYUhRdVlpMElpSHNiU0xJR0VjU2ZoWE5LZ0JIZTlPa2I1d1J6bC10eWd2cWsyRkZlTndoRkhtMHBmc2lOTVlGbnRVWFRYUXNRa0p0SDN5NFhMMXk1ZEtFaTlOTy1xaWhpQm4xcndiaXEtYlE4V0xTVjRKMlRHVzhYa2V2Yk1SY0N5TktrSkQ2Q0R3QXlEWWxsZmFuRFV4ZFpGcg?oc=5",
-      "date": "2026-12-21T14:53:27.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Silver chart of the day: A break below $40 could spell trouble for gold too - investingLive",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNa1JrSzVocGQ3RGg0eEhRdmhOaUoyTUl1NFR3OTg1cjJQSW90bklpeTNWSFMyTkt2TXY1RWQ4dXRIMWYwS05GbWdQVEZNd2NQSTdhOVBWU0R6Z2NMLTRVckVKU3N2b1NQUTI5YWFobFBZZm9qY2ZPV0JZVE1FQ2Y1eHZFMEhfZzEyM2M4TUZJSUhFa3dBUGxjTUtNWThuOFZFSGtPeks5MTBUWTg3YTRtdy1n?oc=5",
-      "date": "2026-12-23T05:49:17.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold Could Stage A Comeback In 2027 Despite Two Fed Rate Hikes, Says Standard Chartered’s Suki Cooper - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOWWdqNVk2U0xiTDQtdGk2WDYxdm1BMmlyaDdhbzRjam9Ucl9fWG45Q2ExV3g1ZjFHTlV1bHo5WFZ0VUNoaWtGSTFZQ1Z3X2RwNVctOUdmVG9vSi1CdDJJeGc3ZHA2TGVLMFpOVC0yXy12bUVWWDdqRVZDYlBOblBCNE12X0tpZ3VLYjE3QmRoU2hjQTVyV0Yxd1pNLVNXME91cGlnNTl1elhLOWZlbllXWF9vOVhKN2Q0YXY1bnN1X2ZnVlFlUE5za2VTb2d1Qy1tQi05MnBwT21CRHRrYTJuN1pBakl0QlhTUEFkYVROc1VDLWs?oc=5",
-      "date": "2026-12-23T07:21:00.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     }
@@ -1920,7 +1740,7 @@
     {
       "name": "TradingView Economic Calendar",
       "status": "ok",
-      "count": 148
+      "count": 143
     },
     {
       "name": "Forex Factory",
@@ -1945,7 +1765,7 @@
     {
       "name": "Google News · Oil",
       "status": "ok",
-      "count": 12
+      "count": 11
     },
     {
       "name": "EIA",
