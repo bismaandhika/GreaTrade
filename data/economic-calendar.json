@@ -1,58 +1,8 @@
 {
-  "updatedAt": "2026-12-25T06:11:52.811Z",
+  "updatedAt": "2026-12-25T07:31:25.396Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
-    {
-      "title": "Bank Holiday",
-      "country": "CHF",
-      "date": "2026-12-25T02:00:00-05:00",
-      "impact": "Holiday",
-      "forecast": "",
-      "previous": "",
-      "url": "https://www.forexfactory.com/calendar",
-      "provider": "Forex Factory"
-    },
-    {
-      "title": "French Bank Holiday",
-      "country": "EUR",
-      "date": "2026-12-25T02:01:00-05:00",
-      "impact": "Holiday",
-      "forecast": "",
-      "previous": "",
-      "url": "https://www.forexfactory.com/calendar",
-      "provider": "Forex Factory"
-    },
-    {
-      "title": "Foreign Direct Investment ytd/y",
-      "country": "CNY",
-      "date": "2026-12-25T02:02:00-05:00",
-      "impact": "Low",
-      "forecast": "",
-      "previous": "-2.4%",
-      "url": "https://www.forexfactory.com/calendar",
-      "provider": "Forex Factory"
-    },
-    {
-      "title": "German Bank Holiday",
-      "country": "EUR",
-      "date": "2026-12-25T02:02:00-05:00",
-      "impact": "Holiday",
-      "forecast": "",
-      "previous": "",
-      "url": "https://www.forexfactory.com/calendar",
-      "provider": "Forex Factory"
-    },
-    {
-      "title": "Italian Bank Holiday",
-      "country": "EUR",
-      "date": "2026-12-25T02:03:00-05:00",
-      "impact": "Holiday",
-      "forecast": "",
-      "previous": "",
-      "url": "https://www.forexfactory.com/calendar",
-      "provider": "Forex Factory"
-    },
     {
       "title": "Bank Holiday",
       "country": "GBP",
@@ -1173,18 +1123,18 @@
     },
     {
       "name": "Google News · US Macro",
-      "status": "unavailable",
-      "error": "HTTP 503"
+      "status": "empty",
+      "count": 0
     },
     {
       "name": "Google News · Gold",
       "status": "unavailable",
-      "error": "HTTP 503"
+      "error": "HTTP 429"
     },
     {
       "name": "Google News · Oil",
       "status": "unavailable",
-      "error": "HTTP 503"
+      "error": "HTTP 429"
     },
     {
       "name": "EIA",
