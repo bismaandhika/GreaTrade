@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:53:11.449Z",
+  "updatedAt": "2026-12-26T21:51:08.402Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -1292,16 +1292,89 @@
       "previous": 3.3,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "API Cushing Number",
+      "country": "USD",
+      "date": "2027-01-05T21:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "API Crude Oil Stock Change",
+      "country": "USD",
+      "date": "2027-01-05T21:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "API Distillate Stocks",
+      "country": "USD",
+      "date": "2027-01-05T21:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "API Gasoline Stocks",
+      "country": "USD",
+      "date": "2027-01-05T21:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "API Heating Oil",
+      "country": "USD",
+      "date": "2027-01-05T21:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "API Crude Imports",
+      "country": "USD",
+      "date": "2027-01-05T21:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "API Product Imports",
+      "country": "USD",
+      "date": "2027-01-05T21:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "API Crude Runs",
+      "country": "USD",
+      "date": "2027-01-05T21:30:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
     }
   ],
   "headlines": [
-    {
-      "title": "What to Look Out for in Economic Data This Week (December 28-January 1) - Kiplinger",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1MeVNwMVVnVmhvRWo4b0N4WkhCRXQxTVRtb2ZmTWhCSmd4eERsN3Nfdllwejg0eG5ueFFCRUdPTzVUaXh4dEFZaWJqN3FFZnlFWTBlZ2ZvVkFFRzVScTR3TXRhZGl6MHp2RUF1clppVDRvR1lveC1FaXNCeXQ?oc=5",
-      "date": "2026-12-24T12:11:17.000Z",
-      "category": "US",
-      "source": "Google News · US Macro"
-    },
     {
       "title": "Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk - www.stonex.com",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOE1TR3RrakpFNzF0Zlc5NU1MT0hrc3cwOVpwdHN1Tk1QYXNzcEtnd0xrdF9qTi1hLXpEWEVPQURsbmpOaEljQnRJSWNtVnM4WFBfZGRIR2t5VzNjaHJzaDFzM3JFQXVrQkhvVV9YeW5oREc1dVoxcjNpRzNZcmh0bmVRSURlM0E1TWpxcmhCcERpY2dJalpBQjZGeFIzc0NjNDc0MjFZQU5iNkE3T0hvSmJqRE4?oc=5",
@@ -1429,16 +1502,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "XAUUSD | Why an Opening Range Breakout Can Fail for VANTAGE:XAUUSD by MrGreensMarkets - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNVJIeFgyVTNWa2M2RjI0V2lHS3N1b2I2V2lRZXhmSHJseTVXXzg5Qy1Sa0pyYWcwX1VBajRTRTNuV2ljbWlKX2hEd2ZSczN1akdDZjZXZE54U0tOY1A2eXZDNDYxM2hYLTdQNnZyd2FDanJpOFdLa19kaGE0YWNmNVVxekFMTURmS0ItWVlfc09NZnhnMl9oTWp2bVM?oc=5",
-      "date": "2026-12-26T08:07:07.000Z",
+      "title": "Gold (XAUUSD) & Silver Price Forecast: Gold Breaks Trendline, Is $3,688.49 Next? - FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdlJDdExxZDRsdDBTTWNZYjZRTzdJcVhoZWxJMGdjenIxNzRTUURUbVJJem8zMWtyTU1GWnBSc1ItYWEzazd1T051YzFBak9oV1JWdlpLaWFlbEhYN0NZWUMwUkZuRnkwNDRsRmxpVlFaQ3UzVXlPSGZWVHFGUnpPbmVFaHpnWHlsaktUUURWaEJTeTZjOTlSTkNqSjdTMmpSQWh1Q2lIaXVaY3gtUEFhSjdaREJQaG9reUF4UU5iMA?oc=5",
+      "date": "2026-12-24T06:38:11.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold (XAUUSD) & Silver Price Forecast: Gold Breaks Trendline, Is $3,688.49 Next? - FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdlJDdExxZDRsdDBTTWNZYjZRTzdJcVhoZWxJMGdjenIxNzRTUURUbVJJem8zMWtyTU1GWnBSc1ItYWEzazd1T051YzFBak9oV1JWdlpLaWFlbEhYN0NZWUMwUkZuRnkwNDRsRmxpVlFaQ3UzVXlPSGZWVHFGUnpPbmVFaHpnWHlsaktUUURWaEJTeTZjOTlSTkNqSjdTMmpSQWh1Q2lIaXVaY3gtUEFhSjdaREJQaG9reUF4UU5iMA?oc=5",
-      "date": "2026-12-24T06:38:11.000Z",
+      "title": "XAUUSD | Why an Opening Range Breakout Can Fail for VANTAGE:XAUUSD by MrGreensMarkets - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNVJIeFgyVTNWa2M2RjI0V2lHS3N1b2I2V2lRZXhmSHJseTVXXzg5Qy1Sa0pyYWcwX1VBajRTRTNuV2ljbWlKX2hEd2ZSczN1akdDZjZXZE54U0tOY1A2eXZDNDYxM2hYLTdQNnZyd2FDanJpOFdLa19kaGE0YWNmNVVxekFMTURmS0ItWVlfc09NZnhnMl9oTWp2bVM?oc=5",
+      "date": "2026-12-26T08:07:07.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1574,13 +1647,20 @@
       "date": "2026-12-23T10:12:49.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
+    },
+    {
+      "title": "Lowest XAU/USD spreads in 2027: the real cost of gold CFDs - Invezz",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdllrclV0X1pSeV9CNTVzakxrbGxMZ3BTNDJ5X3ZScVBwTXQwZmpuUWFZRlRaUEdTaFBwVUtzcWI0aGFsMzM4cDBLT3pxUlV0cHdEOXVFakgwZTRDbkE2MExiVlFmd2gxWERrNHd2WnpiUEpveVFOYm9ZLTQtSHRiZkVVbXJzcHBvWDNyQ2Z3?oc=5",
+      "date": "2026-12-23T17:49:51.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
     }
   ],
   "sources": [
     {
       "name": "TradingView Economic Calendar",
       "status": "ok",
-      "count": 129
+      "count": 137
     },
     {
       "name": "Forex Factory",
@@ -1594,8 +1674,8 @@
     },
     {
       "name": "Google News · US Macro",
-      "status": "ok",
-      "count": 1
+      "status": "empty",
+      "count": 0
     },
     {
       "name": "Google News · Gold",
@@ -1613,5 +1693,5 @@
       "count": 0
     }
   ],
-  "sourceCount": 5
+  "sourceCount": 4
 }
