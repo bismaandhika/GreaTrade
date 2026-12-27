@@ -1,8 +1,78 @@
 {
-  "updatedAt": "2026-12-27T05:06:20.241Z",
+  "updatedAt": "2026-12-27T05:58:05.178Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
+    {
+      "title": "Bank Holiday",
+      "country": "NZD",
+      "date": "2026-12-27T15:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "AUD",
+      "date": "2026-12-27T16:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "BOJ Summary of Opinions",
+      "country": "JPY",
+      "date": "2026-12-27T18:50:00-05:00",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Prelim Industrial Production m/m",
+      "country": "JPY",
+      "date": "2026-12-27T18:50:00-05:00",
+      "impact": "Low",
+      "forecast": "1.3%",
+      "previous": "-1.6%",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Retail Sales y/y",
+      "country": "JPY",
+      "date": "2026-12-27T18:50:00-05:00",
+      "impact": "Low",
+      "forecast": "2.7%",
+      "previous": "3.6%",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "GBP",
+      "date": "2026-12-28T03:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "CAD",
+      "date": "2026-12-28T08:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
     {
       "title": "Retail Inventories Ex Autos MoM Adv",
       "country": "USD",
@@ -32,6 +102,26 @@
       "previous": -149.5,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "Goods Trade Balance",
+      "country": "USD",
+      "date": "2026-12-28T08:30:00-05:00",
+      "impact": "Low",
+      "forecast": "-145.7B",
+      "previous": "-149.5B",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Prelim Wholesale Inventories m/m",
+      "country": "USD",
+      "date": "2026-12-28T08:30:00-05:00",
+      "impact": "Low",
+      "forecast": "0.5%",
+      "previous": "0.9%",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
     },
     {
       "title": "Dallas Fed Manufacturing Index",
@@ -314,6 +404,26 @@
       "provider": "TradingView"
     },
     {
+      "title": "HPI m/m",
+      "country": "USD",
+      "date": "2026-12-29T09:00:00-05:00",
+      "impact": "Low",
+      "forecast": "0.1%",
+      "previous": "0.0%",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "S&P/CS Composite-20 HPI y/y",
+      "country": "USD",
+      "date": "2026-12-29T09:00:00-05:00",
+      "impact": "Low",
+      "forecast": "2.4%",
+      "previous": "2.6%",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
       "title": "Dallas Fed Services Revenues Index",
       "country": "USD",
       "date": "2026-12-29T15:30:00.000Z",
@@ -452,6 +562,66 @@
       "previous": -0.06,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "API Weekly Statistical Bulletin",
+      "country": "USD",
+      "date": "2026-12-29T16:30:00-05:00",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Nationwide HPI m/m",
+      "country": "GBP",
+      "date": "2026-12-30T02:00:00-05:00",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "-0.2%",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "KOF Economic Barometer",
+      "country": "CHF",
+      "date": "2026-12-30T03:00:00-05:00",
+      "impact": "Low",
+      "forecast": "105.6",
+      "previous": "106.1",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Spanish Flash CPI y/y",
+      "country": "EUR",
+      "date": "2026-12-30T03:00:00-05:00",
+      "impact": "Low",
+      "forecast": "3.7%",
+      "previous": "4.1%",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "M3 Money Supply y/y",
+      "country": "EUR",
+      "date": "2026-12-30T04:00:00-05:00",
+      "impact": "Low",
+      "forecast": "3.5%",
+      "previous": "3.6%",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Private Loans y/y",
+      "country": "EUR",
+      "date": "2026-12-30T04:00:00-05:00",
+      "impact": "Low",
+      "forecast": "3.1%",
+      "previous": "3.1%",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
     },
     {
       "title": "MBA 5/1 ARM Contract Rate",
@@ -724,6 +894,16 @@
       "provider": "TradingView"
     },
     {
+      "title": "Crude Oil Inventories",
+      "country": "USD",
+      "date": "2026-12-30T10:30:00-05:00",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "0.8M",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
       "title": "Baker Hughes Gas Rig Count",
       "country": "USD",
       "date": "2026-12-30T19:00:00.000Z",
@@ -742,6 +922,56 @@
       "previous": 477,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "FOMC Meeting Minutes",
+      "country": "USD",
+      "date": "2026-12-30T14:00:00-05:00",
+      "impact": "High",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "JPY",
+      "date": "2026-12-30T19:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Manufacturing PMI",
+      "country": "CNY",
+      "date": "2026-12-30T20:30:00-05:00",
+      "impact": "Low",
+      "forecast": "49.3",
+      "previous": "49.4",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Non-Manufacturing PMI",
+      "country": "CNY",
+      "date": "2026-12-30T20:30:00-05:00",
+      "impact": "Low",
+      "forecast": "49.7",
+      "previous": "49.7",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "German Bank Holiday",
+      "country": "EUR",
+      "date": "2026-12-31T02:02:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
     },
     {
       "title": "USDA Beef Net Export Sales",
@@ -1014,6 +1244,16 @@
       "provider": "TradingView"
     },
     {
+      "title": "Unemployment Claims",
+      "country": "USD",
+      "date": "2026-12-31T08:30:00-05:00",
+      "impact": "Low",
+      "forecast": "189K",
+      "previous": "181K",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
       "title": "EIA Natural Gas Stocks Change",
       "country": "USD",
       "date": "2026-12-31T15:30:00.000Z",
@@ -1022,6 +1262,16 @@
       "previous": -101,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "Natural Gas Storage",
+      "country": "USD",
+      "date": "2026-12-31T10:30:00-05:00",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "-101B",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
     },
     {
       "title": "4-Week Bill Auction Allotted at High",
@@ -1074,6 +1324,26 @@
       "provider": "TradingView"
     },
     {
+      "title": "Bank Holiday",
+      "country": "NZD",
+      "date": "2026-12-31T15:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "AUD",
+      "date": "2026-12-31T16:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
       "title": "Fed Balance Sheet",
       "country": "USD",
       "date": "2026-12-31T21:30:00.000Z",
@@ -1082,6 +1352,86 @@
       "previous": 6.74968,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "JPY",
+      "date": "2026-12-31T19:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "CNY",
+      "date": "2026-12-31T19:01:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "CHF",
+      "date": "2027-01-01T02:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "French Bank Holiday",
+      "country": "EUR",
+      "date": "2027-01-01T02:01:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "German Bank Holiday",
+      "country": "EUR",
+      "date": "2027-01-01T02:02:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Italian Bank Holiday",
+      "country": "EUR",
+      "date": "2027-01-01T02:03:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "GBP",
+      "date": "2027-01-01T03:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
+    },
+    {
+      "title": "Bank Holiday",
+      "country": "CAD",
+      "date": "2027-01-01T08:00:00-05:00",
+      "impact": "Holiday",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.forexfactory.com/calendar",
+      "provider": "Forex Factory"
     },
     {
       "title": "Truck Sales",
@@ -1383,9 +1733,9 @@
       "source": "Google News · US Macro"
     },
     {
-      "title": "Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk - www.stonex.com",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOE1TR3RrakpFNzF0Zlc5NU1MT0hrc3cwOVpwdHN1Tk1QYXNzcEtnd0xrdF9qTi1hLXpEWEVPQURsbmpOaEljQnRJSWNtVnM4WFBfZGRIR2t5VzNjaHJzaDFzM3JFQXVrQkhvVV9YeW5oREc1dVoxcjNpRzNZcmh0bmVRSURlM0E1TWpxcmhCcERpY2dJalpBQjZGeFIzc0NjNDc0MjFZQU5iNkE3T0hvSmJqRE4?oc=5",
-      "date": "2026-12-26T07:35:03.000Z",
+      "title": "Gold 2027 outlook: can XAU/USD regain its shine? - www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb2RrVnMyRHZXcU9Ud3Vhd2hucmZIa1U3SUJQYnB1Z3o2ZFhLWEp4UVctdXdZUFg1VHg2bXljbGI1WFpfYUJ3RERhZ2htMlBGS2lFcTRjNDF4LWxDblFudHJYVUdoM2Q2eV9ISW5iaVBJdElVWTVJTkNaX1BrQ2t0YXQwckhQcVB0WVBRUFFpNTQxcnhHZ3FaTlpR?oc=5",
+      "date": "2026-12-27T02:33:51.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1418,6 +1768,13 @@
       "source": "Google News · Gold"
     },
     {
+      "title": "Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk - www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOE1TR3RrakpFNzF0Zlc5NU1MT0hrc3cwOVpwdHN1Tk1QYXNzcEtnd0xrdF9qTi1hLXpEWEVPQURsbmpOaEljQnRJSWNtVnM4WFBfZGRIR2t5VzNjaHJzaDFzM3JFQXVrQkhvVV9YeW5oREc1dVoxcjNpRzNZcmh0bmVRSURlM0E1TWpxcmhCcERpY2dJalpBQjZGeFIzc0NjNDc0MjFZQU5iNkE3T0hvSmJqRE4?oc=5",
+      "date": "2026-12-26T07:35:03.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
       "title": "XAU/USD Live Price & Chart, Trade Gold CFDs - ThinkMarkets",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE94TndySnBEMy11X3dmTWFwTWpJM3FrZjFwR0xZMFg2Z3pEck9fR0RubHBQYWR0Zm9BMUR5WDhLNnJmOUdfaEg1RVpZMTRSRVhpNnVRLUNmVFY1SmgtWWpRTUN3bWpHNjRsTFc4MU5R?oc=5",
       "date": "2026-12-22T05:13:56.000Z",
@@ -1446,13 +1803,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Forecast: Dollar Strength Challenges XAU/USD Once Again - www.stonex.com",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZE1qTTZhdVdyeVQ2aHM1eS1rdVJ1SVdBY1BfTWJRbkl6VnBjc3daMnBYQUhLck9IWWRYWTZ1bkRDTmFqN3ZyNWRTem1JZDluRnhvVnVLRGN0aGo3OU1xTzZaaVZURHF6MjZZbWoySVFsNTBydlVVMGRXaUxzMGtlMEpPQzJHeGdBXzM0Nk9rV2tvU1l0WWJjTVl2LTFLak44Qm9fMi1qV0lyX3c?oc=5",
-      "date": "2026-12-26T06:36:56.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 24, 2026 - Mitrade",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNk4wZjlpRTFtTXRpYmE4d25icm13SzIybS15MjE2STQ5cUJDTGFRcWs3akpZeHVlWVBaRVdhbUJfeDc0djhlblk1LThlRjdWekxnSS05UXlrZmhXcTZiU25DWTlIREI5SHcxWUlRV2ZOclRvdTJ1aXFGYkhVQU5CdVd5OG5xdEk5eTl3VldwcWxPa19nTl9zcWdB?oc=5",
       "date": "2026-12-26T01:36:00.000Z",
@@ -1474,9 +1824,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold outlook: XAU/USD struggles to find support as dollar extends rally - stonex.com",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMkZ0ZlREX29OWS1kWmhPY0o4NGpRZER4Wnlod25tdGtqSmFpeXFDeEsxV2FRTmlPbTRVTjNxMjJIQllnRDExWnBzOF9KZG9ELTBTNTJYM2ltUkJGeEtSdTM1cHJXZGJ4dDN0WkUtU0JRR2Q4ZnBaUlBCNkEyUnBvNFRDMkxLVndHT2FFVHhZaEtFT0pYbFJHZF9hOGVQWkIxdmNobExHaFFDY2RxUTdfdzZyOWJJdVBUN1E?oc=5",
-      "date": "2026-12-23T07:49:08.000Z",
+      "title": "Gold Forecast: Dollar Strength Challenges XAU/USD Once Again - www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZE1qTTZhdVdyeVQ2aHM1eS1rdVJ1SVdBY1BfTWJRbkl6VnBjc3daMnBYQUhLck9IWWRYWTZ1bkRDTmFqN3ZyNWRTem1JZDluRnhvVnVLRGN0aGo3OU1xTzZaaVZURHF6MjZZbWoySVFsNTBydlVVMGRXaUxzMGtlMEpPQzJHeGdBXzM0Nk9rV2tvU1l0WWJjTVl2LTFLak44Qm9fMi1qV0lyX3c?oc=5",
+      "date": "2026-12-26T06:36:56.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1495,9 +1845,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Trading: Trade Gold CFDs From Just 1 Ounce on XAU/USD - ThinkMarkets",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5rV0luOHpKOC1TV1lXMTBybTdYSW5zUFJXV1VOajBxaXNUSEdCc2pJSGhCUkpTM2x0VUhWbHBmaF85M0NDT0xBcU5rUHhkMndYLVdYMFhJRVVuRV9kRXFpZkpnTQ?oc=5",
-      "date": "2026-12-21T23:40:31.000Z",
+      "title": "Gold outlook: XAU/USD struggles to find support as dollar extends rally - stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMkZ0ZlREX29OWS1kWmhPY0o4NGpRZER4Wnlod25tdGtqSmFpeXFDeEsxV2FRTmlPbTRVTjNxMjJIQllnRDExWnBzOF9KZG9ELTBTNTJYM2ltUkJGeEtSdTM1cHJXZGJ4dDN0WkUtU0JRR2Q4ZnBaUlBCNkEyUnBvNFRDMkxLVndHT2FFVHhZaEtFT0pYbFJHZF9hOGVQWkIxdmNobExHaFFDY2RxUTdfdzZyOWJJdVBUN1E?oc=5",
+      "date": "2026-12-23T07:49:08.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1512,6 +1862,13 @@
       "title": "Gold forecast: XAU/USD under pressure as dollar hits 2026 high on weak global data - www.stonex.com",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPaTUxc0xFQzBlZ290cUZZNXhOUXZyd2h3bzVBVFlZRlNsS09tazBFV2lCTENUcmhHMkZSVXY3NlcydFJuVXdDbkhKb3U1WlkyVWxfWGsxamZLazlWQ0FuVlc4MnpaQnExcWtZN0VBLWhnYVdlMWJPbnhVWV9iRkk3TU44Q1dtOVFTZ0RBNUstdThoMlctMEYtT0k5ZGVUazBMcS1FNU9WT2FpRFg1MXVoNFpjSkFyclNLYzVMR0x1XzRmWS0tcWJhZg?oc=5",
       "date": "2026-12-22T00:45:48.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold Trading: Trade Gold CFDs From Just 1 Ounce on XAU/USD - ThinkMarkets",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5rV0luOHpKOC1TV1lXMTBybTdYSW5zUFJXV1VOajBxaXNUSEdCc2pJSGhCUkpTM2x0VUhWbHBmaF85M0NDT0xBcU5rUHhkMndYLVdYMFhJRVVuRV9kRXFpZkpnTQ?oc=5",
+      "date": "2026-12-21T23:40:31.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1586,13 +1943,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "XAUUSD | Why an Opening Range Breakout Can Fail for VANTAGE:XAUUSD by MrGreensMarkets - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNVJIeFgyVTNWa2M2RjI0V2lHS3N1b2I2V2lRZXhmSHJseTVXXzg5Qy1Sa0pyYWcwX1VBajRTRTNuV2ljbWlKX2hEd2ZSczN1akdDZjZXZE54U0tOY1A2eXZDNDYxM2hYLTdQNnZyd2FDanJpOFdLa19kaGE0YWNmNVVxekFMTURmS0ItWVlfc09NZnhnMl9oTWp2bVM?oc=5",
-      "date": "2026-12-26T08:07:07.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Daily Gold Trading Report - Thursday, December 24, 2026 - Investorideas.com",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWWpNblBELW5ENmE5TTFrd2E3QTRqSnNNeXY5amtXOFlEbmUwbXhYeG5HVDlJc3dVX2RtaFUyYS1rc1liR0U0VU50ZlFSMFU1dGVoRm9SajFJQjZJcWJNaGZyLXhjeWpUT3FHSnMyUGQ1azM1bEx5dkpqMTJ3cF9aS282ZDJaQnZ3a0VWMC1qdGN1VTJIU1VuVTZQZ01TLXBhMG9ubGN0c051MmtF?oc=5",
       "date": "2026-12-24T11:45:00.000Z",
@@ -1610,6 +1960,13 @@
       "title": "Gold (XAUUSD) & Silver Price Forecast: $3,618.98 Gives Way Before PCE, Is $3,586.80 Next? - FXEmpire",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbW1tUXBrNll6QkFKeTBMaVdwTV9CQ0VrZXhfWVhEQ0ZaOFBON0R3LUx0MTBIZWNWN20zR0FwM0llcGdyazhwRlQ3aW1ZTVdtTlozUTljaUtoMXItUkRvYVQ5MnNVQVRvdnozWFFaSElfTGUyWkRwVEduay1FcXpENzRwY1QySVA5a0xESnR3VGgxclB0bHAyLTVrSmlxYW1BVU9OcXVQcTlQRFlrQmlmdE1HczEzZVFrcW5DZGEyVDNmSl93ZkJVLQ?oc=5",
       "date": "2026-12-22T06:35:26.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "XAUUSD | Why an Opening Range Breakout Can Fail for VANTAGE:XAUUSD by MrGreensMarkets - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNVJIeFgyVTNWa2M2RjI0V2lHS3N1b2I2V2lRZXhmSHJseTVXXzg5Qy1Sa0pyYWcwX1VBajRTRTNuV2ljbWlKX2hEd2ZSczN1akdDZjZXZE54U0tOY1A2eXZDNDYxM2hYLTdQNnZyd2FDanJpOFdLa19kaGE0YWNmNVVxekFMTURmS0ItWVlfc09NZnhnMl9oTWp2bVM?oc=5",
+      "date": "2026-12-26T08:07:07.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1647,13 +2004,6 @@
       "date": "2026-12-22T02:03:18.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold News: Spot Gold Tests Tuesday’s Low as Hot PCE Keeps Rate Hike Bets Firm - FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMHpfbHdYMDU2SndCclpVQWxTYVYyWFBjMlBDNG5yX1YzQWZBajBYTnBUTnlhZXl1ZlBfZF95NlFPdkRrdl9sei10Vk90V0dhWUtrc1UtSmZuVEllNFNOaThaSHJaeHRQbW0tWHU3UFl2eGtSNzdsVW9FREt5T0dueXFwQ1FocjF5QlBGeDQtemZ1ZHlYdnNvMUFWc1g4WDBJRnZVSHNVQ3pYWTZ6WTRoVE9YdmdRU0hCY29NQ2YyZF9wc1V3?oc=5",
-      "date": "2026-12-24T00:49:00.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
     }
   ],
   "sources": [
@@ -1665,7 +2015,7 @@
     {
       "name": "Forex Factory",
       "status": "ok",
-      "count": 51
+      "count": 37
     },
     {
       "name": "Trading Economics",
@@ -1680,7 +2030,7 @@
     {
       "name": "Google News · Gold",
       "status": "ok",
-      "count": 56
+      "count": 55
     },
     {
       "name": "Google News · Oil",
