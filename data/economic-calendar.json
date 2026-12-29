@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T02:07:50.975Z",
+  "updatedAt": "2026-12-29T04:22:49.813Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -292,116 +292,6 @@
       "previous": "3.1%",
       "url": "https://www.forexfactory.com/calendar",
       "provider": "Forex Factory"
-    },
-    {
-      "title": "MBA 5/1 ARM Contract Rate",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 6.39,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA 5/1 ARM Effective Rate",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 6.68,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA 15-Year Mortgage Contract Rate",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 6.66,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA 15-Year Mortgage Effective Rate",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 6.91,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA 15-Year Mortgage Points",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 0.99,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA Mortgage Applications",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": -6,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA 30-Year Mortgage Rate",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 7.3,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA Mortgage Market Index",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 188.9,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA Purchase Index",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 139.9,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA Mortgage Refinance Index",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 477.6,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
-    },
-    {
-      "title": "MBA 5/1 ARM Points",
-      "country": "USD",
-      "date": "2026-12-30T12:00:00.000Z",
-      "impact": "Low",
-      "forecast": "",
-      "previous": 0.8,
-      "url": "https://www.tradingview.com/economic-calendar/",
-      "provider": "TradingView"
     },
     {
       "title": "Chicago PMI",
@@ -1394,6 +1284,116 @@
       "provider": "TradingView"
     },
     {
+      "title": "MBA 5/1 ARM Contract Rate",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 6.39,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA 5/1 ARM Effective Rate",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 6.68,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA 15-Year Mortgage Contract Rate",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 6.66,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA 15-Year Mortgage Effective Rate",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 6.91,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA 15-Year Mortgage Points",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 0.99,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA Mortgage Applications",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": -6,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA 30-Year Mortgage Rate",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 7.3,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA Mortgage Market Index",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 188.9,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA Purchase Index",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 139.9,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA Mortgage Refinance Index",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 477.6,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "MBA 5/1 ARM Points",
+      "country": "USD",
+      "date": "2027-01-06T12:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 0.8,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
       "title": "ADP Employment Change",
       "country": "USD",
       "date": "2027-01-06T13:15:00.000Z",
@@ -2104,9 +2104,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Price Forecast: XAU/USD begins year-end trading on a bearish note - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPemFXODdqM3R3ZmZxcXFkMzhGN0tOcjllaV9ja1FoZW9FcEpMamJPNk5KR1pWOHZpdlMwcEJpbzQwYklKZ2Y1T2djdWdRc3EtRHA1SnFJNUItWlhER1pUeldsNVJ6VC01SVlXR01SX2tmb1U3T3I2cVczQWphOE5GMFJEekF5OU5NYkdmY2hQMGg0aWo5UmRQVGhZYjVXMDE4bldXZG4weTBNY2tyNmQ4b2FR?oc=5",
-      "date": "2026-12-28T03:04:11.000Z",
+      "title": "Gold Futures - CME Group",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBQZE1xS1lpN29RNGg5aTVpZDg3aUNRY2JneWhWb092Ympzbk11X1hKX25XcmFzY0tKb3M5RlJPc05GbWpjSkMtMUM0TDBxWmdHMnJGOTNGOXVqc2M3b0pPZUVuOA?oc=5",
+      "date": "2026-12-24T21:44:45.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold Price Forecast: XAU/USD attracts bids below $3,600, bears still in control - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR3VHMC1zX2U5MmZ5YUw1clY0VFQ1YlpBblFVWDBGaV9SOGcwWDhGMjM3ZThSbldaT25oWU1PMWZjc2ttVmRaR3AzX252Vng3QkczclM1TnRTX3BnNmg0ZXR2YklfRXpkZGowTzlXNG1rWS0xUG9BN3hURzFXRjBBcGdyNWF5THhzckRULVFXUUE1T19vYTd2RlpPNXcxQ3ZtM3RPTWVPYjRISXp1NlBSMGxGQzJZSGxHaUREODBldm8?oc=5",
+      "date": "2026-12-29T03:33:38.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2146,16 +2153,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold (XAUUSD) & Silver Price Forecast: Fed Minutes Loom, Can Gold Hold $3,595? - FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQYWY4MmJBbTRiNEF4eWxldlU0eEhkZ3F2TmFwa2NwN3VlZ3dhVzY5aGpWc3RkeVlBamJMaVF4U3VyMzdqQWpfQlZyejhDMWotQmJLSG1pMldjQW9oTXp1LThnTEZ5a3hodUZBcEhnekpRSUtEN3hjYXNyUDRuTG1IeWYza0p2bGxWdG1sbFJQYm5Jcm9wY3pvemdfZS1SQ1VPbXlQVlJQbW5RQlRKNlowV3JjbVhEM2VPQ2tPVA?oc=5",
-      "date": "2026-12-28T06:25:53.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold takes the Asia high or low on 97% of days. Here's the catch for OANDA:XAUUSD by NizzTrades95 - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYmVJODFHZGtfbUl3cUlOTlYxUHlnTEhBcEx0UWdOdGROTDlhNzFSZnFUWE1oUHVGUkFEMkpPQk0tV1lETVBBRDZVZGxpSjl4V2hZcVMtOVZwYzdEa19RejVCeTd3eFYwOXJDdE5xT1JhQWhXN1Zfa01wV0hIVkF1Z1ZIdkg0Y1BUektUY09ySDBwb2ZvXzJQQVBRdk1EZlQtVWNiQVNGTWZ6eEhEVXNJT0pQbw?oc=5",
-      "date": "2026-12-28T21:22:40.000Z",
+      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
+      "date": "2026-12-26T19:25:10.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2167,9 +2167,23 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
-      "date": "2026-12-26T19:25:10.000Z",
+      "title": "Gold takes the Asia high or low on 97% of days. Here's the catch for OANDA:XAUUSD by NizzTrades95 - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYmVJODFHZGtfbUl3cUlOTlYxUHlnTEhBcEx0UWdOdGROTDlhNzFSZnFUWE1oUHVGUkFEMkpPQk0tV1lETVBBRDZVZGxpSjl4V2hZcVMtOVZwYzdEa19RejVCeTd3eFYwOXJDdE5xT1JhQWhXN1Zfa01wV0hIVkF1Z1ZIdkg0Y1BUektUY09ySDBwb2ZvXzJQQVBRdk1EZlQtVWNiQVNGTWZ6eEhEVXNJT0pQbw?oc=5",
+      "date": "2026-12-28T21:22:40.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold (XAUUSD) & Silver Price Forecast: Fed Minutes Loom, Can Gold Hold $3,595? - FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQYWY4MmJBbTRiNEF4eWxldlU0eEhkZ3F2TmFwa2NwN3VlZ3dhVzY5aGpWc3RkeVlBamJMaVF4U3VyMzdqQWpfQlZyejhDMWotQmJLSG1pMldjQW9oTXp1LThnTEZ5a3hodUZBcEhnekpRSUtEN3hjYXNyUDRuTG1IeWYza0p2bGxWdG1sbFJQYm5Jcm9wY3pvemdfZS1SQ1VPbXlQVlJQbW5RQlRKNlowV3JjbVhEM2VPQ2tPVA?oc=5",
+      "date": "2026-12-28T06:25:53.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold Price Forecast: XAU/USD begins year-end trading on a bearish note - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPemFXODdqM3R3ZmZxcXFkMzhGN0tOcjllaV9ja1FoZW9FcEpMamJPNk5KR1pWOHZpdlMwcEJpbzQwYklKZ2Y1T2djdWdRc3EtRHA1SnFJNUItWlhER1pUeldsNVJ6VC01SVlXR01SX2tmb1U3T3I2cVczQWphOE5GMFJEekF5OU5NYkdmY2hQMGg0aWo5UmRQVGhZYjVXMDE4bldXZG4weTBNY2tyNmQ4b2FR?oc=5",
+      "date": "2026-12-28T03:04:11.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2209,13 +2223,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 24, 2026 - Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNk4wZjlpRTFtTXRpYmE4d25icm13SzIybS15MjE2STQ5cUJDTGFRcWs3akpZeHVlWVBaRVdhbUJfeDc0djhlblk1LThlRjdWekxnSS05UXlrZmhXcTZiU25DWTlIREI5SHcxWUlRV2ZOclRvdTJ1aXFGYkhVQU5CdVd5OG5xdEk5eTl3VldwcWxPa19nTl9zcWdB?oc=5",
-      "date": "2026-12-24T03:53:34.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Gold 2027 outlook: can XAU/USD regain its shine? - www.stonex.com",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb2RrVnMyRHZXcU9Ud3Vhd2hucmZIa1U3SUJQYnB1Z3o2ZFhLWEp4UVctdXdZUFg1VHg2bXljbGI1WFpfYUJ3RERhZ2htMlBGS2lFcTRjNDF4LWxDblFudHJYVUdoM2Q2eV9ISW5iaVBJdElVWTVJTkNaX1BrQ2t0YXQwckhQcVB0WVBRUFFpNTQxcnhHZ3FaTlpR?oc=5",
       "date": "2026-12-28T02:58:09.000Z",
@@ -2230,9 +2237,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "HOW-TO: Read running and stopped boxes on gold with RMK IND for FX:XAUUSD by pritpatel2193 - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQMm43aW90UVB0TlF3STljQjcwY3NwWF9KVWJUYXRoVnJKVGRQc2xsVlVXRXhfVUJwSERURUppOEVkcmdQeXhPQjZCa1NQZWowcE9weGhTLWxDdmtxdmx0NE9aN1JESkVieEc5dVo1Vl8tMFBwTmpyWFp5NnA2dHE5czRTWjdtNGRiOUtUdncxcS1GbklHWFduRGpUZFhHZ3JDM1J6YjhaanViT25oTHc?oc=5",
-      "date": "2026-12-28T13:35:49.000Z",
+      "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 24, 2026 - Mitrade",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNk4wZjlpRTFtTXRpYmE4d25icm13SzIybS15MjE2STQ5cUJDTGFRcWs3akpZeHVlWVBaRVdhbUJfeDc0djhlblk1LThlRjdWekxnSS05UXlrZmhXcTZiU25DWTlIREI5SHcxWUlRV2ZOclRvdTJ1aXFGYkhVQU5CdVd5OG5xdEk5eTl3VldwcWxPa19nTl9zcWdB?oc=5",
+      "date": "2026-12-24T03:53:34.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2244,30 +2251,16 @@
       "source": "Google News · Gold"
     },
     {
+      "title": "HOW-TO: Read running and stopped boxes on gold with RMK IND for FX:XAUUSD by pritpatel2193 - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQMm43aW90UVB0TlF3STljQjcwY3NwWF9KVWJUYXRoVnJKVGRQc2xsVlVXRXhfVUJwSERURUppOEVkcmdQeXhPQjZCa1NQZWowcE9weGhTLWxDdmtxdmx0NE9aN1JESkVieEc5dVo1Vl8tMFBwTmpyWFp5NnA2dHE5czRTWjdtNGRiOUtUdncxcS1GbklHWFduRGpUZFhHZ3JDM1J6YjhaanViT25oTHc?oc=5",
+      "date": "2026-12-28T13:35:49.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
       "title": "Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses - TradingView",
       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNY2Q2N25UZ3VEY1BCamZsMFQtWHVXVkszSlJSLUhzTmlqYTM3dHI2aU9yc1kwVVlWWFpzdDI1MWJCd1U4OUxtUWxXVDBoXzRQVFpNZFhfUUhhOUh4VEtrb0RvNy0xSU54ZkYwNWczVGlmejM2RmZGQmNQSW9NNU94SjZ0MGZKcTk0WTZOQVA2T2NseXRsQmpWTE02aDhCd0piZGp2NnN0MTNHdFNibzVhb1V1VkdLZFJjaUVpbnNpbG9qd2cybGJMMW9YajRFVDlSRXN0S1E2aEhIQQ?oc=5",
       "date": "2026-12-28T19:17:10.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold and Silver Price Forecast: Strong Dollar Adds to Selling Pressure - FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPOS1tV2hQVWdNMUZpeEVDejZ1U2FZaWttNGI5RXZmaXR6Q01xVDJabnExLXRrSmNSdEc0U3VsTDd4UGdZNnJ4akk0OHlVUXh3MGpoQmV3TUdpM2I1Z0I2U1BWTzJwMWdXUEJwajYyRFplLWN0TlBLNUpLNXppZ2pEd2hKMTE0aEV1UTRfQUw5X2tER1JfaURObFRtRlpfMEtZdi1lQlFTekk0R1UzVlo4SWVEV05RTTRwZHBMVQ?oc=5",
-      "date": "2026-12-28T06:08:34.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold Price Today Australia: XAU/USD Tests US$3,600 Again – When Could Gold Recover? - Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONC1IbkZ6Vm5pN3R6SS0tTVJXZFZ5WENsaGMzWkJNdWdDRDhWOWtHOWMxaGZndTZFSWF4ajJBa2ticnBKR0hhWXRTeGdXcno1dHRnVlQ1S3ZzbV9XYVNFSlR5ampVWjJrdFlvLU5zX0ZLNGxWR3l3bWVfQTJxQnI5NmhuSjJDSzV3ZXhvdjdSa3c2YmFMak5PNVFhUlQ4X0RILTR3?oc=5",
-      "date": "2026-12-28T10:01:58.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold heads for a dismal end to 2026 amid hawkish Fed outlook, strong US Dollar - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQc2FsMS1WVmRIVWFwclo4SzdzMzc0VU83TjhnRmFfTHlQM1FsMFFMS29ZSHpuUTcwbzYzWHRxeUNPZG9CSHdhQ3BtV2htd0g3UmRRcDJndFlRZzAzNDQ4c1FqRHJES0tTR3NSUzVlX1V5ZFlTN24wZkl4NlVLQ0pMVXVwZnNOU3ZTWnJQRnJJM0t4VEotcHdqUW5RWEJmUTJMLWo3enpzOWZGX2NKN0ZjSHRxbWxoQ3BFWHJlNA?oc=5",
-      "date": "2026-12-28T15:42:55.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2279,9 +2272,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Is Losing Altitude, Not Falling Apart: A Lower-Highs Regime for OANDA:XAUUSD by armandogoldmanlaszlo - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVjFyRXNBZUZyaU5fWnFFdFJmQUtxRExTZUpWQUpDTDhXTEFfNFFFZ043SXRiOVpXVmFpcE1CYlR2WlNZZ0RJcEstdGZabURqU2FHRjhZdVBWRFlYejVoU1I2YmN5NWQwS1h0Z3dfeTN3eWlZRUlvaWIxbXJ1UVgwUGlTaXVpcXpBNDZDX2ZGSENidEcxN1BpS19RSEQyRTRqQWZVQm5feEJoNFh6ODBhVkIwbw?oc=5",
-      "date": "2026-12-28T07:17:35.000Z",
+      "title": "Gold heads for a dismal end to 2026 amid hawkish Fed outlook, strong US Dollar - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQc2FsMS1WVmRIVWFwclo4SzdzMzc0VU83TjhnRmFfTHlQM1FsMFFMS29ZSHpuUTcwbzYzWHRxeUNPZG9CSHdhQ3BtV2htd0g3UmRRcDJndFlRZzAzNDQ4c1FqRHJES0tTR3NSUzVlX1V5ZFlTN24wZkl4NlVLQ0pMVXVwZnNOU3ZTWnJQRnJJM0t4VEotcHdqUW5RWEJmUTJMLWo3enpzOWZGX2NKN0ZjSHRxbWxoQ3BFWHJlNA?oc=5",
+      "date": "2026-12-28T15:42:55.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2289,6 +2282,13 @@
       "title": "Short gold swings expand fast after quiet hours for OANDA:XAUUSD by TheApexEdge - TradingView",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcGVNaHVjU1dnOGNKYldyQU80SHNBd0ZFM2MxeEdiWHBqdkhJcE9NM2pUTU43LUdZX1NERFNCR1djQVcyZVEtNm5jdnNWTHpPX0tnTXRtN0JrR09tZzNzWEN1MGlWSWh1Z0pQYWJMVDJZVDN4aC04NVVCUXpoQXlERE1yXzRua0xQbHRQSS1aUWpDXzZLUDlNazR4UXFfTW8?oc=5",
       "date": "2026-12-27T16:47:20.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold Price Today Australia: XAU/USD Tests US$3,600 Again – When Could Gold Recover? - Mitrade",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONC1IbkZ6Vm5pN3R6SS0tTVJXZFZ5WENsaGMzWkJNdWdDRDhWOWtHOWMxaGZndTZFSWF4ajJBa2ticnBKR0hhWXRTeGdXcno1dHRnVlQ1S3ZzbV9XYVNFSlR5ampVWjJrdFlvLU5zX0ZLNGxWR3l3bWVfQTJxQnI5NmhuSjJDSzV3ZXhvdjdSa3c2YmFMak5PNVFhUlQ4X0RILTR3?oc=5",
+      "date": "2026-12-28T10:01:58.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2303,6 +2303,20 @@
       "title": "This Gold Setup Won 95 of 128 Trades and Still Lost Money for OANDA:XAUUSD by fx_Vladi - TradingView",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOX2p6c3oxRjBfUDBnX0MxLUZXc0RIR1NBekRoOEhtTE9nVlU2UzRjWU1hM1lIWkxTYmNxOFFjTjI5YTNZZkZmOThNTnM3Q2hhQVZreGdmZWdJZ1ZabU9zTEJaSGdkU3FrSUZpSC1xSHoxSWZyTVd0TzlLRGQxekVZcmtHYzliSnZxSEZUWkhqbGE4dTBRU05YS3FmbzRIeXd6VzFxN0N1WXVHa2pm?oc=5",
       "date": "2026-12-28T14:02:31.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold Is Losing Altitude, Not Falling Apart: A Lower-Highs Regime for OANDA:XAUUSD by armandogoldmanlaszlo - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVjFyRXNBZUZyaU5fWnFFdFJmQUtxRExTZUpWQUpDTDhXTEFfNFFFZ043SXRiOVpXVmFpcE1CYlR2WlNZZ0RJcEstdGZabURqU2FHRjhZdVBWRFlYejVoU1I2YmN5NWQwS1h0Z3dfeTN3eWlZRUlvaWIxbXJ1UVgwUGlTaXVpcXpBNDZDX2ZGSENidEcxN1BpS19RSEQyRTRqQWZVQm5feEJoNFh6ODBhVkIwbw?oc=5",
+      "date": "2026-12-28T07:17:35.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "News by CNBC TV18 on TradingView, 2026-12-29 — cnbctv:7de86fa84094b:0 - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBBZXZ1UnJQVkRUSjBXQWYwTElLYTlZczQzOUhWcUY0NGtvWDZJbXVYWnF0TlNqQWtCNURESWRpZGFQNk80elhMMWZpRUM2VkIzRHV6Ym0zTjVWRzBtNmhQQlE4eEo3eDA?oc=5",
+      "date": "2026-12-29T01:49:00.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2328,9 +2342,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold extends recovery from monthly low as bulls shrug off Fed hike bets amid softer USD - Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUTBhTUNKNndZRXlFUVdjQnlUTDdHSV9ZX1N3T0dTM3YtT3dDZk4tZW00b2RZNDhEenZIXzMxSG1XQzB1MWZKMjVyRVJMOGhYWVpMRWI1bkItUUFJRWcwcnJUTjhsX1daZm11UkEyOUlpTnVCeTVqZTY0MC1aVEJnRXdoTVFzUjRDSDdZaFh1WVk0SDFRdlE?oc=5",
-      "date": "2026-12-24T10:59:23.000Z",
+      "title": "Gold Faces Worst Year Since 2013 as Bitcoin Poised for Second Straight Annual Loss - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQQXRBSDJPQ3k4YlpTMXBsXzIxbVBYMXl1MmRacGlQY0hBTmFoODJpUlEzcUwzazZHZzhiSHI4Um9acjg0WGlvWG1YSW5nRmd6VkJTMHlWcGVOUlFuQkJLNlpwS3JQa0I5WEdpSGE4dnpHSURMQ3BlWkRBb1BNV2E3dnBlY2ZvcTIyRWxDX1YwajVOdnNfekNwTHhlc1g4TEdXcFdONlI3QWFLNXdZcU5RQ2ZvbFhuV3c1Tlo2ck5VLXZIcnpRUWg3RW5xNkpWRHhUeW1BeGs0NExadGwwQXc?oc=5",
+      "date": "2026-12-28T19:21:13.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -2338,20 +2352,6 @@
       "title": "Gold tumbles below $3,600 as Fed bets point to more hikes - Forex Factory",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWVRKVV9oSEc0TU1hYTE0akx6SkFVcTE1ZnptM3FMWXV4dW93bmhfQzNzRE5MVUNBZjlYSExJR25QTjM4cV9Wb2lDV0FDNDVZQjlZRkdiNWZxMU5LMnRPRWo3RG1iM1VFUTQ4YVhxTFJ2UnRTYzJOUWtwZmpHVU9VZjRnZ2NKdFhDVXpF0gGQAUFVX3lxTE1kb293YVpEQ242ZEVFOXNTOTYzVEY3WVBRLTdzUXJKQzVCVExUb2oyekY2Z19FTmhIc3ZMZGdQWFZCSHc2NV9Ma1N6cm9zOVR6dU5FWm1EZ2FaTFQ4aW9IYldKemVFbm4zbEQ4b0dRYnA3LTFhM3RGaHVUWDdzUHF1Z1ZtQXg4VG0yUUdjVlNVRw?oc=5",
       "date": "2026-12-28T18:18:00.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold bears eye deeper losses below $3,600 as Fed bets lift USD - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTFFpdTZzRkZ4bllUSWEyb25jblRHTWdQbU1Yc1JrTHlLYl95czJTNjBUamd4a19vSUwyazBVczNFTF9PWWtQRjVGbzBPZEFXdUl2OXpLYm5mb2NZMlZoV0pESFNPVkdvN09OejRnUHMxOFZBX2s2dHBDb2hGX0xRbkZfSE40MUxfN0NLeHR0b0ZMeHBTelNZLWRFTElPZy1ReGpVY01od09jS01RbV9JeWkzRFY?oc=5",
-      "date": "2026-12-28T09:24:03.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Elliott Wave live: SPX500 - XAU/USD - EUR/USD [Video] - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa0hDTHE3NzBKZTlzNF9xNmdndkpia0xYaFJyU29XUVk2T0laQ3NpZlFIN1Jsc2JmaVlUYk1zbjJRQWpIUG1PM1FwaXVaSXl4c25zSC0zS2Z6T0Y4dHZSWm5RRnhmenluUU9YaVY1XzRSOVg2TFhBbTlUM09YUWRFSHZxQ2RTckZCcENSN0RLTE1aR1lFNUNtQw?oc=5",
-      "date": "2026-12-28T16:46:00.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     }
@@ -2380,7 +2380,7 @@
     {
       "name": "Google News · Gold",
       "status": "ok",
-      "count": 62
+      "count": 61
     },
     {
       "name": "Google News · Oil",
