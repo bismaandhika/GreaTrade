@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T15:04:32.600Z",
+  "updatedAt": "2027-01-01T16:02:06.339Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -1302,6 +1302,36 @@
       "previous": 109.12,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "USDA Corn Export Inspections",
+      "country": "USD",
+      "date": "2027-01-11T16:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "USDA Soybean Export Inspections",
+      "country": "USD",
+      "date": "2027-01-11T16:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "USDA Wheat Export Inspections",
+      "country": "USD",
+      "date": "2027-01-11T16:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
     }
   ],
   "headlines": [
@@ -1369,9 +1399,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Spotting stop runs around gold session highs for IC:XAUUSD by TheApexEdge - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPY0M5OUpWbzhvcGh1Vm03SVpCWUREOExaVHRHOG8tVG1MTlJRTVhpa3g5VFF1aEplTl9BTmVSNTdkUFJENGtuV2dWdThDdmVndmY2ai1ubVE1b0VObkd3WEJ5U200elcyOXMtSzZfQy1vVzNHTGt5SWxZYS11YXQzcjdjWXFfZ3ZoS3NUNDlSVTI5LTRsZ3Zka1E5TQ?oc=5",
-      "date": "2026-12-31T19:41:52.000Z",
+      "title": "Gold Revisited 78% of Fair Value Gaps. What Happened Next? for OANDA:XAUUSD by Dr_Quant_Ai - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPMjR4WGtFdkpNU3B4NHp6X2J1Q0VVQ3FWLWw4NmdTS1VMcTZpZEY5RFB2QVZmTXU3SVY0bENzcFdOMEhSa29LcHlSc2hqSExNUmJaZ1JGdEFqQWp1MWFSM0JFaW5odGthQUFTY2tlWTJVeUxZM3Q1VUVXT3YyNGxybDdkc04tR0VCdDloRS05NWtzemRQbXItSmYzN2lDY3pjUGFyOFJiSHpzdw?oc=5",
+      "date": "2027-01-01T07:02:40.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
+      "date": "2026-12-26T19:25:10.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1404,9 +1441,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Revisited 78% of Fair Value Gaps. What Happened Next? for OANDA:XAUUSD by Dr_Quant_Ai - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPMjR4WGtFdkpNU3B4NHp6X2J1Q0VVQ3FWLWw4NmdTS1VMcTZpZEY5RFB2QVZmTXU3SVY0bENzcFdOMEhSa29LcHlSc2hqSExNUmJaZ1JGdEFqQWp1MWFSM0JFaW5odGthQUFTY2tlWTJVeUxZM3Q1VUVXT3YyNGxybDdkc04tR0VCdDloRS05NWtzemRQbXItSmYzN2lDY3pjUGFyOFJiSHpzdw?oc=5",
-      "date": "2027-01-01T07:02:40.000Z",
+      "title": "Spotting stop runs around gold session highs for IC:XAUUSD by TheApexEdge - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPY0M5OUpWbzhvcGh1Vm03SVpCWUREOExaVHRHOG8tVG1MTlJRTVhpa3g5VFF1aEplTl9BTmVSNTdkUFJENGtuV2dWdThDdmVndmY2ai1ubVE1b0VObkd3WEJ5U200elcyOXMtSzZfQy1vVzNHTGt5SWxZYS11YXQzcjdjWXFfZ3ZoS3NUNDlSVTI5LTRsZ3Zka1E5TQ?oc=5",
+      "date": "2026-12-31T19:41:52.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1432,13 +1469,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Session Highs and Lows: How Gold Hunts Them (30M Lesson) for OANDA:XAUUSD by officialjackofalltrades - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOT3ZrRHRTeUt3MTNGblNkVGwwZURYNzR6azZCSXVOWmFCSU1DdWdxMVdTYm5ZOVZfNG1LSzdRbnQyWUNVN1AwS0tJTDVvT21iRFFPLWxYZG9JYmo2aV9uSWljM0pZb3EwZkdfOWEwVkFUVTdfTGdxQUl6Y2FyVmJaeDdjY1I3TXV0d01Hd1BhczRTWHp0d2dWZnRNNlR1N0c4SEhpSmtDNA?oc=5",
-      "date": "2026-12-31T22:59:05.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Gold Analysis: Is XAU/USD Heading for a Bearish Year-End? - www.stonex.com",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcTZkMzlDQXpIRFpRQU5Sbm1xYTRhQTBBZlgwZlJPZHhnbU9GYzZ0QllDdFZsU3N4eng1NmdrcjNXRlFOVElvUDgzdjhBNHZtcWMwSWlZRW9vLVhaNzhGaS1LOXBieHpsQmtRUVl6T2kzYnV5alFJQlUtWmJTeUZZLWgyM2ZkQTBxZ0c1c2dIRXdTVkg5TzRIbzBQSmN0SjV6WUo5WVF3?oc=5",
       "date": "2026-12-29T14:53:03.000Z",
@@ -1460,9 +1490,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
-      "date": "2026-12-26T19:25:10.000Z",
+      "title": "Session Highs and Lows: How Gold Hunts Them (30M Lesson) for OANDA:XAUUSD by officialjackofalltrades - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOT3ZrRHRTeUt3MTNGblNkVGwwZURYNzR6azZCSXVOWmFCSU1DdWdxMVdTYm5ZOVZfNG1LSzdRbnQyWUNVN1AwS0tJTDVvT21iRFFPLWxYZG9JYmo2aV9uSWljM0pZb3EwZkdfOWEwVkFUVTdfTGdxQUl6Y2FyVmJaeDdjY1I3TXV0d01Hd1BhczRTWHp0d2dWZnRNNlR1N0c4SEhpSmtDNA?oc=5",
+      "date": "2026-12-31T22:59:05.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1477,13 +1507,6 @@
       "title": "Gold Is Bouncing, Not Turning: Reading XAUUSD Into the Year-End for OANDA:XAUUSD by armandogoldmanlaszlo - TradingView",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPR25hbTJwbExINXU3ZDZqUWpYUFNzSmpCeVJqUmJjTExLbkFQSnV6ajVaaGtId3E3cDJUREIyTjdkZG40cjY0T05CeUFsb0VlU2ctNFIwQVFQQ1lwaUtRbHRfT3EyY3hHSjJUeUlkZ1ZjeGZFMld2aEdpcWZaNXdoenBPalk3dEhUcUN3Tkphd2tVdU9fUUs3WVE4UzNXODRkMHh2a3NzM1BjakgzYlRSTTln?oc=5",
       "date": "2026-12-31T07:15:25.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold slumps below $3,550, set for weakest year since 2013 ahead of Fed Minutes - Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTUhEYlRDVFFIdzExbmpHN2JYaXJ0SWFyamREQmdPREVqbXN3YnhweHpla1l5X014cHQwdXdHY1BGMGdNUUtCb1REeFktWERZOUNsemdUajBzaTVtZnEwVVdpUEhWQm44QUU1V2hzRHduRDRROU85RDN2Wkx3cE5VdExVNE43T3RCaHE1SndtM3M3YTNsMl9vTms2RmJaNDktQ2c?oc=5",
-      "date": "2026-12-30T02:41:10.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1523,9 +1546,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Daily Gold Trading Report - Wednesday, December 30, 2026 - Investorideas.com",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOXzRCQndGbkpGV01LbHFDMVB4MFB1ZFVOR2dfNjM0R21PRDJWNmhPd2dtS1BpWWtKR1JLVDdlYXV4cVFMM1J1NFVVMzFXeWlvV2R0cXdZZmRxVTUyS2hkTWNNMzNBNWdUeVhjVXpLYklLR055NFJ1ck01MGNMOFh0OXN6ZVQzc0dSeTAtSkQ3OUdhcWhPQ1F0SlZFSDI3eGVJb0RITUJxNnZyR2lnT3c?oc=5",
-      "date": "2026-12-30T07:33:00.000Z",
+      "title": "Gold May Post Biggest Annual Drop in 13 Years in 2026, but Wall Street Remains Bullish on 2027 Rebound - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPbHlfMEJkY1R4a211RTFkdm10UW9zQ3RjamRpUmtSVU1pNVBqUXFrWWwybXVGRkxnWU5pS2d1NWlHbGpnTkFNckRGbktCMVpOMlBYcEVDNWtNQWY5aGRRWXk0T3IzYi1vVzhBMVBweE5peDJNZUpSeW1XbDNfcXR2RXllSHF0WHlaM2NIbVRnc0hDNTZNSDhmZUNLLU1kOVlhX0dFMnRDZkIteVc1aHI1ZFNURXVSemg4RFZsTXZZLTdObGpiNld0MFJqOWRTWDlpckExRmhiZzFrS2N0X2pUWUl6N3RORGFVeG1KTDNaSnBRTThl?oc=5",
+      "date": "2026-12-31T07:19:39.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1537,9 +1560,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold and Silver Suffer Worst Years on Record -- WSJ - Moomoo",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUE54LVpObXozRGhtLWYzMUN1aHgzbVRDQUZ1dHJTeUp6V25lUUcyX3JoTm5LeDJybVRIU3Jta1BtQzFwSW5iZENYUlZlOVRLd0tfVTg2ZnZ3TVNsallCbWZkVURNMEp0cmFFTThhdVVoakJkbVIyZ0tLNVQ4bWxZN01fU3llV05CMDJCUTRLMVA5UUNYdmpj?oc=5",
-      "date": "2026-12-31T19:28:56.000Z",
+      "title": "Daily Gold Trading Report - Wednesday, December 30, 2026 - Investorideas.com",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOXzRCQndGbkpGV01LbHFDMVB4MFB1ZFVOR2dfNjM0R21PRDJWNmhPd2dtS1BpWWtKR1JLVDdlYXV4cVFMM1J1NFVVMzFXeWlvV2R0cXdZZmRxVTUyS2hkTWNNMzNBNWdUeVhjVXpLYklLR055NFJ1ck01MGNMOFh0OXN6ZVQzc0dSeTAtSkQ3OUdhcWhPQ1F0SlZFSDI3eGVJb0RITUJxNnZyR2lnT3c?oc=5",
+      "date": "2026-12-30T07:33:00.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1554,6 +1577,13 @@
       "title": "Gold price tests $3,500 as Fed minutes fuel more rate hike bets - FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUW5yNTFqaUVoMFkwTjVvT1NSRm1obVFEUXlGZFplUmEwQVpvWW0zdHRzNGU2ZGsxcU8yeGxlV0t0d2psX1VObEFiRHhTbFBib091T1NndUpzYmJpY3ZaVFdGY0NZc2wzeEF5MDZFYXRIM0hYSWw2MDRKX2VPd0F1bW1OY3ljQ0IwcVR5VnlkN2ozenlRTV9pcHk2bmxvblF0ekcwOWtOT3E?oc=5",
       "date": "2026-12-30T20:28:56.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold and Silver Suffer Worst Years on Record -- WSJ - Moomoo",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUE54LVpObXozRGhtLWYzMUN1aHgzbVRDQUZ1dHJTeUp6V25lUUcyX3JoTm5LeDJybVRIU3Jta1BtQzFwSW5iZENYUlZlOVRLd0tfVTg2ZnZ3TVNsallCbWZkVURNMEp0cmFFTThhdVVoakJkbVIyZ0tLNVQ4bWxZN01fU3llV05CMDJCUTRLMVA5UUNYdmpj?oc=5",
+      "date": "2026-12-31T19:28:56.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1590,7 +1620,7 @@
     {
       "name": "TradingView Economic Calendar",
       "status": "ok",
-      "count": 132
+      "count": 133
     },
     {
       "name": "Forex Factory",
@@ -1610,7 +1640,7 @@
     {
       "name": "Google News · Gold",
       "status": "ok",
-      "count": 53
+      "count": 52
     },
     {
       "name": "Google News · Oil",
