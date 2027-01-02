@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T16:53:39.926Z",
+  "updatedAt": "2027-01-02T17:48:09.956Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -1502,6 +1502,256 @@
       "previous": -6.2,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "Quarterly Grain Stocks - Corn",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "Quarterly Grain Stocks - Soy",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "Quarterly Grain Stocks - Wheat",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Report",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": "",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Wheat Ending Stocks (Old Crop)",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 0.92,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Corn Ending Stocks (Old Crop)",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 2.095,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Corn Exports",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 3.175,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Corn Yield",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 179.6,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Soybean Ending Stocks (Old Crop)",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 315,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Soybean Exports",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 1.74,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Soybean Yield",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 53.3,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE World Wheat Ending Stocks",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 282.94,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE World Corn Ending Stocks",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 281.36,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE World Soybean Ending Stocks",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 124.06,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Beef Production",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 24.608,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Corn Ending Stocks (New Crop)",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 1.858,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Corn Production",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 15.893,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Cotton Ending Stocks",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 3,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Cotton Production",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 12.65,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Poultry Production",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 55.047,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Pork Production",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 27.841,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Soybean Ending Stocks (New Crop)",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 300,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Soybean Production",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 4.574,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Wheat Ending Stocks (New Crop)",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 0.748,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "WASDE Wheat Production",
+      "country": "USD",
+      "date": "2027-01-12T17:00:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 1.534,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
     }
   ],
   "headlines": [
@@ -1632,13 +1882,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Price Forecast — XAU/USD Rebounds to $3,578, $3,779 Target Opens Above $3,663 - TradingNEWS",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOElZUHE3V0t6WkZNOWxsNGUxMlNtQ2JGbU9hS2VSb1dhWTExZkpnNVRldzRycGx4Z1FNOVJFQW9sMVZYelY3RXp1RXViLVEwMGNGSENNcVhXN2lrZ0E2cHFwSUpXaHoyZXVIR21yYlI2YVQ1UlhtQ2xFSmtqVWs3YTdYSEV3R3VJNnRLQWI1OEVxcXVVQVk4SzhJcG54OFdXeTA5NjNjYVBRMWl4ZWc?oc=5",
-      "date": "2027-01-01T17:18:58.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Gold Is Bouncing, Not Turning: Reading XAUUSD Into the Year-End for OANDA:XAUUSD by armandogoldmanlaszlo - TradingView",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPR25hbTJwbExINXU3ZDZqUWpYUFNzSmpCeVJqUmJjTExLbkFQSnV6ajVaaGtId3E3cDJUREIyTjdkZG40cjY0T05CeUFsb0VlU2ctNFIwQVFQQ1lwaUtRbHRfT3EyY3hHSjJUeUlkZ1ZjeGZFMld2aEdpcWZaNXdoenBPalk3dEhUcUN3Tkphd2tVdU9fUUs3WVE4UzNXODRkMHh2a3NzM1BjakgzYlRSTTln?oc=5",
       "date": "2026-12-31T07:15:25.000Z",
@@ -1649,6 +1892,13 @@
       "title": "Gold (XAUUSD) & Silver Price Forecast: ETFs Drew $40bn, Can Gold Hold $3,503? - FXEmpire",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMlNiQldwUjk1ZkRXTHdXNXZ6U2txNVltd0hCY21rQnBMWXhsWlN3SFBNM1J3V3B2TlR3VmtZMVZwUk4waUtVUHpqUFNmWHh2RndVTjdhZHdFR1o1LU9KX25oajlVSzhxRktscGc2UjRrZDhFOXlna09vZHdkWWZSVTg4TG9YaTlSUWpDLTBfYjNLREkwZVZfdGd1WXhWQmh3NDI1SVZsc1cyZk1hUG5sQ3dWWlhaNU05RFE?oc=5",
       "date": "2026-12-30T06:46:51.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold Price Forecast — XAU/USD Rebounds to $3,578, $3,779 Target Opens Above $3,663 - TradingNEWS",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOElZUHE3V0t6WkZNOWxsNGUxMlNtQ2JGbU9hS2VSb1dhWTExZkpnNVRldzRycGx4Z1FNOVJFQW9sMVZYelY3RXp1RXViLVEwMGNGSENNcVhXN2lrZ0E2cHFwSUpXaHoyZXVIR21yYlI2YVQ1UlhtQ2xFSmtqVWs3YTdYSEV3R3VJNnRLQWI1OEVxcXVVQVk4SzhJcG54OFdXeTA5NjNjYVBRMWl4ZWc?oc=5",
+      "date": "2027-01-01T17:18:58.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1681,9 +1931,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "HOW-TO: Link PDH/PDL Range Location With ATR Stop Sizing for OANDA:XAUUSD by Meridian-Quant - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcFdjQ3NTRWlNb2RVOU44c0N5dnA4SUNCMWhjTXgyU2RvT0t0VjlrVmZJUDlBUVhsZ0JDc2NPcUdyblp0ODBYSk5mTWlUTjU1ZWw1dWxURTd4MVI1cGl3ZlEzLWZPQzVLX1hHd0VBR19qR29qZnFTNmg3M2huYkxvUGFhY1hmV2F5X0tQSlNuX18xQ3BEQlJhQTlCeWtEZi1BRlBGMngtNXpfQQ?oc=5",
-      "date": "2027-01-02T15:23:34.000Z",
+      "title": "Gold Price Forecast: XAU/USD Risks $3,535 Retest as MA200 Rejects Another Rebound - Brave New Coin",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONHdWVkxhT0dES2swQ0MyZHBWWWVKbWVkNXVVY0xKYm9Rc0xXdktXZEtPaHJ0QTM5OWE1NzRfcHNBWldSTlA0ZzJzZjdfNkJDazFKcktQeW11WFdCMFEtclliMmJPUVRHZ1JwR0d4Rm5jTk10WVlfdjIyLXhWTDdTZVc1cGpSQVZYZHRzNmtwLThFZjVGX2xDekZSUl9CSHRBMzY4N0dtLXRTajF4NEpPVUZn?oc=5",
+      "date": "2026-12-30T12:00:10.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1695,9 +1945,9 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Price Forecast: XAU/USD Risks $3,535 Retest as MA200 Rejects Another Rebound - Brave New Coin",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONHdWVkxhT0dES2swQ0MyZHBWWWVKbWVkNXVVY0xKYm9Rc0xXdktXZEtPaHJ0QTM5OWE1NzRfcHNBWldSTlA0ZzJzZjdfNkJDazFKcktQeW11WFdCMFEtclliMmJPUVRHZ1JwR0d4Rm5jTk10WVlfdjIyLXhWTDdTZVc1cGpSQVZYZHRzNmtwLThFZjVGX2xDekZSUl9CSHRBMzY4N0dtLXRTajF4NEpPVUZn?oc=5",
-      "date": "2026-12-30T12:00:10.000Z",
+      "title": "HOW-TO: Link PDH/PDL Range Location With ATR Stop Sizing for OANDA:XAUUSD by Meridian-Quant - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcFdjQ3NTRWlNb2RVOU44c0N5dnA4SUNCMWhjTXgyU2RvT0t0VjlrVmZJUDlBUVhsZ0JDc2NPcUdyblp0ODBYSk5mTWlUTjU1ZWw1dWxURTd4MVI1cGl3ZlEzLWZPQzVLX1hHd0VBR19qR29qZnFTNmg3M2huYkxvUGFhY1hmV2F5X0tQSlNuX18xQ3BEQlJhQTlCeWtEZi1BRlBGMngtNXpfQQ?oc=5",
+      "date": "2027-01-02T15:23:34.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1712,13 +1962,6 @@
       "title": "Gold Price Forecast — XAU/USD ($3,602) $3,827 Upside Target on 25-Month China Buying and 5.1% Yield Tes - TradingNEWS",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRk5VOVpFSWQ2ZkJ0eHdxd0lOcG9WeHUzU19vd2NFay1EZF9HcHotZlp1NVdyRkV2M3N0ZXpTVk9qUHZ4Y1NOMDhvZVliMHhZenBLZzRUNDJtWlJyYjNqMGcwM3dZRld5blpjMC01RWRLRXVVRVBSc3NUNUlFU2VqYVZaSmxnVVJIMEpyX085ZWZrR2hFel9KOFhtMU5HZVVITzVMbDhmTXRUcVRyTnlkd0R4TnVTd2tkdEJ2NEZ1QndfTGM?oc=5",
       "date": "2026-12-29T17:13:36.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold May Post Biggest Annual Drop in 13 Years in 2026, but Wall Street Remains Bullish on 2027 Rebound - NewsBreak: Local News & Alerts",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPbHlfMEJkY1R4a211RTFkdm10UW9zQ3RjamRpUmtSVU1pNVBqUXFrWWwybXVGRkxnWU5pS2d1NWlHbGpnTkFNckRGbktCMVpOMlBYcEVDNWtNQWY5aGRRWXk0T3IzYi1vVzhBMVBweE5peDJNZUpSeW1XbDNfcXR2RXllSHF0WHlaM2NIbVRnc0hDNTZNSDhmZUNLLU1kOVlhX0dFMnRDZkIteVc1aHI1ZFNURXVSemg4RFZsTXZZLTdObGpiNld0MFJqOWRTWDlpckExRmhiZzFrS2N0X2pUWUl6N3RORGFVeG1KTDNaSnBRTThl?oc=5",
-      "date": "2026-12-31T07:19:39.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1784,13 +2027,20 @@
       "date": "2026-12-29T22:08:50.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold Revisited 78% of Fair Value Gaps. What Happened Next? for OANDA:XAUUSD by Dr_Quant_Ai - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPMjR4WGtFdkpNU3B4NHp6X2J1Q0VVQ3FWLWw4NmdTS1VMcTZpZEY5RFB2QVZmTXU3SVY0bENzcFdOMEhSa29LcHlSc2hqSExNUmJaZ1JGdEFqQWp1MWFSM0JFaW5odGthQUFTY2tlWTJVeUxZM3Q1VUVXT3YyNGxybDdkc04tR0VCdDloRS05NWtzemRQbXItSmYzN2lDY3pjUGFyOFJiSHpzdw?oc=5",
+      "date": "2027-01-01T07:02:40.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
     }
   ],
   "sources": [
     {
       "name": "TradingView Economic Calendar",
       "status": "ok",
-      "count": 150
+      "count": 175
     },
     {
       "name": "Forex Factory",
@@ -1810,7 +2060,7 @@
     {
       "name": "Google News · Gold",
       "status": "ok",
-      "count": 53
+      "count": 52
     },
     {
       "name": "Google News · Oil",
