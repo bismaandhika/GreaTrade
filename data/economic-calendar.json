@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T19:51:55.935Z",
+  "updatedAt": "2027-01-02T20:52:39.631Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -1770,6 +1770,13 @@
       "source": "Google News · Gold"
     },
     {
+      "title": "XAU/USD Live Price & Chart, Trade Gold CFDs - ThinkMarkets",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5QNmI3RVI5U1pHWXpIakNUVXdwaS1PNEtMdWkxSlhKTXl4elc3MVFZWi13OHJONXRDX2dYUFdjRlVUVFl0SURleHE4ZFFDWmNGVElESi1lclEtRWVwaTRZQ3BQeHdhZlozS0xNc19R?oc=5",
+      "date": "2026-12-31T21:59:58.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
       "title": "Gold Price Forecast: XAU/USD rebounds 1% on final day of 2026; will it last? - FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMFcxRTVaWDdpSG9JM19WdTBxZTRQSFdNOXpGOS1FTDZaLVpoamIwejVKUXV3MWFBRTMtMW5EdzBLVEFZcW1GaGJvZlJNOFV6T1diNUo3bWUwMEhQSkljZ3pXd2xGWDZBMEdsUkdEclM5SzNmTlEwU1hTYXVpbXlBWU45dkFNbXhlWklhdExESlp1Y2VidFpKRlV4V1pGY0Q5RXNQWGtaNkFocms2UWlxc1BQRUJ4cjM3ZDZR?oc=5",
       "date": "2026-12-31T03:31:05.000Z",
@@ -2027,13 +2034,6 @@
       "date": "2026-12-29T11:00:12.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold chart of the day: The $3,500 mark is starting to look a little too close for comfort - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQaXI5QUI0dzdhQkhhejVULU9Wd1RueXVvdV8taXk4NFdOMm9ZZGg2WnZPbk9EUmZXZ3Nrd2RacjhhTTgxVHZkUm95SFh3RnVkVXF3c29FQkNZUFVNaVFJVnllZ25OLUY0bnAyWXBlZjhub2RWS2NjNURMdFRjYkdydFUxeHNVSm01VURjajFpWVJITXZyOWpyTHpNd1ktNUduZi1EZVN4TFdjeEVsMnByaDhLcElHc2d2QmlrOW1VY3JRbldDVUNOX2FJYXpsakJja0pVRUJQYXlVYnNtY1BKeg?oc=5",
-      "date": "2026-12-30T05:20:00.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
     }
   ],
   "sources": [
@@ -2060,7 +2060,7 @@
     {
       "name": "Google News · Gold",
       "status": "ok",
-      "count": 49
+      "count": 50
     },
     {
       "name": "Google News · Oil",
