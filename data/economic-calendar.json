@@ -1,18 +1,8 @@
 {
-  "updatedAt": "2027-01-02T13:57:48.822Z",
+  "updatedAt": "2027-01-02T14:52:43.934Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
-    {
-      "title": "President Trump Speaks",
-      "country": "USD",
-      "date": "2027-01-02T09:00:00-05:00",
-      "impact": "Medium",
-      "forecast": "",
-      "previous": "",
-      "url": "https://www.forexfactory.com/calendar",
-      "provider": "Forex Factory"
-    },
     {
       "title": "S&P Global Manufacturing PMI Final",
       "country": "USD",
@@ -1496,16 +1486,16 @@
   ],
   "headlines": [
     {
-      "title": "Gold forecast: XAU/USD undermined by US dollar strength - www.stonex.com",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSEpmV3pXUVlqNWs5emNiOERGX3NLalhkLUhnS0NNZVBOUDY4b25JaTc1OC1rUmxMRkNkUThRUTBhOXV4SjJyOExDeXRscm5DcG0wb1dEOGplejBGMWFrd2xROFdaa2d5Sm1FNDlybkFQTTNINHowYXBGdXIyUnM2T1IwWlBMQ28weHNIbnNLQ2M0VEU0ZENIVUF1YUFVSTlHOU1PSw?oc=5",
-      "date": "2027-01-01T19:25:25.000Z",
+      "title": "Gold Futures - CME Group",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBQZE1xS1lpN29RNGg5aTVpZDg3aUNRY2JneWhWb092Ympzbk11X1hKX25XcmFzY0tKb3M5RlJPc05GbWpjSkMtMUM0TDBxWmdHMnJGOTNGOXVqc2M3b0pPZUVuOA?oc=5",
+      "date": "2026-12-30T13:43:45.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold Futures - CME Group",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBQZE1xS1lpN29RNGg5aTVpZDg3aUNRY2JneWhWb092Ympzbk11X1hKX25XcmFzY0tKb3M5RlJPc05GbWpjSkMtMUM0TDBxWmdHMnJGOTNGOXVqc2M3b0pPZUVuOA?oc=5",
-      "date": "2026-12-30T13:43:45.000Z",
+      "title": "Gold forecast: XAU/USD undermined by US dollar strength - www.stonex.com",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSEpmV3pXUVlqNWs5emNiOERGX3NLalhkLUhnS0NNZVBOUDY4b25JaTc1OC1rUmxMRkNkUThRUTBhOXV4SjJyOExDeXRscm5DcG0wb1dEOGplejBGMWFrd2xROFdaa2d5Sm1FNDlybkFQTTNINHowYXBGdXIyUnM2T1IwWlBMQ28weHNIbnNLQ2M0VEU0ZENIVUF1YUFVSTlHOU1PSw?oc=5",
+      "date": "2027-01-01T19:25:25.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1664,16 +1654,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
-      "date": "2026-12-26T19:25:10.000Z",
+      "title": "Daily Gold Trading Report - Thursday, December 31, 2026 - Investorideas.com",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSjJ6dVRJeVp5Y2JpaEZWUVRoZXYwcVVpdEJwSGlqTndLQ291SmdDZHVvdURNUDFKX1NDX3lnU3NWbjdNNmtFQ3oySEZnV09BX0l6UXU3cThyM2ZHaFFMRlVycmZQVHVsYUEwWVRvMG8tZnVTbFZxbng2cDVTY0c2QlNJbm4zUkJWV0FyU3Z1VlkwdDRxM1EwazJBR2tkRTBjYzc5aVNQU2RxaGk5?oc=5",
+      "date": "2026-12-31T14:57:00.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
     {
-      "title": "Daily Gold Trading Report - Thursday, December 31, 2026 - Investorideas.com",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSjJ6dVRJeVp5Y2JpaEZWUVRoZXYwcVVpdEJwSGlqTndLQ291SmdDZHVvdURNUDFKX1NDX3lnU3NWbjdNNmtFQ3oySEZnV09BX0l6UXU3cThyM2ZHaFFMRlVycmZQVHVsYUEwWVRvMG8tZnVTbFZxbng2cDVTY0c2QlNJbm4zUkJWV0FyU3Z1VlkwdDRxM1EwazJBR2tkRTBjYzc5aVNQU2RxaGk5?oc=5",
-      "date": "2026-12-31T14:57:00.000Z",
+      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
+      "date": "2026-12-26T19:25:10.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1805,7 +1795,7 @@
     {
       "name": "Google News · Oil",
       "status": "ok",
-      "count": 1
+      "count": 7
     },
     {
       "name": "EIA",
