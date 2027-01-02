@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T11:49:23.381Z",
+  "updatedAt": "2027-01-02T13:09:25.073Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -1476,6 +1476,13 @@
   ],
   "headlines": [
     {
+      "title": "What to Look Out for in Economic Data This Week (January 4-8) - Kiplinger",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1MeVNwMVVnVmhvRWo4b0N4WkhCRXQxTVRtb2ZmTWhCSmd4eERsN3Nfdllwejg0eG5ueFFCRUdPTzVUaXh4dEFZaWJqN3FFZnlFWTBlZ2ZvVkFFRzVScTR3TXRhZGl6MHp2RUF1clppVDRvR1lveC1FaXNCeXQ?oc=5",
+      "date": "2026-12-31T17:19:15.000Z",
+      "category": "US",
+      "source": "Google News · US Macro"
+    },
+    {
       "title": "Gold forecast: XAU/USD undermined by US dollar strength - www.stonex.com",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSEpmV3pXUVlqNWs5emNiOERGX3NLalhkLUhnS0NNZVBOUDY4b25JaTc1OC1rUmxMRkNkUThRUTBhOXV4SjJyOExDeXRscm5DcG0wb1dEOGplejBGMWFrd2xROFdaa2d5Sm1FNDlybkFQTTNINHowYXBGdXIyUnM2T1IwWlBMQ28weHNIbnNLQ2M0VEU0ZENIVUF1YUFVSTlHOU1PSw?oc=5",
       "date": "2027-01-01T19:25:25.000Z",
@@ -1602,13 +1609,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold (XAUUSD) & Silver Price Forecast: ETFs Drew $40bn, Can Gold Hold $3,503? - FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMlNiQldwUjk1ZkRXTHdXNXZ6U2txNVltd0hCY21rQnBMWXhsWlN3SFBNM1J3V3B2TlR3VmtZMVZwUk4waUtVUHpqUFNmWHh2RndVTjdhZHdFR1o1LU9KX25oajlVSzhxRktscGc2UjRrZDhFOXlna09vZHdkWWZSVTg4TG9YaTlSUWpDLTBfYjNLREkwZVZfdGd1WXhWQmh3NDI1SVZsc1cyZk1hUG5sQ3dWWlhaNU05RFE?oc=5",
-      "date": "2026-12-30T06:46:51.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Gold Is Bouncing, Not Turning: Reading XAUUSD Into the Year-End for OANDA:XAUUSD by armandogoldmanlaszlo - TradingView",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPR25hbTJwbExINXU3ZDZqUWpYUFNzSmpCeVJqUmJjTExLbkFQSnV6ajVaaGtId3E3cDJUREIyTjdkZG40cjY0T05CeUFsb0VlU2ctNFIwQVFQQ1lwaUtRbHRfT3EyY3hHSjJUeUlkZ1ZjeGZFMld2aEdpcWZaNXdoenBPalk3dEhUcUN3Tkphd2tVdU9fUUs3WVE4UzNXODRkMHh2a3NzM1BjakgzYlRSTTln?oc=5",
       "date": "2026-12-31T07:15:25.000Z",
@@ -1616,9 +1616,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
-      "date": "2026-12-26T19:25:10.000Z",
+      "title": "Gold (XAUUSD) & Silver Price Forecast: ETFs Drew $40bn, Can Gold Hold $3,503? - FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMlNiQldwUjk1ZkRXTHdXNXZ6U2txNVltd0hCY21rQnBMWXhsWlN3SFBNM1J3V3B2TlR3VmtZMVZwUk4waUtVUHpqUFNmWHh2RndVTjdhZHdFR1o1LU9KX25oajlVSzhxRktscGc2UjRrZDhFOXlna09vZHdkWWZSVTg4TG9YaTlSUWpDLTBfYjNLREkwZVZfdGd1WXhWQmh3NDI1SVZsc1cyZk1hUG5sQ3dWWlhaNU05RFE?oc=5",
+      "date": "2026-12-30T06:46:51.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold slumps below $3,550, set for weakest year since 2013 ahead of Fed Minutes - Mitrade",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTUhEYlRDVFFIdzExbmpHN2JYaXJ0SWFyamREQmdPREVqbXN3YnhweHpla1l5X014cHQwdXdHY1BGMGdNUUtCb1REeFktWERZOUNsemdUajBzaTVtZnEwVVdpUEhWQm44QUU1V2hzRHduRDRROU85RDN2Wkx3cE5VdExVNE43T3RCaHE1SndtM3M3YTNsMl9vTms2RmJaNDktQ2c?oc=5",
+      "date": "2026-12-30T02:41:10.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1633,6 +1640,13 @@
       "title": "Gold Price Forecast: XAU/USD attracts bids below $3,600, bears still in control - FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR3VHMC1zX2U5MmZ5YUw1clY0VFQ1YlpBblFVWDBGaV9SOGcwWDhGMjM3ZThSbldaT25oWU1PMWZjc2ttVmRaR3AzX252Vng3QkczclM1TnRTX3BnNmg0ZXR2YklfRXpkZGowTzlXNG1rWS0xUG9BN3hURzFXRjBBcGdyNWF5THhzckRULVFXUUE1T19vYTd2RlpPNXcxQ3ZtM3RPTWVPYjRISXp1NlBSMGxGQzJZSGxHaUREODBldm8?oc=5",
       "date": "2026-12-29T03:33:38.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
+      "date": "2026-12-26T19:25:10.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1707,16 +1721,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "XAUUSD THE BIGGER PICTURE for IC:XAUUSD by Elohim_is_all - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNEZwM3MtQXNBaU9USXZuaUNUWFVBQWpHR01MZlE0azc1X1Naa0xkSGlRVVJCN05kY0NXcHdPNjMyVVI1MWdWRE9sSTJ0Y21KdldwdXd3aTJ5UjFvNFNzQ296eVRYVG5GalRKNlY3SlNUdE9XbmlBQW5jUTItQnhtVFdB?oc=5",
-      "date": "2026-12-29T22:08:50.000Z",
+      "title": "Gold price tests $3,500 as Fed minutes fuel more rate hike bets - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUW5yNTFqaUVoMFkwTjVvT1NSRm1obVFEUXlGZFplUmEwQVpvWW0zdHRzNGU2ZGsxcU8yeGxlV0t0d2psX1VObEFiRHhTbFBib091T1NndUpzYmJpY3ZaVFdGY0NZc2wzeEF5MDZFYXRIM0hYSWw2MDRKX2VPd0F1bW1OY3ljQ0IwcVR5VnlkN2ozenlRTV9pcHk2bmxvblF0ekcwOWtOT3E?oc=5",
+      "date": "2026-12-30T20:28:56.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold price tests $3,500 as Fed minutes fuel more rate hike bets - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUW5yNTFqaUVoMFkwTjVvT1NSRm1obVFEUXlGZFplUmEwQVpvWW0zdHRzNGU2ZGsxcU8yeGxlV0t0d2psX1VObEFiRHhTbFBib091T1NndUpzYmJpY3ZaVFdGY0NZc2wzeEF5MDZFYXRIM0hYSWw2MDRKX2VPd0F1bW1OY3ljQ0IwcVR5VnlkN2ozenlRTV9pcHk2bmxvblF0ekcwOWtOT3E?oc=5",
-      "date": "2026-12-30T20:28:56.000Z",
+      "title": "XAUUSD THE BIGGER PICTURE for IC:XAUUSD by Elohim_is_all - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNEZwM3MtQXNBaU9USXZuaUNUWFVBQWpHR01MZlE0azc1X1Naa0xkSGlRVVJCN05kY0NXcHdPNjMyVVI1MWdWRE9sSTJ0Y21KdldwdXd3aTJ5UjFvNFNzQ296eVRYVG5GalRKNlY3SlNUdE9XbmlBQW5jUTItQnhtVFdB?oc=5",
+      "date": "2026-12-29T22:08:50.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1740,20 +1754,6 @@
       "date": "2026-12-31T14:26:35.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold chart of the day: The $3,500 mark is starting to look a little too close for comfort - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQaXI5QUI0dzdhQkhhejVULU9Wd1RueXVvdV8taXk4NFdOMm9ZZGg2WnZPbk9EUmZXZ3Nrd2RacjhhTTgxVHZkUm95SFh3RnVkVXF3c29FQkNZUFVNaVFJVnllZ25OLUY0bnAyWXBlZjhub2RWS2NjNURMdFRjYkdydFUxeHNVSm01VURjajFpWVJITXZyOWpyTHpNd1ktNUduZi1EZVN4TFdjeEVsMnByaDhLcElHc2d2QmlrOW1VY3JRbldDVUNOX2FJYXpsakJja0pVRUJQYXlVYnNtY1BKeg?oc=5",
-      "date": "2026-12-30T05:20:00.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "Gold (XAUUSD) & Silver Price Forecast: Fed Minutes Loom, Can Gold Hold $3,595? - FXEmpire",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQYWY4MmJBbTRiNEF4eWxldlU0eEhkZ3F2TmFwa2NwN3VlZ3dhVzY5aGpWc3RkeVlBamJMaVF4U3VyMzdqQWpfQlZyejhDMWotQmJLSG1pMldjQW9oTXp1LThnTEZ5a3hodUZBcEhnekpRSUtEN3hjYXNyUDRuTG1IeWYza0p2bGxWdG1sbFJQYm5Jcm9wY3pvemdfZS1SQ1VPbXlQVlJQbW5RQlRKNlowV3JjbVhEM2VPQ2tPVA?oc=5",
-      "date": "2026-12-28T06:25:53.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
     }
   ],
   "sources": [
@@ -1774,8 +1774,8 @@
     },
     {
       "name": "Google News · US Macro",
-      "status": "empty",
-      "count": 0
+      "status": "ok",
+      "count": 1
     },
     {
       "name": "Google News · Gold",
@@ -1793,5 +1793,5 @@
       "count": 0
     }
   ],
-  "sourceCount": 4
+  "sourceCount": 5
 }
