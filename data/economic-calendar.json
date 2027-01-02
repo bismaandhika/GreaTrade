@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T19:03:27.163Z",
+  "updatedAt": "2027-01-02T19:51:55.935Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -1756,16 +1756,16 @@
   ],
   "headlines": [
     {
+      "title": "What to Look Out for in Economic Data This Week (January 4-8) - Kiplinger",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1MeVNwMVVnVmhvRWo4b0N4WkhCRXQxTVRtb2ZmTWhCSmd4eERsN3Nfdllwejg0eG5ueFFCRUdPTzVUaXh4dEFZaWJqN3FFZnlFWTBlZ2ZvVkFFRzVScTR3TXRhZGl6MHp2RUF1clppVDRvR1lveC1FaXNCeXQ?oc=5",
+      "date": "2026-12-31T17:19:15.000Z",
+      "category": "US",
+      "source": "Google News · US Macro"
+    },
+    {
       "title": "Gold Analysis: Is XAU/USD Losing Momentum? - www.stonex.com",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcnVobGtoLU9OUERPM19LU25TRXBXcHpia0xMVmpwU1ZYa0stcEh4RUpNbU84TWZHLTF2RGtTYlRxcjN4RldQb1VJMkhhRFhKZTBfb1U1V0hvQmxkWnZMX3o1dGlpamlVWjRpQmo5STNmeFdja3NaZ3lRb0ZfazFJMUxzQjA2OWNXRmtra0RxZzl6Zw?oc=5",
       "date": "2027-01-02T11:24:04.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
-      "title": "XAU/USD Live Price & Chart, Trade Gold CFDs - ThinkMarkets",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5QNmI3RVI5U1pHWXpIakNUVXdwaS1PNEtMdWkxSlhKTXl4elc3MVFZWi13OHJONXRDX2dYUFdjRlVUVFl0SURleHE4ZFFDWmNGVElESi1lclEtRWVwaTRZQ3BQeHdhZlozS0xNc19R?oc=5",
-      "date": "2026-12-31T21:59:58.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1952,13 +1952,6 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
-      "date": "2026-12-26T19:25:10.000Z",
-      "category": "GOLD",
-      "source": "Google News · Gold"
-    },
-    {
       "title": "Gold Price Forecast — XAU/USD ($3,602) $3,827 Upside Target on 25-Month China Buying and 5.1% Yield Tes - TradingNEWS",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRk5VOVpFSWQ2ZkJ0eHdxd0lOcG9WeHUzU19vd2NFay1EZF9HcHotZlp1NVdyRkV2M3N0ZXpTVk9qUHZ4Y1NOMDhvZVliMHhZenBLZzRUNDJtWlJyYjNqMGcwM3dZRld5blpjMC01RWRLRXVVRVBSc3NUNUlFU2VqYVZaSmxnVVJIMEpyX085ZWZrR2hFel9KOFhtMU5HZVVITzVMbDhmTXRUcVRyTnlkd0R4TnVTd2tkdEJ2NEZ1QndfTGM?oc=5",
       "date": "2026-12-29T17:13:36.000Z",
@@ -2034,6 +2027,13 @@
       "date": "2026-12-29T11:00:12.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold chart of the day: The $3,500 mark is starting to look a little too close for comfort - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQaXI5QUI0dzdhQkhhejVULU9Wd1RueXVvdV8taXk4NFdOMm9ZZGg2WnZPbk9EUmZXZ3Nrd2RacjhhTTgxVHZkUm95SFh3RnVkVXF3c29FQkNZUFVNaVFJVnllZ25OLUY0bnAyWXBlZjhub2RWS2NjNURMdFRjYkdydFUxeHNVSm01VURjajFpWVJITXZyOWpyTHpNd1ktNUduZi1EZVN4TFdjeEVsMnByaDhLcElHc2d2QmlrOW1VY3JRbldDVUNOX2FJYXpsakJja0pVRUJQYXlVYnNtY1BKeg?oc=5",
+      "date": "2026-12-30T05:20:00.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
     }
   ],
   "sources": [
@@ -2054,13 +2054,13 @@
     },
     {
       "name": "Google News · US Macro",
-      "status": "empty",
-      "count": 0
+      "status": "ok",
+      "count": 1
     },
     {
       "name": "Google News · Gold",
       "status": "ok",
-      "count": 51
+      "count": 49
     },
     {
       "name": "Google News · Oil",
@@ -2073,5 +2073,5 @@
       "count": 0
     }
   ],
-  "sourceCount": 4
+  "sourceCount": 5
 }
