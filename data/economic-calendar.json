@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T13:09:25.073Z",
+  "updatedAt": "2027-01-02T13:57:48.822Z",
   "status": "ok",
   "windowDays": 10,
   "events": [
@@ -1472,16 +1472,29 @@
       "previous": 95.2,
       "url": "https://www.tradingview.com/economic-calendar/",
       "provider": "TradingView"
+    },
+    {
+      "title": "ADP Employment Change Weekly",
+      "country": "USD",
+      "date": "2027-01-12T13:15:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 4750,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
+    },
+    {
+      "title": "Redbook YoY",
+      "country": "USD",
+      "date": "2027-01-12T13:55:00.000Z",
+      "impact": "Low",
+      "forecast": "",
+      "previous": 12.1,
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "provider": "TradingView"
     }
   ],
   "headlines": [
-    {
-      "title": "What to Look Out for in Economic Data This Week (January 4-8) - Kiplinger",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1MeVNwMVVnVmhvRWo4b0N4WkhCRXQxTVRtb2ZmTWhCSmd4eERsN3Nfdllwejg0eG5ueFFCRUdPTzVUaXh4dEFZaWJqN3FFZnlFWTBlZ2ZvVkFFRzVScTR3TXRhZGl6MHp2RUF1clppVDRvR1lveC1FaXNCeXQ?oc=5",
-      "date": "2026-12-31T17:19:15.000Z",
-      "category": "US",
-      "source": "Google News · US Macro"
-    },
     {
       "title": "Gold forecast: XAU/USD undermined by US dollar strength - www.stonex.com",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSEpmV3pXUVlqNWs5emNiOERGX3NLalhkLUhnS0NNZVBOUDY4b25JaTc1OC1rUmxMRkNkUThRUTBhOXV4SjJyOExDeXRscm5DcG0wb1dEOGplejBGMWFrd2xROFdaa2d5Sm1FNDlybkFQTTNINHowYXBGdXIyUnM2T1IwWlBMQ28weHNIbnNLQ2M0VEU0ZENIVUF1YUFVSTlHOU1PSw?oc=5",
@@ -1644,16 +1657,16 @@
       "source": "Google News · Gold"
     },
     {
-      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
-      "date": "2026-12-26T19:25:10.000Z",
+      "title": "Spotting stop runs around gold session highs for IC:XAUUSD by TheApexEdge - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPY0M5OUpWbzhvcGh1Vm03SVpCWUREOExaVHRHOG8tVG1MTlJRTVhpa3g5VFF1aEplTl9BTmVSNTdkUFJENGtuV2dWdThDdmVndmY2ai1ubVE1b0VObkd3WEJ5U200elcyOXMtSzZfQy1vVzNHTGt5SWxZYS11YXQzcjdjWXFfZ3ZoS3NUNDlSVTI5LTRsZ3Zka1E5TQ?oc=5",
+      "date": "2026-12-31T19:41:52.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
     {
-      "title": "Spotting stop runs around gold session highs for IC:XAUUSD by TheApexEdge - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPY0M5OUpWbzhvcGh1Vm03SVpCWUREOExaVHRHOG8tVG1MTlJRTVhpa3g5VFF1aEplTl9BTmVSNTdkUFJENGtuV2dWdThDdmVndmY2ai1ubVE1b0VObkd3WEJ5U200elcyOXMtSzZfQy1vVzNHTGt5SWxZYS11YXQzcjdjWXFfZ3ZoS3NUNDlSVTI5LTRsZ3Zka1E5TQ?oc=5",
-      "date": "2026-12-31T19:41:52.000Z",
+      "title": "Gold to bounce back in 2027 after record selloff: FT survey - Seeking Alpha",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbjY3LTVJTml3S3BrcmhEM0N2T1B2QUFvYmlTdTBoUkpUb0lnM3UxaGdWeU0zdTl5R3FianNCbGNNZy1YVV8yNGFjQjNfeUdlT0RvbG1Xek0zdDFyTG5UTW1Wa19KaUJMd1lBc3hydTd0RS1sNVhMMGZLem81MzE4a3BuMzFvMUZlM2V4NGdSQQ?oc=5",
+      "date": "2026-12-26T19:25:10.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
     },
@@ -1754,13 +1767,20 @@
       "date": "2026-12-31T14:26:35.000Z",
       "category": "GOLD",
       "source": "Google News · Gold"
+    },
+    {
+      "title": "Gold chart of the day: The $3,500 mark is starting to look a little too close for comfort - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQaXI5QUI0dzdhQkhhejVULU9Wd1RueXVvdV8taXk4NFdOMm9ZZGg2WnZPbk9EUmZXZ3Nrd2RacjhhTTgxVHZkUm95SFh3RnVkVXF3c29FQkNZUFVNaVFJVnllZ25OLUY0bnAyWXBlZjhub2RWS2NjNURMdFRjYkdydFUxeHNVSm01VURjajFpWVJITXZyOWpyTHpNd1ktNUduZi1EZVN4TFdjeEVsMnByaDhLcElHc2d2QmlrOW1VY3JRbldDVUNOX2FJYXpsakJja0pVRUJQYXlVYnNtY1BKeg?oc=5",
+      "date": "2026-12-30T05:20:00.000Z",
+      "category": "GOLD",
+      "source": "Google News · Gold"
     }
   ],
   "sources": [
     {
       "name": "TradingView Economic Calendar",
       "status": "ok",
-      "count": 146
+      "count": 148
     },
     {
       "name": "Forex Factory",
@@ -1774,8 +1794,8 @@
     },
     {
       "name": "Google News · US Macro",
-      "status": "ok",
-      "count": 1
+      "status": "empty",
+      "count": 0
     },
     {
       "name": "Google News · Gold",
@@ -1793,5 +1813,5 @@
       "count": 0
     }
   ],
-  "sourceCount": 5
+  "sourceCount": 4
 }
